@@ -32,10 +32,10 @@ The character relic pool is as follows:
 - Necrobinder: Ancient Bookmark, Ancient Big Hat, Ancient Ivory Tile (~16.7% each)
 - The Fool (0.114.0): Ancient Conductor's Baton, Ancient Fertilizer, Ancient Twine (~16.7% each)
 
-The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 1. The nine new Ancient relics for the Regent/Necrobinder/The Fool are upgraded versions of their Rare relics. The Fool effects: Ancient Conductor's Baton reduces attack damage by 35% after you gain at least two Melodies; Ancient Fertilizer grants 2 Strength, 3 Block, and 4 Aim whenever you create a Sadness; Ancient Twine grants 1 Energy and 5 Block whenever you Dislodge an Arrow. The other effects are:
+The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 1. The nine new Ancient relics for the Regent/Necrobinder/The Fool are upgraded versions of their Rare relics. The Fool effects: Ancient Conductor's Baton reduces attack damage by 35% after you gain at least two Melodies; Ancient Fertilizer grants 1 Strength, 2 Block, and 3 Aim whenever you create a Sadness or Joy; Ancient Twine grants 1 Energy and 5 Block whenever you Dislodge an Arrow. The other effects are:
 
 - Ancient Lunar Pastry: At the end of your turn, gain 2 Stars.
-- Ancient Mini Regent: The first time you gain and spend Stars each turn, gain 1 Strength.
+- Ancient Mini Regent: Each turn, the first time you gain Stars and the first time you spend Stars, gain 1 Strength, 2 Vigor, and 3 Block.
 - Ancient Orange Dough: At the start of each combat, add 3 random upgraded Colorless cards to your hand.
 - Ancient Bookmark: At the end of your turn, a random Retained card costs 1 less for the rest of this combat.
 - Ancient Big Hat: At the start of each combat, add 3 random upgraded Ethereal cards to your hand.
@@ -71,7 +71,7 @@ This mod supports 14 languages: eng, zhs, zht, deu, esp, fra, ind, ita, jpn, kor
 
 This mod depends on the base mod RitsuLib (minimum version 0.5.14).
 
-1.2.0 is a single package for 0.111.1 and 0.114.0 and adds The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported.
+1.2.1 is a single package for 0.111.1 and 0.114.0 and adds The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported.
 
 In theory, as long as there are no major API updates or changes to game content, this mod should automatically adapt to new versions without any modification.
 

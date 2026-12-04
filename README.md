@@ -8,7 +8,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.2.0 |
+| 版本 | 1.2.1 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
 | 最低游戏版本 | 0.111.1（同一包体支持 0.111.1 与 0.114.0） |
@@ -37,7 +37,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 愚者三件先古遗物：
 
 - **先古指挥棒**：当你获得至少两种旋律时，在你的下个回合开始前，受到的攻击伤害减少 35%。
-- **先古肥料**：每当你生成悲伤时，获得 2 点力量、3 点格挡、4 点瞄准。
+- **先古肥料**：每当你生成悲伤或喜悦时，获得 1 点力量、2 点格挡、3 点瞄准。
 - **先古合股线**：每当你让一支箭矢松脱时，获得 1 点费用和 5 点格挡。
 
 ### 设置页（RitsuLib）
@@ -50,7 +50,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 1.2.0 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
+- 1.2.1 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.0 检测到愚者类型后动态加载。
 - 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。实机玩法回归尚未完成，见 `3.DOCS/022-T-单包体与14语言实施.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
@@ -119,7 +119,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.2.0`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.2.1`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

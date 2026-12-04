@@ -1,0 +1,1 @@
+PASS: 14 languages, new relic effects, Joy/Vigor terms, manifest 1.2.1, export complete

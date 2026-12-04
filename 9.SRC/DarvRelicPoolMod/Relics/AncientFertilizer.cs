@@ -20,9 +20,10 @@ namespace DarvRelicPoolMod.Relics;
 
 /// <summary>
 /// 先古肥料（肥料 的先古版）：
-/// 每当你生成一张悲伤时，获得 2 点力量、3 点格挡、4 点瞄准。
+/// 每当你生成一张悲伤或喜悦时，获得 1 点力量、2 点格挡、3 点瞄准。
 /// 使用官方 Fertilizer 的 AfterCardGeneratedForCombat 钩子；三个数值均走
 /// PowerVar / BlockVar，描述里的数字与图标由游戏统一格式化。
+/// 喜悦来自「喜悦之拳」「狂喜」等变化效果；CardCmd.Transform 也会调用同一生成钩子。
 /// </summary>
 [RegisterRelic(typeof(DarvModRelicPool))]
 public sealed class AncientFertilizer : RelicModel
@@ -57,14 +58,15 @@ public sealed class AncientFertilizer : RelicModel
 
     public override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<StrengthPower>(2m),
-        new BlockVar(3m, ValueProp.Unpowered),
-        new PowerVar<AimPower>(4m),
+        new PowerVar<StrengthPower>(1m),
+        new BlockVar(2m, ValueProp.Unpowered),
+        new PowerVar<AimPower>(3m),
     };
 
     public override IEnumerable<IHoverTip> ExtraHoverTips => new IHoverTip[]
     {
         HoverTipFactory.FromCard<Sadness>(),
+        HoverTipFactory.FromCard<Joy>(),
         HoverTipFactory.FromPower<StrengthPower>(),
         HoverTipFactory.FromPower<AimPower>(),
         HoverTipFactory.Static(StaticHoverTip.Block),
@@ -72,7 +74,7 @@ public sealed class AncientFertilizer : RelicModel
 
     public override async Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
     {
-        if (creator != Owner || card is not Sadness)
+        if (creator != Owner || (card is not Sadness && card is not Joy))
         {
             return;
         }
