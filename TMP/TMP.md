@@ -14,7 +14,10 @@
 | `headless-1.2.1-final.stdout.log` | 2026-12-05 02:16 | 否 | 441 | 最终 pck 的 0.114.0 无头启动；可选程序集加载、13/13 + 3/3 注册 | 是 |
 | `headless-1.2.1-final2.stdout.log` | 2026-12-05 02:20 | 否 | 434 | P3 文案修复后最终包的无头启动；可选程序集加载、13/13 + 3/3 注册 | 是 |
 | `pck-fool/` | 2026-12-05 02:34 | 否 | 3510 | 0.114.0 愚者图标提取、轮廓裁剪、坐标与预览；含 381 个文件 | 是 |
-| `godot-extract/` | 2026-12-05 02:34 | 否 | 568 | Godot 挂载 pck 提取三张 256 本体与轮廓图集；含 7 个文件 | 是 |
+| `godot-extract/` | 2026-12-05 02:34 | 否 | 568 | Godot 挂载 pck 提取官方图集，并校验最终 pck 内的 `mod_image`；含 10 个文件 | 是 |
+| `build-cover-final.log` | 2026-12-05 02:47 | 否 | 10 | 最终封面首次构建失败：Godot 导入 stderr 触发 PowerShell NativeCommandError | 是 |
+| `build-cover-final2.log` | 2026-12-05 02:48 | 否 | 23 | 最终封面构建、pck 导出与安装成功；0 error | 是 |
+| `mod_image_extracted.png` | 2026-12-05 02:49 | 否 | 216 | 从安装后的 pck 提取的 420 封面；与 `pics/Cover_small.png` 逐像素相同 | 是 |
 | `make_cover_draft.py` | 2026-12-05 02:37 | 否 | 8 | 生成 1:1 封面草案与 420 缩略图 | 是 |
 | `fool-assets-contact.png` | 2026-12-05 02:30 | 否 | 83 | 三张先古愚者图标预览 | 否 |
 | `darv-crop-a.png`、`darv-crop-b.png`、`darv-crop-c.png` | 2026-12-05 02:31 | 否 | 284/285/278 | 达弗主图三种方形裁切预览 | 否 |
