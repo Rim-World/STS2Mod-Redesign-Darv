@@ -37,7 +37,7 @@
 - Godot pck 导出与安装成功；安装 manifest 为 1.2.3。
 - IL 检查命中战斗前暂存与 `BeforeCombatStart` 发放路径；实机未回归。
 
-提交待回填。
+提交 `0acc4fc7f6`。
 
 ## [1.2.2] - 2026-12-05
 
