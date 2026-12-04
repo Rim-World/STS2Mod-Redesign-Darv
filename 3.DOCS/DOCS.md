@@ -23,6 +23,7 @@
 | 015 | T | [v0.113 最小兼容修复](015-T-v0.113最小兼容修复.md) | 1.0.1：`RelicOption` 反射垫片、`AllPossibleOptions` 立即枚举、`NRelic._Ready`/`Reload` 双入口镜像与光效安全读取；含三版本编译与成员扫描证据 |
 | 016 | T | [v0.113 图鉴二次修复](016-T-v0.113图鉴二次修复.md) | 1.0.2 图鉴空白修复但仍有 333 条 JIT 异常；1.0.3 改挂 `LoadRelicNodes` 单 Postfix + Finalizer，实机通过，0 异常 |
 | 017 | T | [v0.113 袖剑补丁修复](017-T-v0.113袖剑补丁修复.md) | 1.0.3 袖剑 6 参目标未注册（`Type.GetType` 失败 + 107 也有 `CardPlay`）；1.0.4 按方法签名选 5/6 参，三版本反射验证通过 |
+| 018 | R | [v0.111.1 与 v0.114.0 适配评估](018-R-v0.111.1与v0.114.0适配评估.md) | 1.0.4 在 114 启动与补丁应用正常；需补愚者原版回落、`AllowedOptions` 禁用遗物过滤、支持矩阵与 114 回归 |
 
 ## 第三方资料留档
 
@@ -41,7 +42,7 @@
 - `C:\Users\<用户名>\Desktop\Mod\STS2-Reference\6.Mod-Sources\BaseLib-StS2\`、`6.Mod-Sources\STS2-RitsuLib\`：两个基础库的本地仓库副本；`ritsulib-decompiled*`：RitsuLib 解包产物。
 - `C:\Users\<用户名>\Desktop\Mod\STS2-Reference\6.Mod-Sources\ModTemplate-StS2\`：Alchyr 官方 mod 模板（BaseLib 依赖）。
 - 线上：BaseLib Wiki（alchyr.github.io/BaseLib-Wiki）、RitsuLib 文档（sts2-ritsulib.ritsukage.com）、ModTemplate Wiki。
-- 游戏：`C:\Game\Steam\steamapps\common\Slay the Spire 2`（当前 v0.111.0；工作坊含 BaseLib v3.4.5、RitsuLib v0.5.14）。
+- 游戏：`C:\Game\Steam\steamapps\common\Slay the Spire 2`（评估时 v0.114.0 beta；工作坊含 BaseLib、RitsuLib 0.6.16）。
 
 ## 目录结构
 
