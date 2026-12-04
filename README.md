@@ -8,10 +8,10 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.0.4 |
+| 版本 | 1.0.5 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
-| 最低游戏版本 | 0.107.0（当前发布支持 default 0.107.x、public beta 0.111.x、0.113.x；0.114.0 beta 评估中） |
+| 最低游戏版本 | 0.107.0（当前发布支持 default 0.107.x、public beta 0.111.x、0.113.x；0.114.0 beta 已完成代码适配，待实机回归） |
 
 ## 功能
 
@@ -44,7 +44,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 ## 兼容性
 
 - 当前发布支持 default 0.107.x、public beta 0.111.x 与 0.113.x；版本间存在签名差异的接口通过可选补丁 + 运行时反射自适应。
-- 0.114.0 beta 已完成启动兼容评估，完整适配（愚者原版回落、Blitz 禁用遗物过滤、设置与图鉴回归）仍在进行，见 `3.DOCS/018-R-v0.111.1与v0.114.0适配评估.md`。
+- 0.114.0 beta 的代码适配已完成：愚者/未知角色直接走原版方法，五个自定义职业补 `IsAllowed` 过滤；实机玩法回归尚未完成，见 `3.DOCS/018-R-v0.111.1与v0.114.0适配评估.md`。
 - 仅对原版五职业生效；mod 角色与未来新角色（含愚者）走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
@@ -111,7 +111,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.0.4`（2026-11-14）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.0.5`（2026-12-04）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

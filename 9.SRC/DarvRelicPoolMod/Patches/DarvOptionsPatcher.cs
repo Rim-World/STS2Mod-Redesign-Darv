@@ -26,6 +26,13 @@ public sealed class DarvOptionsPatcher : IPatchMethod
             {
                 return true; // 无 Owner 时不干预（理论不发生）
             }
+            // 未知角色、mod 角色、关闭职业：交还原版方法。
+            // 113/114 的原版 GenerateInitialOptions 内部会执行 AllowedOptions；
+            // 旧实现复制回退逻辑会绕过这层过滤，也会错过未来版本的修正。
+            if (!DarvOptionPool.ShouldUseCustomPool(__instance.Owner))
+            {
+                return true;
+            }
             __result = DarvOptionPool.Generate(__instance, __instance.Owner);
             return false;
         }

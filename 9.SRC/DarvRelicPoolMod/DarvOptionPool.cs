@@ -21,6 +21,7 @@ namespace DarvRelicPoolMod;
 /// 选项3 = 尘封魔典 50% / 角色专属池 50%（池内均等）
 ///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师 = 三件先古遗物，排除已持有稀有版的对应件；
 ///     空池（三件稀有全持有）→ 100% 魔典；魔典守卫（无先古卡）→ 100% 角色池）
+/// 只处理五个原版职业且对应开关开启的情况；未知角色/关闭职业由补丁交还原版方法。
 /// </summary>
 public static class DarvOptionPool
 {
@@ -44,31 +45,70 @@ public static class DarvOptionPool
         ModelDb.Relic<SneckoEye>(),
     };
 
+    /// <summary>
+    /// 只有五个原版职业且对应开关开启时才允许自定义池。
+    /// 未知角色/关闭职业必须由补丁返回 true，让游戏执行当前版本的原版 GenerateInitialOptions
+    /// （113/114 的原版方法包含 AllowedOptions 过滤，不能再用旧逻辑副本代替）。
+    /// </summary>
+    public static bool ShouldUseCustomPool(Player owner)
+    {
+        var entry = owner.Character.Id.Entry.ToUpperInvariant();
+        return IsKnownCharacter(entry) && DarvSettings.Current.IsEnabledForCharacter(entry);
+    }
+
     public static IReadOnlyList<EventOption> Generate(Darv darv, Player owner)
     {
-        var settings = DarvSettings.Current;
-        var entry = owner.Character.Id.Entry.ToUpperInvariant();
-
-        // 未知角色（mod 角色/未来新角色）无专属池与开关 → 回退原版逻辑（用户决策）；
-        // 已知角色按职业开关：关闭 → 回退该版本原版逻辑
-        if (!IsKnownCharacter(entry) || !settings.IsEnabledForCharacter(entry))
+        if (!ShouldUseCustomPool(owner))
         {
-            return VanillaFallbackPool.Generate(darv, owner);
+            throw new InvalidOperationException(
+                "Custom Darv pool requested for an unknown or disabled character.");
         }
 
+        var settings = DarvSettings.Current;
+        var entry = owner.Character.Id.Entry.ToUpperInvariant();
         var rng = darv.Rng;
 
-        // 符文金字塔（用户决策）：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现）
+        // 114 的 AllowedOptions 只在原版方法内部执行；自定义 Prefix 必须自行过滤。
+        // 107/111 的 IsAllowed 恒为 true，过滤不改变旧版本的随机序列。
+        var slot1Pool = AllowedPool(Slot1Pool, owner);
+        var slot2Pool = AllowedPool(BuildSlot2Pool(settings, entry), owner);
+        if (slot1Pool.Count == 0 || slot2Pool.Count == 0)
+        {
+            throw new InvalidOperationException("No allowed relic remains in slot 1 or slot 2.");
+        }
+
+        // 符文金字塔（用户决策）：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现）。
+        // 先保留原有的随机数消耗，再剔除被当前模式禁止的金字塔。
+        var pyramid = ModelDb.Relic<RunicPyramid>();
+        bool pyramidAllowed = IsAllowed(pyramid, owner);
         bool pyramidInSlot1 = rng.NextDouble() < 0.2;
+        if (pyramidInSlot1 && !pyramidAllowed)
+        {
+            pyramidInSlot1 = false;
+        }
         bool pyramidInSlot2 = !pyramidInSlot1 && rng.NextDouble() < 0.2;
+        if (pyramidInSlot2 && !pyramidAllowed)
+        {
+            pyramidInSlot2 = false;
+        }
 
         var options = new List<EventOption>(3)
         {
-            MakeRelicOption(darv, pyramidInSlot1 ? ModelDb.Relic<RunicPyramid>() : rng.NextItem(Slot1Pool)),
-            MakeRelicOption(darv, pyramidInSlot2 ? ModelDb.Relic<RunicPyramid>() : rng.NextItem(BuildSlot2Pool(settings, entry))),
+            MakeRelicOption(darv, pyramidInSlot1 ? pyramid : rng.NextItem(slot1Pool)),
+            MakeRelicOption(darv, pyramidInSlot2 ? pyramid : rng.NextItem(slot2Pool)),
             MakeSlot3Option(darv, owner, settings, rng),
         };
         return options;
+    }
+
+    private static List<RelicModel> AllowedPool(IEnumerable<RelicModel> source, Player owner)
+    {
+        return source.Where(relic => IsAllowed(relic, owner)).ToList();
+    }
+
+    private static bool IsAllowed(RelicModel relic, Player owner)
+    {
+        return relic.IsAllowed(owner.RunState);
     }
 
     /// <summary>
@@ -108,7 +148,7 @@ public static class DarvOptionPool
 
     private static EventOption MakeSlot3Option(Darv darv, Player owner, DarvSettings settings, Rng rng)
     {
-        bool tomeAvailable = HasAncientCards(owner);
+        bool tomeAvailable = HasAncientCards(owner) && IsAllowed(ModelDb.Relic<DustyTome>(), owner);
         var characterPool = BuildCharacterPool(owner, settings);
 
         // 空池（储君/亡灵契约师三件稀有遗物全持有）：100% 魔典（用户决策）。
@@ -117,8 +157,8 @@ public static class DarvOptionPool
         {
             if (!tomeAvailable)
             {
-                MegaCrit.Sts2.Core.Logging.Log.Warn($"{ModEntry.ModId}: empty character pool and no Ancient cards; slot 3 -> Runic Pyramid (extreme fallback).");
-                return MakeRelicOption(darv, ModelDb.Relic<RunicPyramid>());
+                MegaCrit.Sts2.Core.Logging.Log.Warn($"{ModEntry.ModId}: empty character pool and no Ancient cards; delegating slot 3 to vanilla.");
+                throw new InvalidOperationException("No allowed option remains for slot 3.");
             }
             return MakeDustyTomeOption(darv, owner);
         }
@@ -148,22 +188,22 @@ public static class DarvOptionPool
         switch (entry)
         {
             case "IRONCLAD":
-                return settings.SwapMarkOfPainNuclearBattery
+                return AllowedPool(settings.SwapMarkOfPainNuclearBattery
                     ? NewPool(ModelDb.Relic<RunicCube>(), ModelDb.Relic<NuclearBattery>())
-                    : NewPool(ModelDb.Relic<RunicCube>(), ModelDb.Relic<MarkOfPain>());
+                    : NewPool(ModelDb.Relic<RunicCube>(), ModelDb.Relic<MarkOfPain>()), owner);
             case "SILENT":
-                return NewPool(ModelDb.Relic<HoveringKite>(), ModelDb.Relic<WristBlade>());
+                return AllowedPool(NewPool(ModelDb.Relic<HoveringKite>(), ModelDb.Relic<WristBlade>()), owner);
             case "DEFECT":
-                return settings.SwapMarkOfPainNuclearBattery
+                return AllowedPool(settings.SwapMarkOfPainNuclearBattery
                     ? NewPool(ModelDb.Relic<MarkOfPain>(), ModelDb.Relic<Inserter>())
-                    : NewPool(ModelDb.Relic<NuclearBattery>(), ModelDb.Relic<Inserter>());
+                    : NewPool(ModelDb.Relic<NuclearBattery>(), ModelDb.Relic<Inserter>()), owner);
             case "REGENT":
             {
                 var pool = new List<RelicModel>(3);
                 if (!HasRelic(owner, ModelDb.Relic<LunarPastry>())) pool.Add(ModelDb.Relic<AncientLunarPastry>());
                 if (!HasRelic(owner, ModelDb.Relic<MiniRegent>())) pool.Add(ModelDb.Relic<AncientMiniRegent>());
                 if (!HasRelic(owner, ModelDb.Relic<OrangeDough>())) pool.Add(ModelDb.Relic<AncientOrangeDough>());
-                return pool;
+                return AllowedPool(pool, owner);
             }
             case "NECROBINDER":
             {
@@ -171,7 +211,7 @@ public static class DarvOptionPool
                 if (!HasRelic(owner, ModelDb.Relic<Bookmark>())) pool.Add(ModelDb.Relic<AncientBookmark>());
                 if (!HasRelic(owner, ModelDb.Relic<IvoryTile>())) pool.Add(ModelDb.Relic<AncientIvoryTile>());
                 if (!HasRelic(owner, ModelDb.Relic<BigHat>())) pool.Add(ModelDb.Relic<AncientBigHat>());
-                return pool;
+                return AllowedPool(pool, owner);
             }
             default:
                 return [];
