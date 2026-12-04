@@ -2,7 +2,7 @@
 
 本目录沉淀可复用的知识、调研结论与报告：T = 任务执行沉淀的知识与失败经验，R = 用户要求出具的报告（可行性、调研、审查），E = 关键证据陈列。工程决策见 1.ADR/，施工计划见 2.PLANS/，设计文档见 4.SDD/。
 
-> 时效说明：001–021 包含 107、113、三语、条件编译、1.0.5/1.1.0 等历史版本事实；这些记录不等于 1.2.3 的支持范围。当前事实以 022–025、PRD、SDD、SPEC 与 README 为准。
+> 时效说明：001–021 包含 107、113、三语、条件编译、1.0.5/1.1.0 等历史版本事实；这些记录不等于 1.2.4 的支持范围。当前事实以 022–026、PRD、SDD、SPEC 与 README 为准。
 
 ## 文档清单
 
@@ -17,7 +17,7 @@
 | 007 | T | [RitsuLib 设置多语言与重启方案](007-T-RitsuLib设置多语言与重启方案.md) | `ModSettingsText.I18N` 自动语言切换（含游戏内即时切换）、语言查询 API、「保存并重启」方案对比与 Steam 风险 |
 | 008 | T | [塔1六遗物塔2机制映射](008-T-塔1六遗物塔2机制映射.md) | 符文立方体/痛楚印记/悬浮风筝/袖剑/核能电池/机械臂 → 塔2 机制对位（全部直接可行，附现成模板与行号）；塔2 状态牌体系说明 |
 | 009 | R | [塔1 BOSS 遗物移植评估报告](009-R-塔1Boss遗物移植评估报告.md) | 塔1 BOSS 遗物整体移植到塔2 的可行性、工作量与风险分级 |
-| 010 | T | [手动测试方案](010-T-手动测试方案.md) | 当前 1.2.3 手动测试流程：安装、三槽位统计、15 件遗物、设置（含愚者蛇眼开关）、图鉴、14 语言、111.1/114.0 边界、战斗开始格挡回归；含控制台 `ancient DARV` 用法与统计模板 |
+| 010 | T | [手动测试方案](010-T-手动测试方案.md) | 当前 1.2.4 手动测试流程：安装、三槽位统计、15 件遗物、设置（含愚者蛇眼开关）、图鉴、14 语言、111.1/114.0 边界、战斗开始格挡回归；含控制台 `ancient DARV` 用法与统计模板 |
 | 011 | T | [pck 解包方法与达弗 CG 定位](011-T-pck解包方法与达弗CG定位.md) | Godot pack format 3 头部与目录结构、ctex→WebP→PNG 提取法；达弗全部资源路径（事件 CG、纪元立绘、图标）；产出 `pics/darv.png` |
 | 012 | R | [v0.113 兼容性评估](012-R-v0.113兼容性评估.md) | v0.113.0 初版评估：源码层未发现失效点；记录 `AllowedOptions` 过滤被 Prefix 绕过、`RelicModel.IsAllowed` 改非虚。**结论已于 2026-11-13 23:27 更正**，见 013 |
 | 013 | R | [v0.113 兼容性与愚者回落核查](013-R-v0.113兼容性与愚者回落核查.md) | 修正 012：113 删除三参 `RelicOption`，旧 DLL 运行时 `MissingMethodException`；`AllPossibleOptions` 迭代器让异常逃出补丁；愚者路径选择正确但回退执行不干净；含日志、IL 差集与修复建议 |
@@ -33,6 +33,7 @@
 | 023 | T | [先古遗物效果调整](023-T-先古遗物效果调整.md) | 1.2.1：迷你储君 1/2/3；肥料识别悲伤与喜悦 1/2/3；`CardPileCmd` 与 `CardCmd.Transform` 钩子证据；14 语言官方术语 |
 | 024 | R | [文档全面审计与修正](024-R-文档审计与修正.md) | 首轮 30 项 + 独立复核 36 项，累计 66 项文档问题：支持矩阵、状态值、条款废止、历史标记、索引、测试登记、产物与隐私清单；含验证与剩余历史说明 |
 | 025 | T | [战斗开始格挡丢失排查](025-T-战斗开始格挡丢失排查.md) | 1.2.3：`DivineRight.AfterRoomEntered` 早于 `IsInProgress`，`GainBlock` 返回 0；暂存到 `BeforeCombatStart` 发放；含源码行号与 IL 证据 |
+| 026 | T | [RitsuLib 0.6.16 升级核对](026-T-RitsuLib-0.6.16升级核对.md) | 1.2.4：主工程改用 0.111.0 兼容包、愚者用主包；0.6.0 破坏性变更逐项核对；无业务代码迁移；构建/安装证据与实机边界 |
 
 ## 第三方资料留档
 
@@ -57,7 +58,7 @@
 - `8.Mod-Sources\BaseLib-StS2\`、`8.Mod-Sources\STS2-RitsuLib\`：基础库本地仓库副本；RitsuLib 解包产物在 `7.Mod-Decompiled/ritsulib-decompiled*`。
 - `8.Mod-Sources\ModTemplate-StS2\`：Alchyr 官方 mod 模板（BaseLib 依赖）。
 - 线上：BaseLib Wiki（alchyr.github.io/BaseLib-Wiki）、RitsuLib 文档（sts2-ritsulib.ritsukage.com）、ModTemplate Wiki。
-- 游戏：`C:\Game\Steam\steamapps\common\Slay the Spire 2`（当前 v0.114.0；日志中 RitsuLib 0.6.16，compat branch 0.114.0）。
+- 游戏：`C:\Game\Steam\steamapps\common\Slay the Spire 2`（当前安装 v0.111.1；0.114.0 参考与无头日志保留；RitsuLib 0.6.16，当前日志为 compat branch 0.111.0）。
 
 ## 目录结构
 

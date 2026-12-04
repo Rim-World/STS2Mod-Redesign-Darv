@@ -6,7 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod</RootNamespace>
     <AssemblyName>DarvRelicPoolMod</AssemblyName>
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
 
     <!-- 本机路径 -->
     <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
@@ -38,7 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="STS2.RitsuLib" Version="0.5.14" />
+    <PackageReference Include="STS2.RitsuLib.Compat.0.111.0" Version="0.6.16" />
     <!-- 公开化 sts2 程序集：允许访问 protected/private 成员（官方模板做法） -->
     <PackageReference Include="Krafs.Publicizer" Version="2.2.0" PrivateAssets="all" />
     <Publicize Include="sts2" />

@@ -6,7 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod.Fool</RootNamespace>
     <AssemblyName>DarvRelicPoolMod.Fool</AssemblyName>
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
     <DefineConstants>$(DefineConstants);STS2_FOOL</DefineConstants>
 
     <!-- 仅面向 0.114.0；由主程序集在运行时检测到愚者类型后加载。 -->
@@ -41,7 +41,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="STS2.RitsuLib" Version="0.5.14" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
     <PackageReference Include="Krafs.Publicizer" Version="2.2.0" PrivateAssets="all" />
     <Publicize Include="sts2" />
   </ItemGroup>

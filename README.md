@@ -8,9 +8,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.2.3 |
+| 版本 | 1.2.4 |
 | 作者 | 再玩小卡组找人弄你 |
-| 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
+| 依赖 | `STS2-RitsuLib ≥ 0.6.16` |
 | 最低游戏版本 | 0.111.1（同一包体支持 0.111.1 与 0.114.0） |
 
 ## 功能
@@ -50,7 +50,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 1.2.3 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
+- 1.2.4 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。1.2.4 把编译基线升到 RitsuLib 0.6.16，玩法和 1.2.3 相同。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.x 且检测到 `ImpaledPower` 后动态加载。
 - 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。实机玩法回归尚未完成，见 `3.DOCS/022-T-单包体与14语言实施.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
@@ -60,9 +60,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 1.2.3 尚未制作公开 zip/工坊发布包；当前 1.2.3 安装源是 `10.OUTPUT/01-构建产物/战斗开始格挡修复第17版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.3。
+> 1.2.4 尚未制作公开 zip/工坊发布包；当前 1.2.4 安装源是 `10.OUTPUT/01-构建产物/RitsuLib依赖升级第18版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.4。
 
-1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.5.14；1.2.1 历史无头日志实测 0.6.16）；
+1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.6.16；当前工作坊运行时为 0.6.16）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
    `Slay the Spire 2/mods/DarvRelicPoolMod/`；
 3. 启动游戏，在 mod 列表中确认已加载。
@@ -76,7 +76,7 @@ cd 9.SRC/DarvRelicPoolMod
 ./build.ps1 -MainSts2DataDir "<0.111.1 reference directory>"
 ```
 
-`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把主/愚者两套 dll 与 pdb，加上 pck、json 复制到游戏 `mods/DarvRelicPoolMod/`。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。
+`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把主/愚者两套 dll 与 pdb，加上 pck、json 复制到游戏 `mods/DarvRelicPoolMod/`。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。本机游戏若切在 0.111.1，必须另传 `-FoolSts2DataDir "<0.114.0 reference directory>"`，否则愚者程序集找不到 0.114 专属类型。
 
 两条必须遵守的约束：
 
@@ -122,7 +122,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.2.3`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.2.4`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 
