@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -13,6 +14,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -28,6 +30,8 @@ namespace DarvRelicPoolMod.Relics;
 [RegisterRelic(typeof(DarvModRelicPool))]
 public sealed class AncientFertilizer : RelicModel
 {
+    private decimal _pendingBlock;
+
     public override string IconBaseName => "fertilizer";
 
     public override string PackedIconPath =>
@@ -87,13 +91,45 @@ public sealed class AncientFertilizer : RelicModel
             DynamicVars.Strength.BaseValue,
             Owner.Creature,
             null);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
+        if (CombatManager.Instance.IsInProgress)
+        {
+            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
+        }
+        else
+        {
+            // 生成可能发生在战斗正式 IsInProgress 之前；GainBlock 此时会返回 0。
+            _pendingBlock += DynamicVars.Block.BaseValue;
+        }
+
         await PowerCmd.Apply<AimPower>(
             context,
             Owner.Creature,
             DynamicVars["AimPower"].BaseValue,
             Owner.Creature,
             null);
+    }
+
+    public override async Task BeforeCombatStart()
+    {
+        if (_pendingBlock <= 0m)
+        {
+            return;
+        }
+
+        var block = _pendingBlock;
+        _pendingBlock = 0m;
+        await CreatureCmd.GainBlock(
+            Owner.Creature,
+            block,
+            DynamicVars.Block.Props,
+            null,
+            fast: true);
+    }
+
+    public override Task AfterCombatEnd(CombatRoom _)
+    {
+        _pendingBlock = 0m;
+        return Task.CompletedTask;
     }
 
     public override Task AfterObtained()

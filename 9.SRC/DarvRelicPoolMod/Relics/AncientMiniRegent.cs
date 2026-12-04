@@ -28,6 +28,7 @@ public sealed class AncientMiniRegent : RelicModel
 {
     private bool _strengthFromSpentUsedThisTurn;
     private bool _strengthFromGainedUsedThisTurn;
+    private decimal _pendingBlock;
     public override string IconBaseName => "mini_regent";
     
     public override string BigIconPath => "res://DarvRelicPoolMod/images/relics/ancient_mini_regent.png";
@@ -82,7 +83,34 @@ public sealed class AncientMiniRegent : RelicModel
             DynamicVars["VigorPower"].BaseValue,
             Owner.Creature,
             null);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
+
+        // 初始遗物 DivineRight 在 AfterRoomEntered 给辉星；此时战斗尚未 IsInProgress，
+        // CreatureCmd.GainBlock 会直接返回 0。先攒到 BeforeCombatStart，再真正加格挡。
+        if (CombatManager.Instance.IsInProgress)
+        {
+            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
+        }
+        else
+        {
+            _pendingBlock += DynamicVars.Block.BaseValue;
+        }
+    }
+
+    public override async Task BeforeCombatStart()
+    {
+        if (_pendingBlock <= 0m)
+        {
+            return;
+        }
+
+        var block = _pendingBlock;
+        _pendingBlock = 0m;
+        await CreatureCmd.GainBlock(
+            Owner.Creature,
+            block,
+            DynamicVars.Block.Props,
+            null,
+            fast: true);
     }
 
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
@@ -99,6 +127,7 @@ public sealed class AncientMiniRegent : RelicModel
     {
         _strengthFromSpentUsedThisTurn = false;
         _strengthFromGainedUsedThisTurn = false;
+        _pendingBlock = 0m;
         return Task.CompletedTask;
     }
 
