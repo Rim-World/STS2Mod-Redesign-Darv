@@ -6,11 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod</RootNamespace>
     <AssemblyName>DarvRelicPoolMod</AssemblyName>
-    <Version>1.1.0</Version>
-
-    <!-- 0.113+ 才存在愚者。107/111 构建传 -p:Sts2HasFool=false，排除愚者专属源码。 -->
-    <Sts2HasFool Condition="'$(Sts2HasFool)' == ''">true</Sts2HasFool>
-    <DefineConstants Condition="'$(Sts2HasFool)' == 'true'">$(DefineConstants);STS2_FOOL</DefineConstants>
+    <Version>1.2.0</Version>
 
     <!-- 本机路径 -->
     <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
@@ -21,6 +17,14 @@
     <!-- 多平台 MSIL 构建，忽略本地 sts2 平台架构差异警告 -->
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 主程序集必须能在 111.1 上加载，不得静态引用 114 专属愚者类型。
+         愚者内容由 ../DarvRelicPoolMod.Fool 链接同一份源码编译。 -->
+    <Compile Remove="Relics/AncientConductorsBaton.cs" />
+    <Compile Remove="Relics/AncientFertilizer.cs" />
+    <Compile Remove="Relics/AncientTwine.cs" />
+  </ItemGroup>
 
   <ItemGroup Condition="Exists('$(Sts2DataDir)')">
     <Reference Include="0Harmony">

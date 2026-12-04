@@ -9,7 +9,7 @@ namespace DarvRelicPoolMod;
 
 /// <summary>
 /// 设置页（ritsulib ModSettings）：5 职业开关 + 交换开关 + 蛇眼按钮行 + 联机说明 + 保存并退出。
-/// 文案经 I18N（eng/zhs/zht 三份）按游戏语言自动切换。
+/// 文案经 I18N（14 种语言）按游戏语言自动切换。
 /// 保存语义（用户设计）：**只有点击"保存并退出"才落盘；未保存的改动不生效、不保留**——
 /// 开关改动仅暂存（DeferredSaveBinding._pending），达弗选项始终按磁盘值生成；
 /// 退出设置界面（SettingsPendingResetPatcher）丢弃未保存改动，重进显示修改前状态。

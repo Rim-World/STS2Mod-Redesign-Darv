@@ -6,6 +6,7 @@
 |---|---|---|
 | 001 | [总体设计](001-总体设计.md) | 设计目标、系统架构、模块划分、达弗选项生成数据流、补丁策略、设置数据结构与写入语义、遗物实现要点、异常兜底、兼容策略、构建与测试方案、未验证项 |
 | 002 | [兼容与补丁组件](002-兼容与补丁组件.md) | 跨版本反射垫片、选项/图鉴/镜像/设置补丁的职责、边界、失败方式与依赖方向 |
+| 003 | [单包体与愚者可选程序集](003-单包体与愚者可选程序集.md) | 主/可选程序集边界、运行时探测与加载、111/114 降级、构建顺序 |
 
 ## 模块划分（当前）
 
@@ -14,7 +15,7 @@
 | 入口装配 | `ModEntry.cs` | 001 §2、§5 |
 | 选项生成 | `DarvOptionPool.cs`、`VanillaFallbackPool.cs`、`DarvAllPossibleOptions.cs` | 001 §4、002 §1.3、§1.8 |
 | 遗物 | `DarvModRelicPool.cs`、`Relics/*.cs` | 001 §8 |
-| 愚者版本门 | `FoolSupport.cs`、`Relics/AncientConductorsBaton.cs` 等 3 件 | 001 §3、§8、§14 |
+| 愚者版本门 | `FoolSupport.cs`、`9.SRC/DarvRelicPoolMod.Fool/*` | 003、001 §3、§8、§14 |
 | 设置 | `DarvSettings.cs`、`DarvSettingsUi.cs`、`DeferredSaveBinding.cs` | 001 §6、§7 |
 | 兼容层 | `RelicOptionCompat.cs`、`Patches/WristBladeCompatPatcher.cs`、`VanillaFallbackPool.cs` | 002 §1.1、§1.4、§1.8 |
 | 补丁 | `Patches/*.cs` | 001 §5、002 |

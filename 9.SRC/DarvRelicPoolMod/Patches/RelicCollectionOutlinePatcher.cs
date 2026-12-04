@@ -15,7 +15,7 @@ namespace DarvRelicPoolMod.Patches;
 /// 不再 patch NRelicCollectionEntry._Ready / NRelicCollectionCategory.LoadRelics：
 /// 这两个方法在 0.113 中已被其他补丁（MintySpire2、RitsuLib Transpiler）占用；
 /// 再叠加补丁会让 MonoMod JIT 钩子抛 ArgumentException，补丁体完全无法执行。
-/// LoadRelicNodes 是私有的建节点 helper，107/111/113 签名一致，当前没有其他 mod 补丁；
+/// LoadRelicNodes 是私有的建节点 helper，0.111.1/0.114.0 签名一致，当前没有其他 mod 补丁；
 /// 它在条目 _Ready 之后、NRelicCollection.LoadRelics 设置焦点邻居之前执行，排序不会破坏键盘导航。
 /// </summary>
 public sealed class RelicCollectionOutlinePatcher : IPatchMethod
@@ -28,7 +28,7 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        // 目标缺失时只忽略补丁，不影响 mod 加载；107/111/113 均存在。
+        // 目标缺失时只忽略补丁，不影响 mod 加载；0.111.1/0.114.0 均存在。
         PatchTarget.OptionalMethod<NRelicCollectionCategory>("LoadRelicNodes"),
     ];
 
@@ -116,7 +116,7 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
     }
 
     /// <summary>按角色映射颜色；互换开启时痛楚印记(原铁甲)/核能电池(原故障)互换归属。
-    /// 旧 6 件先古遗物：储君→橙、亡灵契约师→粉；0.113+ 愚者三件先古遗物→黄。</summary>
+    /// 旧 6 件先古遗物：储君→橙、亡灵契约师→粉；0.114.0 愚者三件先古遗物→黄。</summary>
     public static Color? GetOutlineColor(RelicModel relic, DarvSettings settings)
     {
         if (!IsModRelic(relic))
@@ -139,11 +139,9 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
         bool necrobinder = entry is "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_BOOKMARK"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_BIG_HAT"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE";
-#if STS2_FOOL
         bool fool = entry is "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_TWINE";
-#endif
 
         if (ironclad)
         {
@@ -161,12 +159,11 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
         {
             return StsColors.pink;
         }
-#if STS2_FOOL
         if (fool)
         {
-            return StsColors.yellow;
+            // 0.111 没有 StsColors.yellow；固定为 0.114 的愚者黄色。
+            return new Color("FFFA72");
         }
-#endif
         if (defect)
         {
             return StsColors.blue;

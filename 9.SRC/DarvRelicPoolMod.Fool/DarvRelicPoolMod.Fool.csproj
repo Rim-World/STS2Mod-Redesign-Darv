@@ -1,0 +1,48 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>DarvRelicPoolMod.Fool</RootNamespace>
+    <AssemblyName>DarvRelicPoolMod.Fool</AssemblyName>
+    <Version>1.2.0</Version>
+    <DefineConstants>$(DefineConstants);STS2_FOOL</DefineConstants>
+
+    <!-- 仅面向 0.114.0；由主程序集在运行时检测到愚者类型后加载。 -->
+    <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
+    <Sts2DataDir>$(Sts2Path)/data_sts2_windows_x86_64</Sts2DataDir>
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 源码留在主工程目录，由本工程链接编译，避免同一类型进入主程序集。 -->
+    <Compile Include="../DarvRelicPoolMod/Relics/AncientConductorsBaton.cs" Link="Relics/AncientConductorsBaton.cs" />
+    <Compile Include="../DarvRelicPoolMod/Relics/AncientFertilizer.cs" Link="Relics/AncientFertilizer.cs" />
+    <Compile Include="../DarvRelicPoolMod/Relics/AncientTwine.cs" Link="Relics/AncientTwine.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="DarvRelicPoolMod">
+      <HintPath>../DarvRelicPoolMod/.godot/mono/temp/bin/Debug/DarvRelicPoolMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(Sts2DataDir)')">
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="STS2.RitsuLib" Version="0.5.14" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.2.0" PrivateAssets="all" />
+    <Publicize Include="sts2" />
+  </ItemGroup>
+</Project>

@@ -5,8 +5,8 @@ namespace DarvRelicPoolMod;
 
 /// <summary>
 /// 设置模型（ModDataStore JSON 持久化，公共属性序列化）。
-/// 5 个基础职业 + 0.113+ 愚者开关默认全开；交换开关默认关闭；5 角色"槽位2 异蛇之眼"开关默认全开。
-/// 愚者开关仅在 0.113+ 构建中显示；107/111 构建保留字段但不显示。
+/// 5 个基础职业 + 0.114.0 愚者开关默认全开；交换开关默认关闭；5 角色"槽位2 异蛇之眼"开关默认全开。
+/// 愚者开关仅在 0.114.0 加载可选程序集后显示；0.111.1 保留字段但不显示。
 /// 生效语义（用户设计）：**无快照 + 只有"保存并退出"才落盘生效**。
 /// - Current 直接读磁盘态（ModDataStore 内部实例，只读使用，绝不可修改——修改会污染存储内部对象）
 /// - 未保存的改动只存在于 DeferredSaveBinding 的暂存（_pending），不生效、退出设置界面即丢弃
@@ -20,7 +20,7 @@ public sealed class DarvSettings
     public bool RegentEnabled { get; set; } = true;
     public bool NecrobinderEnabled { get; set; } = true;
 
-    /// <summary>愚者开关；0.113+ 才显示。默认开启，与其余职业一致。</summary>
+    /// <summary>愚者开关；0.114.0 才显示。默认开启，与其余职业一致。</summary>
     public bool FoolEnabled { get; set; } = true;
 
     /// <summary>交换铁甲战士池的痛楚印记与故障机器人池的核能电池。</summary>

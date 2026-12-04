@@ -19,11 +19,11 @@ namespace DarvRelicPoolMod;
 ///         蛇眼开关关闭时剔除异蛇之眼）
 /// 符文金字塔：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现；总概率 36%）
 /// 选项3 = 尘封魔典 50% / 角色专属池 50%（池内均等）
-///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师/0.113+ 愚者 = 三件先古遗物，
+///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师/0.114.0 愚者 = 三件先古遗物，
 ///     排除已持有稀有版的对应件；空池（三件稀有全持有）→ 100% 魔典；
 ///     魔典守卫（无先古卡）→ 100% 角色池）
 /// 只处理已适配的原版职业且对应开关开启的情况；未知角色/关闭职业由补丁交还原版方法。
-/// 107/111 构建不编译愚者分支。
+/// 主程序集不编译愚者分支；0.114.0 由可选程序集注入。
 /// </summary>
 public static class DarvOptionPool
 {
@@ -71,7 +71,7 @@ public static class DarvOptionPool
         var rng = darv.Rng;
 
         // 114 的 AllowedOptions 只在原版方法内部执行；自定义 Prefix 必须自行过滤。
-        // 107/111 的 IsAllowed 恒为 true，过滤不改变旧版本的随机序列。
+        // 0.111.1 的 IsAllowed 恒为 true；0.114.0 的过滤规则仍然生效。
         var slot1Pool = AllowedPool(Slot1Pool, owner);
         var slot2Pool = AllowedPool(BuildSlot2Pool(settings, entry), owner);
         if (slot1Pool.Count == 0 || slot2Pool.Count == 0)
@@ -129,11 +129,8 @@ public static class DarvOptionPool
 
     private static bool IsKnownCharacter(string entry)
     {
-#if STS2_FOOL
-        return entry is "IRONCLAD" or "SILENT" or "DEFECT" or "REGENT" or "NECROBINDER" or "FOOL";
-#else
-        return entry is "IRONCLAD" or "SILENT" or "DEFECT" or "REGENT" or "NECROBINDER";
-#endif
+        return entry is "IRONCLAD" or "SILENT" or "DEFECT" or "REGENT" or "NECROBINDER"
+            || (entry == "FOOL" && FoolSupport.IsAvailable);
     }
 
     /// <summary>
@@ -219,16 +216,16 @@ public static class DarvOptionPool
                 if (!HasRelic(owner, ModelDb.Relic<BigHat>())) pool.Add(ModelDb.Relic<AncientBigHat>());
                 return AllowedPool(pool, owner);
             }
-#if STS2_FOOL
             case "FOOL":
             {
+                if (!FoolSupport.IsAvailable || FoolSupport.Integration == null)
+                {
+                    return [];
+                }
                 var pool = new List<RelicModel>(3);
-                if (!HasRelic(owner, ModelDb.Relic<ConductorsBaton>())) pool.Add(ModelDb.Relic<AncientConductorsBaton>());
-                if (!HasRelic(owner, ModelDb.Relic<Fertilizer>())) pool.Add(ModelDb.Relic<AncientFertilizer>());
-                if (!HasRelic(owner, ModelDb.Relic<Twine>())) pool.Add(ModelDb.Relic<AncientTwine>());
+                FoolSupport.Integration.AddSlot3Relics(owner, pool);
                 return AllowedPool(pool, owner);
             }
-#endif
             default:
                 return [];
         }

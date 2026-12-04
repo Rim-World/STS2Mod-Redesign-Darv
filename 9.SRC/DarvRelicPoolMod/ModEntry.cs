@@ -23,6 +23,7 @@ public static class ModEntry
         {
             var assembly = Assembly.GetExecutingAssembly();
             ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
+            FoolSupport.Initialize(assembly);
 
             // 设置数据存储（设置页与运行期读取共用）
             using (RitsuLibFramework.BeginModDataRegistration(ModId))

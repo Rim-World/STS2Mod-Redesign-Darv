@@ -32,7 +32,7 @@ public static class RelicOptionCompat
 
     /// <summary>
     /// 创建遗物选项。全部调用点都沿用原版无参调用的默认值：
-    /// pageName = "INITIAL"，107/111 的 customDonePage = null；113 的两参重载没有 donePage。
+    /// pageName = "INITIAL"，0.111.1 的 customDonePage = null；113 的两参重载没有 donePage。
     /// </summary>
     public static EventOption Create(AncientEventModel darv, RelicModel relic)
     {
