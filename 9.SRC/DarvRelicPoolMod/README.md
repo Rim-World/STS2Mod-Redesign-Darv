@@ -14,7 +14,7 @@ This mod has three design goals:
 
 ## 2\. Main Features
 
-This mod redesigns the three options of Ancient Darv. It affects the five base characters in every supported build, and also The Fool in 0.114.0 builds.
+This mod redesigns the three options of Ancient Darv. It affects the five base characters in every supported environment, and also The Fool when running on 0.114.0.
 
 **Option 1**: Runic Pyramid is checked first at a 20% chance; if it misses, the chance is split evenly among Astrolabe / Black Star / Empty Cage / Pandora's Box / Calling Bell.
 
@@ -32,7 +32,7 @@ The character relic pool is as follows:
 - Necrobinder: Ancient Bookmark, Ancient Big Hat, Ancient Ivory Tile (~16.7% each)
 - The Fool (0.114.0): Ancient Conductor's Baton, Ancient Fertilizer, Ancient Twine (~16.7% each)
 
-The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 1. The nine new Ancient relics for the Regent/Necrobinder/The Fool are upgraded versions of their Rare relics. The Fool effects: Ancient Conductor's Baton reduces attack damage by 35% after you gain at least two Melodies; Ancient Fertilizer grants 1 Strength, 2 Block, and 3 Aim whenever you create a Sadness or Joy; Ancient Twine grants 1 Energy and 5 Block whenever you Dislodge an Arrow. The other effects are:
+The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 1. The nine new Ancient relics for the Regent/Necrobinder/The Fool are upgraded versions of their Rare relics. The Fool effects: Ancient Conductor's Baton makes you take 35% less attack damage until your next turn after you gain at least two Melodies; Ancient Fertilizer grants 1 Strength, 2 Block, and 3 Aim whenever you create a Sadness or Joy; Ancient Twine grants 1 Energy and 5 Block whenever you Dislodge an Arrow. The other effects are:
 
 - Ancient Lunar Pastry: At the end of your turn, gain 2 Stars.
 - Ancient Mini Regent: Each turn, the first time you gain Stars and the first time you spend Stars, gain 1 Strength, 2 Vigor, and 3 Block.
@@ -45,7 +45,7 @@ The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 
 
 You can configure this mod on the RitsuLib settings page; settings can only be saved by clicking the "Save and Quit the Game" button at the very bottom.
 
-1. You can toggle each character individually; 0.114.0 builds also show The Fool toggle. When disabled, all three Darv options for that character return to the vanilla effects and probabilities.
+1. You can toggle each character individually; the 0.114.0 runtime also shows The Fool toggle. When disabled, all three Darv options for that character return to the vanilla effects and probabilities.
 2. You can swap the Ironclad's Mark of Pain with the Defect's Nuclear Battery. This option exists because the Ironclad's status-card system in STS1 was ported to the Defect in STS2.
 3. You can set whether Snecko Eye appears in a character's Darv Option 2. This option exists because Snecko Eye clearly fits the Regent very poorly: his expensive cards are expensive in star cost rather than energy cost.
 
@@ -55,7 +55,7 @@ If you own all three Rare relics, Darv's Option 3 becomes 100% Dusty Tome. (This
 
 ## 4\. Impact (Based on My Understanding of the Game)
 
-Runic Pyramid's overall chance is raised to 36%, compared to 31.25% in the 0.107.x and about 25% in the 0.111.0;
+Runic Pyramid's overall chance is raised to 36%, compared to 31.25% in the historical 0.107.x and about 25% in 0.111.0;
 
 Originally, Sozu and Ectoplasm could only appear in Act 2. They can now also appear in Act 3 , with their negative effects significantly reduced.
 
@@ -71,7 +71,7 @@ This mod supports 14 languages: eng, zhs, zht, deu, esp, fra, ind, ita, jpn, kor
 
 This mod depends on the base mod RitsuLib (minimum version 0.5.14).
 
-1.2.1 is a single package for 0.111.1 and 0.114.0 and adds The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported.
+1.2.1 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported.
 
 In theory, as long as there are no major API updates or changes to game content, this mod should automatically adapt to new versions without any modification.
 
@@ -79,7 +79,7 @@ In theory, as long as there are no major API updates or changes to game content,
 
 This mod is implemented on the RitsuLib patcher framework (Harmony patches): it replaces Darv's option generation, the enumeration and display of the collection subcategory, and the settings page and saving.
 
-The art assets of the six STS1 relics are cropped to fit STS2; the custom Ancient relics reuse official assets. The Fool's three Ancient icons are rendered at 180 degrees; the older six are horizontally mirrored.
+The art assets of the six STS1 relics are cropped to fit STS2; the nine custom Ancient relics reuse official assets. The Fool's three Ancient icons are rendered at 180 degrees; the older six are horizontally mirrored.
 
 Known limitations: multiplayer compatibility has not been carefully tested; characters other than the five base characters and The Fool (mod characters and future new characters) automatically fall back to the vanilla Darv logic.
 

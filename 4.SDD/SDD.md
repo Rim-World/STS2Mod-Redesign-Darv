@@ -12,13 +12,13 @@
 
 | 模块 | 对应源码 | 设计文档 |
 |---|---|---|
-| 入口装配 | `ModEntry.cs` | 001 §2、§5 |
+| 入口装配 | `ModEntry.cs` | 001 §2、§3 |
 | 选项生成 | `DarvOptionPool.cs`、`VanillaFallbackPool.cs`、`DarvAllPossibleOptions.cs` | 001 §4、002 §1.3、§1.8 |
-| 遗物 | `DarvModRelicPool.cs`、`Relics/*.cs` | 001 §8 |
-| 愚者版本门 | `FoolSupport.cs`、`9.SRC/DarvRelicPoolMod.Fool/*` | 003、001 §3、§8、§14 |
-| 设置 | `DarvSettings.cs`、`DarvSettingsUi.cs`、`DeferredSaveBinding.cs` | 001 §6、§7 |
+| 遗物 | `DarvModRelicPool.cs`、`Relics/*.cs` | 001 §7 |
+| 愚者版本门 | `FoolSupport.cs`、`9.SRC/DarvRelicPoolMod.Fool/*` | 003、001 §3、§8 |
+| 设置 | `DarvSettings.cs`、`DarvSettingsUi.cs`、`DeferredSaveBinding.cs` | 001 §6 |
 | 兼容层 | `RelicOptionCompat.cs`、`Patches/WristBladeCompatPatcher.cs`、`VanillaFallbackPool.cs` | 002 §1.1、§1.4、§1.8 |
 | 补丁 | `Patches/*.cs` | 001 §5、002 |
-| 构建与资源 | `build.ps1`、`export_presets.cfg`、`project.godot` | 001 §11 |
+| 构建与资源 | `build.ps1`、`export_presets.cfg`、`project.godot` | 001 §9 |
 
 > 模块划分如需增减，先在 2.PLANS/ 立项并在本表登记，再动代码。

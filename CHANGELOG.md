@@ -4,12 +4,18 @@
 
 ## 未发布
 
+### 文档
+
+- 2026-12-05：全面审计项目文档，校正 0.111.1/0.114.0 支持矩阵、14 语言、15 件遗物、24/27 图鉴清单、快照状态与历史文档标记；提交待回填。
+
+## 仓库整理 - 2026-12-04
+
 ### 变更
 
 - 仓库整理为 AGENTS 十目录结构：`adr/`→`1.ADR/`、`plans/`→`2.PLANS/`、`docs/`+`research/`→`3.DOCS/`、`src/`→`9.SRC/`、`mods/`→`10.OUTPUT/01-构建产物/`、`TEMP/`→`TMP/`+`TOOLS/scripts/`。
 - 文档按编号重命名并重建索引；新增 `4.SDD/`、`7.ChangeLog/`、`PRIVACY/`、`TMP/`、`TOOLS/` 与根 `CHANGELOG.md`、`.gitignore`。
 - 2026-12-04：补 `1.PRD/`、`6.SPEC/`、`8.TEST/`；`5.ChangeLog/`→`7.ChangeLog/`；`10.OUTPUT/output.md`→`10.OUTPUT/OUTPUT.md`；TMP 按版本归档；源码根新增 `9.SRC/DarvRelicPoolMod/CHANGELOG.md`。
-- 代码内容未做任何修改。
+- 该次仓库整理未修改游戏代码。
 
 提交编号：`8fe5b8b1ccdb340387eabd7c541bd1db8171eda3`
 
@@ -23,7 +29,7 @@
 - 先古肥料：生成悲伤或喜悦时，获得 1 点力量、2 点格挡、3 点瞄准。
 - 喜悦包括「喜悦之拳」「狂喜」等直接生成或变化生成的卡牌。
 - 14 种语言同步更新；使用官方喜悦与活力术语，数值使用动态占位符。
-- 回收旧构建快照「113兼容修复第10版」。
+- 回收旧构建快照「113兼容修复第10版」与「愚者适配第12版」。
 - 最终 1:1 封面定稿：达弗主图、六件塔1遗物放大；替换 mod 封面。
 
 ### 验证
@@ -42,7 +48,7 @@
 
 ### 新增
 
-- 同一发布包支持 0.111.1 与 0.114.0；新增 `DarvRelicPoolMod.Fool.dll` 可选程序集，0.114.0 检测到愚者类型后加载。
+- 同一发布包支持 0.111.1 与 0.114.0；新增 `DarvRelicPoolMod.Fool.dll` 可选程序集，0.114.x 且检测到 `ImpaledPower` 后加载。
 - 补 11 种语言，合计 14 种：eng、zhs、zht、deu、esp、fra、ind、ita、jpn、kor、pol、ptb、rus、spa。
 - 14 语言遗物文件 45 键、设置文件 36 键；能量统一使用 `{Energy:energyIcons()}`。
 

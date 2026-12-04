@@ -1,4 +1,4 @@
-"""T-004: 1.1.0 Fool content static checks.
+"""T-004: 1.1.0 Fool content static checks (historical; current check is T-007).
 
 Checks source assets, localization tokens, conditional compilation markers,
 export list, and version metadata. Does not launch the game.

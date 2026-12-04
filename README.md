@@ -42,7 +42,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ### 设置页（RitsuLib）
 
-1. 5 个基础职业开关；0.114.0 额外显示愚者开关；关闭后该职业三个选项完全回退到**该版本原版**逻辑；
+1. 5 个基础职业开关；0.114.0 运行环境额外显示愚者开关；关闭后该职业三个选项完全回退到**该版本原版**逻辑；
 2. 铁甲战士「痛楚印记」与 故障机器人「核能电池」互换（塔2 把塔1 的状态牌体系给了故障机器人）；
 3. 5 个「槽位 2 异蛇之眼出现开关」按职业分开（蛇眼的加费逻辑对储君适配很差）；
 4. 联机说明；
@@ -51,7 +51,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 ## 兼容性
 
 - 1.2.1 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
-- 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.0 检测到愚者类型后动态加载。
+- 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.x 且检测到 `ImpaledPower` 后动态加载。
 - 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。实机玩法回归尚未完成，见 `3.DOCS/022-T-单包体与14语言实施.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
@@ -60,8 +60,10 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.5.14）；
-2. 把发布包内的 `DarvRelicPoolMod.dll`、`DarvRelicPoolMod.Fool.dll`、`DarvRelicPoolMod.pck`、`DarvRelicPoolMod.json` 放入
+> 1.2.1 尚未制作公开 zip/工坊发布包；当前 1.2.1 安装源是 `10.OUTPUT/01-构建产物/封面定稿第15版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.1。
+
+1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.5.14；1.2.1 无头日志实测 0.6.16）；
+2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
    `Slay the Spire 2/mods/DarvRelicPoolMod/`；
 3. 启动游戏，在 mod 列表中确认已加载。
 
@@ -74,7 +76,7 @@ cd 9.SRC/DarvRelicPoolMod
 ./build.ps1 -MainSts2DataDir "<0.111.1 reference directory>"
 ```
 
-`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把 dll/pdb/pck/json 复制到游戏 `mods/DarvRelicPoolMod/`。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。
+`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把主/愚者两套 dll 与 pdb，加上 pck、json 复制到游戏 `mods/DarvRelicPoolMod/`。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。
 
 两条必须遵守的约束：
 
@@ -90,6 +92,7 @@ STS2Mod-达弗修改/
 ├── CHANGELOG.md         # Keep a Changelog 单文件更新日志
 ├── LICENSE              # MIT
 ├── 1.PRD/               # 产品需求与验收（索引 PRD.md；用户 prompt 不入库）
+├── 1.ADR/               # 架构决策记录（索引 ADR.md）
 ├── 2.PLANS/             # 施工计划与回填（索引 PLANS.md）
 ├── 3.DOCS/              # 知识与调研报告（索引 DOCS.md）
 ├── 4.SDD/               # 软件设计文档（索引 SDD.md）

@@ -50,7 +50,7 @@ public static class DarvOptionPool
     /// <summary>
     /// 只有五个原版职业且对应开关开启时才允许自定义池。
     /// 未知角色/关闭职业必须由补丁返回 true，让游戏执行当前版本的原版 GenerateInitialOptions
-    /// （113/114 的原版方法包含 AllowedOptions 过滤，不能再用旧逻辑副本代替）。
+    /// （0.114.0 的原版方法包含 AllowedOptions 过滤，不能再用旧逻辑副本代替）。
     /// </summary>
     public static bool ShouldUseCustomPool(Player owner)
     {
@@ -155,7 +155,7 @@ public static class DarvOptionPool
         var characterPool = BuildCharacterPool(owner, settings);
 
         // 空池（储君/亡灵契约师三件稀有遗物全持有）：100% 魔典（用户决策）。
-        // 魔典不可用（理论不发生：mod 仅对官方 5 职业生效且均有先古卡）→ 极端兜底符文金字塔 + Warn。
+        // 魔典不可用且职业池为空（理论不发生：已适配角色均有先古卡）→ 抛异常，由补丁交还原版并记录 Warn。
         if (characterPool.Count == 0)
         {
             if (!tomeAvailable)

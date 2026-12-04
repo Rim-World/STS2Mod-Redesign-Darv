@@ -10,7 +10,7 @@ using STS2RitsuLib.Patching.Models;
 namespace DarvRelicPoolMod.Patches;
 
 /// <summary>
-/// 图鉴外观补丁（0.113 版）：在 NRelicCollectionCategory.LoadRelicNodes 之后，统一处理该分类的
+/// 图鉴外观补丁（0.111.1/0.114.0）：在 NRelicCollectionCategory.LoadRelicNodes 之后，统一处理该分类的
 /// 达弗遗物角色色轮廓和排序。
 /// 不再 patch NRelicCollectionEntry._Ready / NRelicCollectionCategory.LoadRelics：
 /// 这两个方法在 0.113 中已被其他补丁（MintySpire2、RitsuLib Transpiler）占用；
