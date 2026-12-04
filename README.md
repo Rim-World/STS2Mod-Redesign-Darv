@@ -8,7 +8,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.2.1 |
+| 版本 | 1.2.2 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
 | 最低游戏版本 | 0.111.1（同一包体支持 0.111.1 与 0.114.0） |
@@ -44,13 +44,13 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 1. 5 个基础职业开关；0.114.0 运行环境额外显示愚者开关；关闭后该职业三个选项完全回退到**该版本原版**逻辑；
 2. 铁甲战士「痛楚印记」与 故障机器人「核能电池」互换（塔2 把塔1 的状态牌体系给了故障机器人）；
-3. 5 个「槽位 2 异蛇之眼出现开关」按职业分开（蛇眼的加费逻辑对储君适配很差）；
+3. 6 个「槽位 2 异蛇之眼出现开关」按职业分开（0.114.0 含愚者；0.111.1 为 5 个。蛇眼的加费逻辑对储君适配很差）；
 4. 联机说明；
 5. **保存并退出**：只有点击该按钮才写盘，未保存的改动不会生效，退出设置界面即丢弃。
 
 ## 兼容性
 
-- 1.2.1 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
+- 1.2.2 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.x 且检测到 `ImpaledPower` 后动态加载。
 - 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。实机玩法回归尚未完成，见 `3.DOCS/022-T-单包体与14语言实施.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
@@ -60,9 +60,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 1.2.1 尚未制作公开 zip/工坊发布包；当前 1.2.1 安装源是 `10.OUTPUT/01-构建产物/封面定稿第15版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.1。
+> 1.2.2 尚未制作公开 zip/工坊发布包；当前 1.2.2 安装源是 `10.OUTPUT/01-构建产物/排序与蛇眼修复第16版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.2。
 
-1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.5.14；1.2.1 无头日志实测 0.6.16）；
+1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.5.14；1.2.1 历史无头日志实测 0.6.16）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
    `Slay the Spire 2/mods/DarvRelicPoolMod/`；
 3. 启动游戏，在 mod 列表中确认已加载。
@@ -122,7 +122,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.2.1`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.2.2`（2026-12-05）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

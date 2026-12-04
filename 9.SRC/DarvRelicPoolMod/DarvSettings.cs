@@ -5,7 +5,7 @@ namespace DarvRelicPoolMod;
 
 /// <summary>
 /// 设置模型（ModDataStore JSON 持久化，公共属性序列化）。
-/// 5 个基础职业 + 0.114.0 愚者开关默认全开；交换开关默认关闭；5 角色"槽位2 异蛇之眼"开关默认全开。
+/// 5 个基础职业 + 0.114.0 愚者开关默认全开；交换开关默认关闭；6 角色"槽位2 异蛇之眼"开关默认全开。
 /// 愚者开关仅在 0.114.0 加载可选程序集后显示；0.111.1 保留字段但不显示。
 /// 生效语义（用户设计）：**无快照 + 只有"保存并退出"才落盘生效**。
 /// - Current 直接读磁盘态（ModDataStore 内部实例，只读使用，绝不可修改——修改会污染存储内部对象）
@@ -32,6 +32,7 @@ public sealed class DarvSettings
     public bool SneckoDefect { get; set; } = true;
     public bool SneckoRegent { get; set; } = true;
     public bool SneckoNecrobinder { get; set; } = true;
+    public bool SneckoFool { get; set; } = true;
 
     public static DarvSettings Load()
     {
@@ -84,6 +85,7 @@ public sealed class DarvSettings
             "DEFECT" => SneckoDefect,
             "REGENT" => SneckoRegent,
             "NECROBINDER" => SneckoNecrobinder,
+            "FOOL" => SneckoFool,
             _ => true,
         };
     }

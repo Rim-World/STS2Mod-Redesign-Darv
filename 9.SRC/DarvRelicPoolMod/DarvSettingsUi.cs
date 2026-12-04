@@ -13,7 +13,8 @@ namespace DarvRelicPoolMod;
 /// 保存语义（用户设计）：**只有点击"保存并退出"才落盘；未保存的改动不生效、不保留**——
 /// 开关改动仅暂存（DeferredSaveBinding._pending），达弗选项始终按磁盘值生成；
 /// 退出设置界面（SettingsPendingResetPatcher）丢弃未保存改动，重进显示修改前状态。
-/// 蛇眼开关：五个职业按钮并排一行（AddCustom + HBoxContainer + Godot Button，自绘状态）。
+/// 蛇眼开关：五个基础职业按钮并排一行；0.114.0 加载愚者程序集后追加第六个按钮。
+/// （AddCustom + HBoxContainer + ModSettingsToggleControl，官方开关样式）。
 /// </summary>
 public static class DarvSettingsUi
 {
@@ -30,6 +31,7 @@ public static class DarvSettingsUi
     private static DeferredSaveBinding? _sneckoDefectBinding;
     private static DeferredSaveBinding? _sneckoRegentBinding;
     private static DeferredSaveBinding? _sneckoNecrobinderBinding;
+    private static DeferredSaveBinding? _sneckoFoolBinding;
 
     /// <summary>
     /// 蛇眼按钮行的当前控件实例（页面缓存复用时保持同一实例）。
@@ -58,6 +60,7 @@ public static class DarvSettingsUi
         _sneckoDefectBinding = new DeferredSaveBinding(true, s => s.SneckoDefect, (s, v) => s.SneckoDefect = v);
         _sneckoRegentBinding = new DeferredSaveBinding(true, s => s.SneckoRegent, (s, v) => s.SneckoRegent = v);
         _sneckoNecrobinderBinding = new DeferredSaveBinding(true, s => s.SneckoNecrobinder, (s, v) => s.SneckoNecrobinder = v);
+        _sneckoFoolBinding = new DeferredSaveBinding(true, s => s.SneckoFool, (s, v) => s.SneckoFool = v);
 
         RitsuLibFramework.RegisterModSettings(ModEntry.ModId, page => page
             .WithTitle(T("page.title"))
@@ -101,17 +104,17 @@ public static class DarvSettingsUi
     }
 
     /// <summary>
-    /// 蛇眼按钮行（两行结构）：第一行五个职业名文本（与下方按钮列对齐），
-    /// 第二行五个 ritsulib **官方开关控件**（ModSettingsToggleControl——设置页其余开关同款：
-    /// 关闭深墨绿 / 开启荧光绿，双色与 On/Off 文字均为官方样式，零自定义样式代码）。
+    /// 蛇眼按钮行（两行结构）：第一行职业名文本（与下方按钮列对齐），
+    /// 第二行官方开关控件（设置页其余开关同款：关闭深墨绿 / 开启荧光绿，双色与 On/Off 文字均为官方样式）。
+    /// 0.114.0 显示六个开关（含愚者），0.111.1 显示五个。
     /// 开关状态 = binding.Read()（暂存 ?? 磁盘）；点击仅暂存（Write），不落盘；
     /// 退出设置界面后暂存被清（SettingsPendingResetPatcher → ResetPendingBindings → SyncSneckoRowVisuals），
     /// 重进显示修改前状态。
     /// </summary>
     private static Control BuildSneckoRow(IModSettingsUiActionHost host)
     {
-        string[] names = ["ironclad", "silent", "defect", "regent", "necrobinder"];
-        DeferredSaveBinding[] bindings =
+        List<string> names = ["ironclad", "silent", "defect", "regent", "necrobinder"];
+        List<DeferredSaveBinding> bindings =
         [
             _sneckoIroncladBinding!,
             _sneckoSilentBinding!,
@@ -119,6 +122,11 @@ public static class DarvSettingsUi
             _sneckoRegentBinding!,
             _sneckoNecrobinderBinding!,
         ];
+        if (FoolSupport.IsAvailable)
+        {
+            names.Add("fool");
+            bindings.Add(_sneckoFoolBinding!);
+        }
 
         var column = new VBoxContainer
         {
@@ -155,7 +163,7 @@ public static class DarvSettingsUi
         buttonRow.AddThemeConstantOverride("separation", 8);
 
         _sneckoButtons.Clear();
-        for (var i = 0; i < bindings.Length; i++)
+        for (var i = 0; i < bindings.Count; i++)
         {
             var binding = bindings[i];
             var toggle = new ModSettingsToggleControl(binding.Read(), on => OnSneckoToggleChanged(host, binding, on))
@@ -210,6 +218,7 @@ public static class DarvSettingsUi
         _sneckoDefectBinding?.ClearPending();
         _sneckoRegentBinding?.ClearPending();
         _sneckoNecrobinderBinding?.ClearPending();
+        _sneckoFoolBinding?.ClearPending();
         SyncSneckoRowVisuals();
     }
 
@@ -235,6 +244,7 @@ public static class DarvSettingsUi
                 if (_sneckoDefectBinding!.PendingValue is bool v10) s.SneckoDefect = v10;
                 if (_sneckoRegentBinding!.PendingValue is bool v11) s.SneckoRegent = v11;
                 if (_sneckoNecrobinderBinding!.PendingValue is bool v12) s.SneckoNecrobinder = v12;
+                if (_sneckoFoolBinding!.PendingValue is bool v13) s.SneckoFool = v13;
             });
             store.Save("settings");
             DarvSettings.ReloadCurrent();
