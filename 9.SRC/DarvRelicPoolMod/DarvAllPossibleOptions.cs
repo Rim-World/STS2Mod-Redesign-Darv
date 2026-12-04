@@ -7,8 +7,10 @@ using DarvRelicPoolMod.Relics;
 namespace DarvRelicPoolMod;
 
 /// <summary>
-/// 达弗"全部可能选项"清单（v2.2）：槽位1 五件 + 槽位2 五件 + 符文金字塔 + 尘封魔典
-/// + 6 件塔1 遗物 + 6 件先古遗物（储君3 + 亡灵3，共 24 件）。
+/// 达弗"全部可能选项"清单：槽位1 五件 + 槽位2 五件 + 符文金字塔 + 尘封魔典
+/// + 6 件塔1 遗物 + 6 件先古遗物（储君3 + 亡灵3）
+/// + 0.113+ 愚者3 件先古遗物，共 27 件。
+/// 107/111 构建不编译愚者条目，清单保持 24 件。
 /// 供图鉴（先古 → 达弗 子分类）、DevConsole ancient 命令补全等使用。
 /// 注：v2.2 起储君/亡灵角色池为"先古版"而非稀有版本体，故清单移除 6 件 rare、加入 6 件先古。
 /// </summary>
@@ -40,6 +42,11 @@ public static class DarvAllPossibleOptions
         ModelDb.Relic<AncientBookmark>(),
         ModelDb.Relic<AncientBigHat>(),
         ModelDb.Relic<AncientIvoryTile>(),
+#if STS2_FOOL
+        ModelDb.Relic<AncientConductorsBaton>(),
+        ModelDb.Relic<AncientFertilizer>(),
+        ModelDb.Relic<AncientTwine>(),
+#endif
     };
 
     public static IEnumerable<EventOption> Build(Darv darv)

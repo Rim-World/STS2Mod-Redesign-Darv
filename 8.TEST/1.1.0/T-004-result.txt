@@ -1,0 +1,1 @@
+PASS: 1.1.0 Fool assets, localization, conditional build, and export list

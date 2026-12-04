@@ -14,6 +14,7 @@
 | 入口装配 | `ModEntry.cs` | 001 §2、§5 |
 | 选项生成 | `DarvOptionPool.cs`、`VanillaFallbackPool.cs`、`DarvAllPossibleOptions.cs` | 001 §4、002 §1.3、§1.8 |
 | 遗物 | `DarvModRelicPool.cs`、`Relics/*.cs` | 001 §8 |
+| 愚者版本门 | `FoolSupport.cs`、`Relics/AncientConductorsBaton.cs` 等 3 件 | 001 §3、§8、§14 |
 | 设置 | `DarvSettings.cs`、`DarvSettingsUi.cs`、`DeferredSaveBinding.cs` | 001 §6、§7 |
 | 兼容层 | `RelicOptionCompat.cs`、`Patches/WristBladeCompatPatcher.cs`、`VanillaFallbackPool.cs` | 002 §1.1、§1.4、§1.8 |
 | 补丁 | `Patches/*.cs` | 001 §5、002 |

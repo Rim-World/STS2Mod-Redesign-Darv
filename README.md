@@ -1,6 +1,6 @@
 # 重做达弗（STS2Mod-Redesign-Darv）
 
-《杀戮尖塔2》mod：重构先古之民「达弗（Darv）」的三个选项，把原版的随机集合换成固定三槽位结构，并引入《杀戮尖塔1》的 BOSS 遗物与储君/亡灵契约师的先古遗物。
+《杀戮尖塔2》mod：重构先古之民「达弗（Darv）」的三个选项，把原版的随机集合换成固定三槽位结构，并引入《杀戮尖塔1》的 BOSS 遗物、储君/亡灵契约师的先古遗物，以及 113+ 愚者的三件先古遗物。
 
 Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three-slot layout replaces the vanilla random relic sets, with Boss relics ported from *Slay the Spire 1* and new Ancient relics for the Regent and Necrobinder.
 
@@ -8,10 +8,10 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.0.5 |
+| 版本 | 1.1.0 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
-| 最低游戏版本 | 0.107.0（当前发布支持 default 0.107.x、public beta 0.111.x、0.113.x；0.114.0 beta 已完成代码适配，待实机回归） |
+| 最低游戏版本 | 0.113.0（1.1.0 愚者目标；107/111 继续使用 1.0.5 构建） |
 
 ## 功能
 
@@ -30,12 +30,19 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 | 故障机器人 | 核能电池、机械臂 |
 | 储君 | 先古月亮糕点、先古迷你储君、先古橙色团块 |
 | 亡灵契约师 | 先古书签、先古大帽子、先古象牙麻将牌 |
+| 愚者（113+） | 先古指挥棒、先古肥料、先古合股线 |
 
-前三个职业的 6 件来自《杀戮尖塔1》，效果照搬；储君/亡灵的 6 件是其稀有遗物的加强版，与稀有版**双向互斥**：已持有稀有版则达弗不再给出对应先古版，获得先古版则本局该稀有版不再从任何渠道出现。
+前三个职业的 6 件来自《杀戮尖塔1》，效果照搬；储君/亡灵/愚者的 9 件是其稀有遗物的加强版，与稀有版**双向互斥**：已持有稀有版则达弗不再给出对应先古版，获得先古版则本局该稀有版不再从任何渠道出现。
+
+愚者三件先古遗物：
+
+- **先古指挥棒**：当你获得至少两种旋律时，在你的下个回合开始前，受到的攻击伤害减少 35%。
+- **先古肥料**：每当你生成悲伤时，获得 2 点力量、3 点格挡、4 点瞄准。
+- **先古合股线**：每当你让一支箭矢松脱时，获得 1 点费用和 5 点格挡。
 
 ### 设置页（RitsuLib）
 
-1. 5 个职业开关，关闭后该职业三个选项完全回退到**该版本原版**逻辑；
+1. 5 个基础职业开关；113+ 构建额外显示愚者开关；关闭后该职业三个选项完全回退到**该版本原版**逻辑；
 2. 铁甲战士「痛楚印记」与 故障机器人「核能电池」互换（塔2 把塔1 的状态牌体系给了故障机器人）；
 3. 5 个「槽位 2 异蛇之眼出现开关」按职业分开（蛇眼的加费逻辑对储君适配很差）；
 4. 联机说明；
@@ -43,9 +50,10 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 当前发布支持 default 0.107.x、public beta 0.111.x 与 0.113.x；版本间存在签名差异的接口通过可选补丁 + 运行时反射自适应。
-- 0.114.0 beta 的代码适配已完成：愚者/未知角色直接走原版方法，五个自定义职业补 `IsAllowed` 过滤；实机玩法回归尚未完成，见 `3.DOCS/018-R-v0.111.1与v0.114.0适配评估.md`。
-- 仅对原版五职业生效；mod 角色与未来新角色（含愚者）走原版回退。
+- 1.1.0 面向 0.113.0 及以上；1.0.5 继续支持 0.107.x、0.111.x、0.113.x、0.114.x 的五职业行为。
+- 1.1.0 的 113+ 构建包含愚者设置与三件先古遗物；107/111 构建通过 `Sts2HasFool=false` 排除愚者源文件。
+- 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。实机玩法回归尚未完成，见 `3.DOCS/021-T-愚者适配实施.md`。
+- 仅对基础五职业与 113+ 愚者生效；其他 mod 角色和未来新角色走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
 - 语言：简中（zhs）/ 繁中（zht）/ 英文（eng），其他语言回退英文。
@@ -66,7 +74,7 @@ cd 9.SRC/DarvRelicPoolMod
 ./build.ps1
 ```
 
-`build.ps1` 依次执行 `dotnet build` → Godot `--headless --import` → `--export-pack`，最后把 dll/pdb/pck/json 复制到游戏 `mods/DarvRelicPoolMod/`。
+`build.ps1` 依次执行 `dotnet build` → Godot `--headless --import` → `--export-pack`，最后把 dll/pdb/pck/json 复制到游戏 `mods/DarvRelicPoolMod/`。113/114 构建默认包含愚者；107/111 验证或构建时加 `-Sts2HasFool false`。
 
 两条必须遵守的约束：
 
@@ -88,7 +96,7 @@ STS2Mod-达弗修改/
 ├── 6.SPEC/              # 对外规范（索引 SPEC.md）
 ├── 7.ChangeLog/         # 版本日志分片（索引 ChangeLog.md）
 ├── 8.TEST/              # 测试工具、数据与记录（索引 TEST.md）
-├── 9.SRC/               # 源码工程 DarvRelicPoolMod/
+├── 9.SRC/               # 源码工程 DarvRelicPoolMod/（113+ 含愚者条件编译）
 ├── 10.OUTPUT/           # 构建产物与发布包（索引 OUTPUT.md，其余不入库）
 ├── PRIVACY/             # 隐私与机密（索引 PRIVACY.md，不入库）
 ├── TMP/                 # 临时与过程文件（索引 TMP.md，其余不入库）
@@ -111,7 +119,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.0.5`（2026-12-04）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.1.0`（2026-12-04）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

@@ -23,6 +23,7 @@ public static class DarvSettingsUi
     private static DeferredSaveBinding? _defectBinding;
     private static DeferredSaveBinding? _regentBinding;
     private static DeferredSaveBinding? _necrobinderBinding;
+    private static DeferredSaveBinding? _foolBinding;
     private static DeferredSaveBinding? _swapBinding;
     private static DeferredSaveBinding? _sneckoIroncladBinding;
     private static DeferredSaveBinding? _sneckoSilentBinding;
@@ -50,6 +51,7 @@ public static class DarvSettingsUi
         _defectBinding = new DeferredSaveBinding(true, s => s.DefectEnabled, (s, v) => s.DefectEnabled = v);
         _regentBinding = new DeferredSaveBinding(true, s => s.RegentEnabled, (s, v) => s.RegentEnabled = v);
         _necrobinderBinding = new DeferredSaveBinding(true, s => s.NecrobinderEnabled, (s, v) => s.NecrobinderEnabled = v);
+        _foolBinding = new DeferredSaveBinding(true, s => s.FoolEnabled, (s, v) => s.FoolEnabled = v);
         _swapBinding = new DeferredSaveBinding(false, s => s.SwapMarkOfPainNuclearBattery, (s, v) => s.SwapMarkOfPainNuclearBattery = v);
         _sneckoIroncladBinding = new DeferredSaveBinding(true, s => s.SneckoIronclad, (s, v) => s.SneckoIronclad = v);
         _sneckoSilentBinding = new DeferredSaveBinding(true, s => s.SneckoSilent, (s, v) => s.SneckoSilent = v);
@@ -62,15 +64,24 @@ public static class DarvSettingsUi
             .WithModDisplayName(T("page.title"))
             .AddSection("top", section => section
                 .WithTitle(T("section.top.title"))
-                .AddParagraph("topNotice", T("section.top.notice")))
-            .AddSection("per_character", section => section
-                .WithTitle(T("section.perCharacter.title"))
-                .WithDescription(T("section.perCharacter.description"))
-                .AddToggle("ironclad", T("toggle.ironclad.label"), _ironcladBinding!, T("toggle.ironclad.description"))
-                .AddToggle("silent", T("toggle.silent.label"), _silentBinding!, T("toggle.silent.description"))
-                .AddToggle("defect", T("toggle.defect.label"), _defectBinding!, T("toggle.defect.description"))
-                .AddToggle("regent", T("toggle.regent.label"), _regentBinding!, T("toggle.regent.description"))
-                .AddToggle("necrobinder", T("toggle.necrobinder.label"), _necrobinderBinding!, T("toggle.necrobinder.description")))
+                .AddParagraph("topNotice", T(FoolSupport.IsAvailable
+                    ? "section.top.notice.fool"
+                    : "section.top.notice")))
+            .AddSection("per_character", section =>
+            {
+                section.WithTitle(T("section.perCharacter.title"))
+                    .WithDescription(T("section.perCharacter.description"))
+                    .AddToggle("ironclad", T("toggle.ironclad.label"), _ironcladBinding!, T("toggle.ironclad.description"))
+                    .AddToggle("silent", T("toggle.silent.label"), _silentBinding!, T("toggle.silent.description"))
+                    .AddToggle("defect", T("toggle.defect.label"), _defectBinding!, T("toggle.defect.description"))
+                    .AddToggle("regent", T("toggle.regent.label"), _regentBinding!, T("toggle.regent.description"))
+                    .AddToggle("necrobinder", T("toggle.necrobinder.label"), _necrobinderBinding!, T("toggle.necrobinder.description"));
+
+                if (FoolSupport.IsAvailable)
+                {
+                    section.AddToggle("fool", T("toggle.fool.label"), _foolBinding!, T("toggle.fool.description"));
+                }
+            })
             .AddSection("snecko", section => section
                 .WithTitle(T("section.snecko.title"))
                 .WithDescription(T("section.snecko.description"))
@@ -192,6 +203,7 @@ public static class DarvSettingsUi
         _defectBinding?.ClearPending();
         _regentBinding?.ClearPending();
         _necrobinderBinding?.ClearPending();
+        _foolBinding?.ClearPending();
         _swapBinding?.ClearPending();
         _sneckoIroncladBinding?.ClearPending();
         _sneckoSilentBinding?.ClearPending();
@@ -216,12 +228,13 @@ public static class DarvSettingsUi
                 if (_defectBinding!.PendingValue is bool v3) s.DefectEnabled = v3;
                 if (_regentBinding!.PendingValue is bool v4) s.RegentEnabled = v4;
                 if (_necrobinderBinding!.PendingValue is bool v5) s.NecrobinderEnabled = v5;
-                if (_swapBinding!.PendingValue is bool v6) s.SwapMarkOfPainNuclearBattery = v6;
-                if (_sneckoIroncladBinding!.PendingValue is bool v7) s.SneckoIronclad = v7;
-                if (_sneckoSilentBinding!.PendingValue is bool v8) s.SneckoSilent = v8;
-                if (_sneckoDefectBinding!.PendingValue is bool v9) s.SneckoDefect = v9;
-                if (_sneckoRegentBinding!.PendingValue is bool v10) s.SneckoRegent = v10;
-                if (_sneckoNecrobinderBinding!.PendingValue is bool v11) s.SneckoNecrobinder = v11;
+                if (_foolBinding!.PendingValue is bool v6) s.FoolEnabled = v6;
+                if (_swapBinding!.PendingValue is bool v7) s.SwapMarkOfPainNuclearBattery = v7;
+                if (_sneckoIroncladBinding!.PendingValue is bool v8) s.SneckoIronclad = v8;
+                if (_sneckoSilentBinding!.PendingValue is bool v9) s.SneckoSilent = v9;
+                if (_sneckoDefectBinding!.PendingValue is bool v10) s.SneckoDefect = v10;
+                if (_sneckoRegentBinding!.PendingValue is bool v11) s.SneckoRegent = v11;
+                if (_sneckoNecrobinderBinding!.PendingValue is bool v12) s.SneckoNecrobinder = v12;
             });
             store.Save("settings");
             DarvSettings.ReloadCurrent();

@@ -1,0 +1,111 @@
+#if STS2_FOOL
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Godot;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Interop.AutoRegistration;
+
+namespace DarvRelicPoolMod.Relics;
+
+/// <summary>
+/// 先古肥料（肥料 的先古版）：
+/// 每当你生成一张悲伤时，获得 2 点力量、3 点格挡、4 点瞄准。
+/// 使用官方 Fertilizer 的 AfterCardGeneratedForCombat 钩子；三个数值均走
+/// PowerVar / BlockVar，描述里的数字与图标由游戏统一格式化。
+/// </summary>
+[RegisterRelic(typeof(DarvModRelicPool))]
+public sealed class AncientFertilizer : RelicModel
+{
+    public override string IconBaseName => "fertilizer";
+
+    public override string PackedIconPath =>
+        "res://DarvRelicPoolMod/images/relics/ancient_fertilizer_small.png";
+
+    public override string PackedIconOutlinePath
+    {
+        get
+        {
+            var normal = "res://images/atlases/relic_outline_atlas.sprites/fertilizer.tres";
+            if (ResourceLoader.Exists(normal))
+            {
+                return normal;
+            }
+            var legacy = "res://images/atlases/relic_outline_atlas.sprites/fertilizer_small_stroke.tres";
+            if (ResourceLoader.Exists(legacy))
+            {
+                return legacy;
+            }
+            return "res://DarvRelicPoolMod/images/relics/ancient_fertilizer_small.png";
+        }
+    }
+
+    public override string BigIconPath =>
+        "res://DarvRelicPoolMod/images/relics/ancient_fertilizer.png";
+
+    public override RelicRarity Rarity => RelicRarity.Ancient;
+
+    public override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
+    {
+        new PowerVar<StrengthPower>(2m),
+        new BlockVar(3m, ValueProp.Unpowered),
+        new PowerVar<AimPower>(4m),
+    };
+
+    public override IEnumerable<IHoverTip> ExtraHoverTips => new IHoverTip[]
+    {
+        HoverTipFactory.FromCard<Sadness>(),
+        HoverTipFactory.FromPower<StrengthPower>(),
+        HoverTipFactory.FromPower<AimPower>(),
+        HoverTipFactory.Static(StaticHoverTip.Block),
+    };
+
+    public override async Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
+    {
+        if (creator != Owner || card is not Sadness)
+        {
+            return;
+        }
+
+        Flash();
+        var context = new ThrowingPlayerChoiceContext();
+        await PowerCmd.Apply<StrengthPower>(
+            context,
+            Owner.Creature,
+            DynamicVars.Strength.BaseValue,
+            Owner.Creature,
+            null);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
+        await PowerCmd.Apply<AimPower>(
+            context,
+            Owner.Creature,
+            DynamicVars["AimPower"].BaseValue,
+            Owner.Creature,
+            null);
+    }
+
+    public override Task AfterObtained()
+    {
+        try
+        {
+            Owner.RelicGrabBag.Remove(ModelDb.Relic<Fertilizer>());
+        }
+        catch (System.Exception e)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Error(
+                $"{ModEntry.ModId}: failed to remove Fertilizer from grab bag: {e}");
+        }
+        return Task.CompletedTask;
+    }
+}
+#endif

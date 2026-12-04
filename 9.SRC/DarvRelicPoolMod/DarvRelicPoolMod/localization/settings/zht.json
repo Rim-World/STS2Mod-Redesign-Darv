@@ -30,5 +30,9 @@
   "section.save.notice": "請點擊最下面的儲存按鈕，退出遊戲後重啟才能套用設定，否則設定將不會儲存。",
   "button.saveAndQuit.label": "儲存並退出",
   "button.saveAndQuit.text": "儲存並退出遊戲",
-  "button.saveAndQuit.description": "儲存你的設定並自動退出遊戲。修改將在重啟遊戲後立即生效。"
+  "button.saveAndQuit.description": "儲存你的設定並自動退出遊戲。修改將在重啟遊戲後立即生效。",
+  "section.top.notice.fool": "本 mod 只影響原版職業遇到達弗時的選項機率分布。一選項符文金字塔 20% 機率優先判定，黑星/空鳥籠/潘多拉魔盒/召喚鈴鐺/星盤均分剩下機率；二選項符文金字塔 20% 機率優先判定，靈體外質/天鵝絨頸圈/賢者之石/添水/蛇眼均分剩下機率。符文金字塔綜合機率約 36%。三選項 50% 機率塵封魔典，職業專屬遺物均分剩下 50% 機率。愚者僅在包含該角色的遊戲版本中出現。",
+  "toggle.fool.label": "愚者",
+  "toggle.fool.description": "選項3專屬池：先古指揮棒 + 先古肥料 + 先古麻繩球。僅在包含愚者的遊戲版本中可用。",
+  "character.fool": "愚者"
 }

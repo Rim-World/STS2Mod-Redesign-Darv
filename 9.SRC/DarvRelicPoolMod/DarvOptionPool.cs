@@ -19,9 +19,11 @@ namespace DarvRelicPoolMod;
 ///         蛇眼开关关闭时剔除异蛇之眼）
 /// 符文金字塔：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现；总概率 36%）
 /// 选项3 = 尘封魔典 50% / 角色专属池 50%（池内均等）
-///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师 = 三件先古遗物，排除已持有稀有版的对应件；
-///     空池（三件稀有全持有）→ 100% 魔典；魔典守卫（无先古卡）→ 100% 角色池）
-/// 只处理五个原版职业且对应开关开启的情况；未知角色/关闭职业由补丁交还原版方法。
+///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师/0.113+ 愚者 = 三件先古遗物，
+///     排除已持有稀有版的对应件；空池（三件稀有全持有）→ 100% 魔典；
+///     魔典守卫（无先古卡）→ 100% 角色池）
+/// 只处理已适配的原版职业且对应开关开启的情况；未知角色/关闭职业由补丁交还原版方法。
+/// 107/111 构建不编译愚者分支。
 /// </summary>
 public static class DarvOptionPool
 {
@@ -127,7 +129,11 @@ public static class DarvOptionPool
 
     private static bool IsKnownCharacter(string entry)
     {
+#if STS2_FOOL
+        return entry is "IRONCLAD" or "SILENT" or "DEFECT" or "REGENT" or "NECROBINDER" or "FOOL";
+#else
         return entry is "IRONCLAD" or "SILENT" or "DEFECT" or "REGENT" or "NECROBINDER";
+#endif
     }
 
     /// <summary>
@@ -213,6 +219,16 @@ public static class DarvOptionPool
                 if (!HasRelic(owner, ModelDb.Relic<BigHat>())) pool.Add(ModelDb.Relic<AncientBigHat>());
                 return AllowedPool(pool, owner);
             }
+#if STS2_FOOL
+            case "FOOL":
+            {
+                var pool = new List<RelicModel>(3);
+                if (!HasRelic(owner, ModelDb.Relic<ConductorsBaton>())) pool.Add(ModelDb.Relic<AncientConductorsBaton>());
+                if (!HasRelic(owner, ModelDb.Relic<Fertilizer>())) pool.Add(ModelDb.Relic<AncientFertilizer>());
+                if (!HasRelic(owner, ModelDb.Relic<Twine>())) pool.Add(ModelDb.Relic<AncientTwine>());
+                return AllowedPool(pool, owner);
+            }
+#endif
             default:
                 return [];
         }

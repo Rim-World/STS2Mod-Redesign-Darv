@@ -47,11 +47,16 @@ public static class ModEntry
             patcher.RegisterPatch<Patches.DarvAllPossibleOptionsPatcher>();
             patcher.RegisterPatch<Patches.WristBladeCompatPatcher>();
 
-            // 图鉴外观 + 设置暂存清理 + 先古图标渲染层翻转（可选：失败不影响玩法）
+            // 图鉴外观 + 设置暂存清理 + 先古图标渲染层翻转/事件/hover（可选：失败不影响玩法）
             var cosmeticPatcher = RitsuLibFramework.CreatePatcher(ModId, "darv_cosmetic");
             cosmeticPatcher.RegisterPatch<Patches.RelicCollectionOutlinePatcher>();
             cosmeticPatcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicMirrorPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NEventOptionIconPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NRelicInventoryHoverPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NRelicBasicHoverPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NRelicInventoryUnfocusPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NRelicBasicUnfocusPatcher>();
             cosmeticPatcher.PatchAll();
             RitsuLibFramework.ApplyRequiredPatcher(patcher, () =>
             {

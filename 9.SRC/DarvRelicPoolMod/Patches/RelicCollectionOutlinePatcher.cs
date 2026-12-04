@@ -116,7 +116,7 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
     }
 
     /// <summary>按角色映射颜色；互换开启时痛楚印记(原铁甲)/核能电池(原故障)互换归属。
-    /// 新 6 件先古遗物：储君→橙、亡灵契约师→粉（官方角色池配色）。</summary>
+    /// 旧 6 件先古遗物：储君→橙、亡灵契约师→粉；0.113+ 愚者三件先古遗物→黄。</summary>
     public static Color? GetOutlineColor(RelicModel relic, DarvSettings settings)
     {
         if (!IsModRelic(relic))
@@ -139,6 +139,11 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
         bool necrobinder = entry is "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_BOOKMARK"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_BIG_HAT"
             or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE";
+#if STS2_FOOL
+        bool fool = entry is "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON"
+            or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER"
+            or "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_TWINE";
+#endif
 
         if (ironclad)
         {
@@ -156,6 +161,12 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
         {
             return StsColors.pink;
         }
+#if STS2_FOOL
+        if (fool)
+        {
+            return StsColors.yellow;
+        }
+#endif
         if (defect)
         {
             return StsColors.blue;

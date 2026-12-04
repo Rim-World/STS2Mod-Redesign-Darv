@@ -1,6 +1,9 @@
 param(
     # 可选：指定含 sts2.dll / 0Harmony.dll 的目录。默认使用 csproj 中的游戏目录。
-    [string]$Sts2DataDir = ''
+    [string]$Sts2DataDir = '',
+    # 0.113+ 才编译愚者专属内容；107/111 构建传 false。
+    [ValidateSet('true', 'false')]
+    [string]$Sts2HasFool = 'true'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,7 +15,8 @@ $modId = 'DarvRelicPoolMod'
 $modOut = Join-Path $game "mods\$modId"
 
 Write-Host '==> Build .NET assembly'
-$buildArgs = @((Join-Path $root "$modId.csproj"), '-c', 'Debug', '-p:NuGetAudit=false')
+$buildArgs = @((Join-Path $root "$modId.csproj"), '-c', 'Debug', '-p:NuGetAudit=false',
+    "-p:Sts2HasFool=$Sts2HasFool")
 if ($Sts2DataDir) { $buildArgs += "-p:Sts2DataDir=$Sts2DataDir" }
 dotnet build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw 'dotnet build failed' }

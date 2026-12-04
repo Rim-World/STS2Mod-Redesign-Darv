@@ -6,7 +6,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod</RootNamespace>
     <AssemblyName>DarvRelicPoolMod</AssemblyName>
-    <Version>1.0.5</Version>
+    <Version>1.1.0</Version>
+
+    <!-- 0.113+ 才存在愚者。107/111 构建传 -p:Sts2HasFool=false，排除愚者专属源码。 -->
+    <Sts2HasFool Condition="'$(Sts2HasFool)' == ''">true</Sts2HasFool>
+    <DefineConstants Condition="'$(Sts2HasFool)' == 'true'">$(DefineConstants);STS2_FOOL</DefineConstants>
 
     <!-- 本机路径 -->
     <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
