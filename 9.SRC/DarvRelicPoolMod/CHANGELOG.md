@@ -8,9 +8,12 @@
 
 - 仓库整理为 AGENTS 十目录结构：`adr/`→`1.ADR/`、`plans/`→`2.PLANS/`、`docs/`+`research/`→`3.DOCS/`、`src/`→`9.SRC/`、`mods/`→`10.OUTPUT/01-构建产物/`、`TEMP/`→`TMP/`+`TOOLS/scripts/`。
 - 文档按编号重命名并重建索引；新增 `4.SDD/`、`7.ChangeLog/`、`PRIVACY/`、`TMP/`、`TOOLS/` 与根 `CHANGELOG.md`、`.gitignore`。
+- 2026-12-04：补 `1.PRD/`、`6.SPEC/`、`8.TEST/`；`5.ChangeLog/`→`7.ChangeLog/`；`10.OUTPUT/output.md`→`10.OUTPUT/OUTPUT.md`；TMP 按版本归档；源码根新增 `9.SRC/DarvRelicPoolMod/CHANGELOG.md`。
 - 代码内容未做任何修改。
 
 提交编号：`8fe5b8b1ccdb340387eabd7c541bd1db8171eda3`
+
+2026-12-04 的目录规范整理提交编号：`f43a344`。
 
 ## [1.0.4] - 2026-11-14
 

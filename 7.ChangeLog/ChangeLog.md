@@ -16,4 +16,4 @@
 
 | 时间 | 内容 |
 |---|---|
-| 2026-12-04 | 目录 `5.ChangeLog/` 改名为 `7.ChangeLog/`；补 1.PRD、6.SPEC、8.TEST 与 TMP/OUTPUT 索引；游戏代码未改 |
+| 2026-12-04 | 目录 `5.ChangeLog/` 改名为 `7.ChangeLog/`；补 1.PRD、6.SPEC、8.TEST 与 TMP/OUTPUT 索引；游戏代码未改；提交 `f43a344` |
