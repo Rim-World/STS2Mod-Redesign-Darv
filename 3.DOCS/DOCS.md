@@ -24,6 +24,7 @@
 | 016 | T | [v0.113 图鉴二次修复](016-T-v0.113图鉴二次修复.md) | 1.0.2 图鉴空白修复但仍有 333 条 JIT 异常；1.0.3 改挂 `LoadRelicNodes` 单 Postfix + Finalizer，实机通过，0 异常 |
 | 017 | T | [v0.113 袖剑补丁修复](017-T-v0.113袖剑补丁修复.md) | 1.0.3 袖剑 6 参目标未注册（`Type.GetType` 失败 + 107 也有 `CardPlay`）；1.0.4 按方法签名选 5/6 参，三版本反射验证通过 |
 | 018 | R | [v0.111.1 与 v0.114.0 适配评估](018-R-v0.111.1与v0.114.0适配评估.md) | 1.0.4 在 114 启动与补丁应用正常；需补愚者原版回落、`AllowedOptions` 禁用遗物过滤、支持矩阵与 114 回归 |
+| 019 | T | [仓库结构与 AGENTS 合规整理](019-T-仓库结构与AGENTS合规整理.md) | 补 1.PRD/6.SPEC/8.TEST，改名 7.ChangeLog/OUTPUT.md，整理 TMP；记录旧产物与 114 适配遗留 |
 
 ## 第三方资料留档
 
@@ -46,10 +47,13 @@
 
 ## 目录结构
 
+- `1.PRD/` — 产品需求与验收（索引 `PRD.md`）
 - `1.ADR/` — 架构决策记录（索引 `ADR.md`）
 - `2.PLANS/` — 施工计划与施工记录回填（索引 `PLANS.md`）
 - `3.DOCS/` — 本索引、知识与报告（`DOCS.md`）
 - `4.SDD/` — 软件设计文档（索引 `SDD.md`）
-- `5.ChangeLog/` — 版本日志分片（索引 `ChangeLog.md`）
+- `6.SPEC/` — 对外规范（索引 `SPEC.md`）
+- `7.ChangeLog/` — 版本日志分片（索引 `ChangeLog.md`）
+- `8.TEST/` — 测试工具、数据与记录（索引 `TEST.md`）
 - `9.SRC/DarvRelicPoolMod/` — 源码工程
-- `10.OUTPUT/` — 构建产物与发布包（索引 `output.md`）
+- `10.OUTPUT/` — 构建产物与发布包（索引 `OUTPUT.md`）

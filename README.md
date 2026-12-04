@@ -11,7 +11,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 | 版本 | 1.0.4 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.5.14` |
-| 最低游戏版本 | 0.107.0（支持 default 0.107.x、public beta 0.111.0、0.113.0） |
+| 最低游戏版本 | 0.107.0（当前发布支持 default 0.107.x、public beta 0.111.x、0.113.x；0.114.0 beta 评估中） |
 
 ## 功能
 
@@ -43,8 +43,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 支持 default 0.107.x、public beta 0.111.0 与 0.113.0；版本间存在签名差异的接口通过可选补丁 + 运行时反射自适应，效果一致。
-- 仅对原版五职业生效；mod 角色与未来新角色（含 0.113 的愚者）自动回退原版达弗逻辑。
+- 当前发布支持 default 0.107.x、public beta 0.111.x 与 0.113.x；版本间存在签名差异的接口通过可选补丁 + 运行时反射自适应。
+- 0.114.0 beta 已完成启动兼容评估，完整适配（愚者原版回落、Blitz 禁用遗物过滤、设置与图鉴回归）仍在进行，见 `3.DOCS/018-R-v0.111.1与v0.114.0适配评估.md`。
+- 仅对原版五职业生效；mod 角色与未来新角色（含愚者）走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
 - 语言：简中（zhs）/ 繁中（zht）/ 英文（eng），其他语言回退英文。
@@ -80,13 +81,15 @@ STS2Mod-达弗修改/
 ├── README.md            # 本文件
 ├── CHANGELOG.md         # Keep a Changelog 单文件更新日志
 ├── LICENSE              # MIT
-├── 1.ADR/               # 架构决策记录（索引 ADR.md）
+├── 1.PRD/               # 产品需求与验收（索引 PRD.md；用户 prompt 不入库）
 ├── 2.PLANS/             # 施工计划与回填（索引 PLANS.md）
 ├── 3.DOCS/              # 知识与调研报告（索引 DOCS.md）
 ├── 4.SDD/               # 软件设计文档（索引 SDD.md）
-├── 5.ChangeLog/         # 版本日志分片（索引 ChangeLog.md）
+├── 6.SPEC/              # 对外规范（索引 SPEC.md）
+├── 7.ChangeLog/         # 版本日志分片（索引 ChangeLog.md）
+├── 8.TEST/              # 测试工具、数据与记录（索引 TEST.md）
 ├── 9.SRC/               # 源码工程 DarvRelicPoolMod/
-├── 10.OUTPUT/           # 构建产物与发布包（索引 output.md，其余不入库）
+├── 10.OUTPUT/           # 构建产物与发布包（索引 OUTPUT.md，其余不入库）
 ├── PRIVACY/             # 隐私与机密（索引 PRIVACY.md，不入库）
 ├── TMP/                 # 临时与过程文件（索引 TMP.md，其余不入库）
 ├── TOOLS/               # 自写脚本（索引 TOOLS.md）
@@ -96,11 +99,14 @@ STS2Mod-达弗修改/
 
 ## 文档索引
 
+- 需求与验收：[1.PRD/PRD.md](1.PRD/PRD.md)
 - 决策：[1.ADR/ADR.md](1.ADR/ADR.md)
 - 计划：[2.PLANS/PLANS.md](2.PLANS/PLANS.md)
 - 知识与报告：[3.DOCS/DOCS.md](3.DOCS/DOCS.md)
-- 设计：[4.SDD/001-总体设计.md](4.SDD/001-总体设计.md)
-- 版本日志：[5.ChangeLog/ChangeLog.md](5.ChangeLog/ChangeLog.md)
+- 设计：[4.SDD/SDD.md](4.SDD/SDD.md)
+- 规范：[6.SPEC/SPEC.md](6.SPEC/SPEC.md)
+- 版本日志：[7.ChangeLog/ChangeLog.md](7.ChangeLog/ChangeLog.md)
+- 测试：[8.TEST/TEST.md](8.TEST/TEST.md)
 - 发布文案：[description/重做达弗_中文.md](description/重做达弗_中文.md)、[description/重做达弗_英文.md](description/重做达弗_英文.md)
 
 ## 版本

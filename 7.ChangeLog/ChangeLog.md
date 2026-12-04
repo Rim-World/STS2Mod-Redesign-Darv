@@ -11,3 +11,9 @@
 ## 版本号规则
 
 采用语义化版本：`主版本.次版本.修订号`。玩法与选项池结构变化升主/次版本，纯修复升修订号；版本号必须同时写进 `9.SRC/DarvRelicPoolMod/DarvRelicPoolMod.json` 与游戏内可见文案，再构建打包。
+
+## 维护记录
+
+| 时间 | 内容 |
+|---|---|
+| 2026-12-04 | 目录 `5.ChangeLog/` 改名为 `7.ChangeLog/`；补 1.PRD、6.SPEC、8.TEST 与 TMP/OUTPUT 索引；游戏代码未改 |

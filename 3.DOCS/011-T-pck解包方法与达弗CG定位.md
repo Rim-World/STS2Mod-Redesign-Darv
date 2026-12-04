@@ -25,7 +25,7 @@
 实际数据位置 = pck_start_pos + file_base + offset
 ```
 
-参考：`godot/4.5/core/io/file_access_pack.cpp`（已存 `TMP/02-缓存与临时/代码片段/file_access_pack.cpp`）；参考资料库自带示例 `STS2-Reference/2.STS2-111Reference/extract-sts2-card-reference.py`。
+参考：`godot/4.5/core/io/file_access_pack.cpp`（原临时路径 `TMP/1.0.0/02-缓存与临时/代码片段/file_access_pack.cpp`；归档时已清理，可从 Godot 源重取）；参考资料库自带示例 `STS2-Reference/2.STS2-111Reference/extract-sts2-card-reference.py`。
 
 ## .ctex 提取（Godot 导入纹理容器）
 
@@ -56,4 +56,4 @@ ctex 头 56 字节: "GST2" + u16 version=1 + u16 0 + u32 width + u32 height + u3
 
 - `pics/darv.png` — 2560×1200 事件 CG（PNG，2.68 MB）
 - `pics/darv_epoch.png` — 810×500 纪元立绘（PNG，524 KB）
-- 过程文件均在 `TMP/02-缓存与临时/pck_out/`（未动游戏目录与已有文件）
+- 过程文件曾在 `TMP/1.0.0/02-缓存与临时/pck_out/`（归档时已清理；未动游戏目录与已有文件）
