@@ -21,7 +21,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_LUNAR_PASTRY.description": "Na końcu swojej tury zyskaj {Stars:starIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_LUNAR_PASTRY.flavor": "[red]Szczegóły tej relikwii zostaną ujawnione w przyszłości...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_MINI_REGENT.title": "Starożytny Mini Monarcha",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_MINI_REGENT.description": "Za pierwszym razem w każdej turze, gdy zyskasz {singleStarIcon}, oraz za pierwszym razem, gdy je wydasz, zyskaj [blue]{StrengthPower}[/blue] pkt. [gold]Siły[/gold], [blue]{VigorPower}[/blue] pkt. [gold]Wigoru[/gold] i [blue]{Block}[/blue] pkt. [gold]Bloku[/gold].",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_MINI_REGENT.description": "Za pierwszym razem w każdej turze, gdy zyskasz {singleStarIcon}, oraz za pierwszym razem, gdy {singleStarIcon} je wydasz, zyskaj [blue]{StrengthPower}[/blue] pkt. [gold]Siły[/gold], [blue]{VigorPower}[/blue] pkt. [gold]Wigoru[/gold] i [blue]{Block}[/blue] pkt. [gold]Bloku[/gold].",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_MINI_REGENT.flavor": "[red]Szczegóły tej relikwii zostaną ujawnione w przyszłości...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_ORANGE_DOUGH.title": "Starożytne Pomarańczowe ciasto",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_ORANGE_DOUGH.description": "Na początku każdej walki dodaj [blue]{Cards}[/blue] losowe [green]ulepszone[/green] bezbarwne karty do [gold]ręki[/gold].",

@@ -39,7 +39,7 @@ The six relics for the Ironclad, Silent and Defect all come from Slay the Spire 
 - Ancient Orange Dough: At the start of each combat, add 3 random upgraded Colorless cards to your hand.
 - Ancient Bookmark: At the end of your turn, a random Retained card costs 1 less for the rest of this combat.
 - Ancient Big Hat: At the start of each combat, add 3 random upgraded Ethereal cards to your hand.
-- Ancient Ivory Tile: Whenever you play a card that actually costs 2 or more energy, gain 1 Energy.
+- Ancient Ivory Tile: Whenever you play a card that costs 2 or more energy, gain 1 Energy.
 
 ## 3\. Other Features & Details
 
@@ -71,7 +71,7 @@ This mod supports 14 languages: eng, zhs, zht, deu, esp, fra, ind, ita, jpn, kor
 
 This mod depends on the base mod RitsuLib (minimum version 0.6.16).
 
-1.2.6 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.6 closes the 1.2.5 review items: Hovering Kite resets before turn-start discard; settings stay open when the save cannot be verified; Ancient icons keep one direction in events, hover and the acquire animation; the Snecko row survives settings-page rebuilds and language changes; required-patch failure disables all custom gameplay entries together; Pandora's Box is removed when a modifier clears the starting deck; a Fool catalogue append failure keeps the main 24 entries; Traditional and Simplified Chinese use the official 0.114 terms; and the build script accepts reference directories relative to the repository root. The RitsuLib minimum remains 0.6.16.
+1.2.7 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.7 handles the selected 1.2.6 review items: settings save failure now rolls back the on-disk settings; the pending-reset patch is required; release builds omit PDBs and pck source files; Polish star icon fixed; build instructions run from the repository root. It also keeps the 1.2.5 fixes: Hovering Kite resets before turn-start discard; settings stay open when the save cannot be verified; Ancient icons keep one direction in events, hover and the acquire animation; the Snecko row survives settings-page rebuilds and language changes; required-patch failure disables all custom gameplay entries together; Pandora's Box is removed when a modifier clears the starting deck; a Fool catalogue append failure keeps the main 24 entries; Traditional and Simplified Chinese use the official 0.114 terms; and the build script accepts reference directories relative to the repository root. The RitsuLib minimum remains 0.6.16.
 
 In theory, as long as there are no major API updates or changes to game content, this mod should automatically adapt to new versions without any modification.
 

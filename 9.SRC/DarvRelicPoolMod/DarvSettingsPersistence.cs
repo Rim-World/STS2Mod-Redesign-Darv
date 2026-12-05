@@ -92,6 +92,49 @@ internal static class DarvSettingsPersistence
         }
     }
 
+    /// <summary>回滚时把旧快照写回磁盘并复核；返回 false 时 error 说明失败原因。</summary>
+    internal static bool TryRestoreSnapshot(
+        DarvSettings snapshot,
+        Action write,
+        Func<DarvSettings?> readBack,
+        out Exception? error)
+    {
+        error = null;
+
+        try
+        {
+            write();
+        }
+        catch (Exception e)
+        {
+            error = e;
+            return false;
+        }
+
+        try
+        {
+            var actual = readBack();
+            if (actual is null)
+            {
+                error = new InvalidOperationException("rollback read-back returned null");
+                return false;
+            }
+
+            if (!Matches(snapshot, actual))
+            {
+                error = new InvalidOperationException("rollback read-back differs from snapshot");
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            error = e;
+            return false;
+        }
+    }
+
     internal static DarvSettings Clone(DarvSettings source)
     {
         return JsonSerializer.Deserialize<DarvSettings>(

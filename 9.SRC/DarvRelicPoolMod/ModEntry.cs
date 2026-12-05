@@ -56,7 +56,7 @@ public static class ModEntry
                 Log.Error($"{ModId}: settings page registration failed; custom behavior disabled: {e}");
             }
 
-            // 图鉴外观 + 设置暂存清理 + 先古图标渲染层翻转/事件/hover（可选：失败不影响玩法）
+            // 图鉴外观 + 先古图标渲染层翻转/事件/hover（可选：失败不影响玩法）
             ApplyCosmeticPatches();
 
             Log.Info($"{ModId}: initialized.");
@@ -75,6 +75,7 @@ public static class ModEntry
             patcher.RegisterPatch<Patches.DarvOptionsPatcher>();
             patcher.RegisterPatch<Patches.DarvAllPossibleOptionsPatcher>();
             patcher.RegisterPatch<Patches.WristBladeCompatPatcher>();
+            patcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
             var applied = RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableCustomBehavior);
             if (applied && patcher.AppliedPatchCount != patcher.RegisteredPatchCount)
             {
@@ -96,7 +97,6 @@ public static class ModEntry
         {
             var cosmeticPatcher = RitsuLibFramework.CreatePatcher(ModId, "darv_cosmetic");
             cosmeticPatcher.RegisterPatch<Patches.RelicCollectionOutlinePatcher>();
-            cosmeticPatcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.SettingsVisualRefreshPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicMirrorPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NEventOptionIconPatcher>();

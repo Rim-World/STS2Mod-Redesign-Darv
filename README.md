@@ -8,7 +8,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.2.6 |
+| 版本 | 1.2.7 |
 | 作者 | 再玩小卡组找人弄你 |
 | 依赖 | `STS2-RitsuLib ≥ 0.6.16` |
 | 最低游戏版本 | 0.111.1（同一包体支持 0.111.1 与 0.114.0） |
@@ -50,9 +50,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 1.2.6 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。1.2.6 汇总 1.2.5 审阅修复：悬浮风筝回合开始弃牌、设置写盘失败、古代图标方向、蛇眼行生命周期、必选补丁失败降级、清空起始牌组时的潘多拉过滤与愚者图鉴追加失败回退。RitsuLib 最低 0.6.16。
+- 1.2.7 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。1.2.7 汇总 1.2.5 审阅修复，并处理 1.2.6 审阅指定项：设置保存失败会回滚磁盘；暂存清理提升为必选；发布包不再含 PDB，pck 不含 `.cs`；补波兰语辉星图标；构建说明改为从仓库根目录运行。RitsuLib 最低 0.6.16。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.x 且检测到 `ImpaledPower` 后动态加载。
-- 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.6 在 0.111.1 与 0.114.0 的实机界面与玩法回归仍待用户完成，见 `2.PLANS/022-S-1.2.6人工验收与发布清单.md`。
+- 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.7 在 0.111.1 与 0.114.0 的实机界面与玩法回归仍待用户完成，见 `2.PLANS/025-S-1.2.7人工验收与发布清单.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
@@ -60,7 +60,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 1.2.6 尚未制作公开 zip/工坊发布包；当前 1.2.6 安装源是 `10.OUTPUT/01-构建产物/1.2.5审阅修复第20版/`（含 6 个文件）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.6。
+> 1.2.7 尚未制作公开 zip/工坊发布包；当前 1.2.7 安装源是 `10.OUTPUT/01-构建产物/1.2.7审阅处置第21版/`（含 4 个文件，不含 PDB）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.7。
 
 1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.6.16；当前工作坊运行时为 0.6.16）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
@@ -72,11 +72,10 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 前置：.NET SDK（net9.0）、Godot 4.5.1（带 .NET 支持）、本机已安装《杀戮尖塔2》。
 
 ```powershell
-cd 9.SRC/DarvRelicPoolMod
-./build.ps1 -MainSts2DataDir "<0.111.1 reference directory>"
+./9.SRC/DarvRelicPoolMod/build.ps1 -MainSts2DataDir "<0.111.1 reference directory>"
 ```
 
-`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把主/愚者两套 dll 与 pdb，加上 pck、json 复制到游戏 `mods/DarvRelicPoolMod/`。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。本机游戏若切在 0.111.1，必须另传 `-FoolSts2DataDir "<0.114.0 reference directory>"`，否则愚者程序集找不到 0.114 专属类型。
+`build.ps1` 依次构建主程序集与愚者可选程序集，再执行 Godot `--headless --import` → `--export-pack`，最后把主/愚者两个 dll，加上 pck、json 复制到游戏 `mods/DarvRelicPoolMod/`；发布构建不再复制 PDB。`-MainSts2DataDir` 为必填，必须指向含 `sts2.dll` 与 `0Harmony.dll` 的 0.111.1 参考目录；脚本会强制 `Rebuild` 主程序集。本机游戏若切在 0.111.1，必须另传 `-FoolSts2DataDir "<0.114.0 reference directory>"`，否则愚者程序集找不到 0.114 专属类型。相对参考目录路径从仓库根目录解析；不要先 `cd` 到工程目录。
 
 两条必须遵守的约束：
 
@@ -122,7 +121,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.2.6`（2026-12-06）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.2.7`（2026-12-06）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

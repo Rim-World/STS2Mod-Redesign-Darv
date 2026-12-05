@@ -33,7 +33,6 @@ dotnet build (Join-Path $root "$modId.csproj") -t:Rebuild -c Debug -p:NuGetAudit
 if ($LASTEXITCODE -ne 0) { throw 'main dotnet build failed' }
 
 $mainDll = Join-Path $root ".godot\mono\temp\bin\Debug\$modId.dll"
-$mainPdb = Join-Path $root ".godot\mono\temp\bin\Debug\$modId.pdb"
 if (-not (Test-Path $mainDll)) { throw "DLL not found: $mainDll" }
 
 Write-Host '==> Build optional Fool assembly (114 only)'
@@ -41,7 +40,6 @@ dotnet build (Join-Path $foolRoot "$modId.Fool.csproj") -t:Rebuild -c Debug -p:N
 if ($LASTEXITCODE -ne 0) { throw 'Fool dotnet build failed' }
 
 $foolDll = Join-Path $foolRoot ".godot\mono\temp\bin\Debug\$modId.Fool.dll"
-$foolPdb = Join-Path $foolRoot ".godot\mono\temp\bin\Debug\$modId.Fool.pdb"
 if (-not (Test-Path $foolDll)) { throw "Fool DLL not found: $foolDll" }
 
 Write-Host '==> Godot import (generate .import/.ctex metadata)'
@@ -62,9 +60,7 @@ finally {
 
 Write-Host "==> Copy files to $modOut"
 Copy-Item $mainDll (Join-Path $modOut "$modId.dll") -Force
-if (Test-Path $mainPdb) { Copy-Item $mainPdb (Join-Path $modOut "$modId.pdb") -Force }
 Copy-Item $foolDll (Join-Path $modOut "$modId.Fool.dll") -Force
-if (Test-Path $foolPdb) { Copy-Item $foolPdb (Join-Path $modOut "$modId.Fool.pdb") -Force }
 Copy-Item (Join-Path $root "$modId.json") (Join-Path $modOut "$modId.json") -Force
 
 Write-Host '==> Done'

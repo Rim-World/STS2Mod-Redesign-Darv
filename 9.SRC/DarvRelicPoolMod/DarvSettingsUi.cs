@@ -364,10 +364,19 @@ public static class DarvSettingsUi
         try
         {
             store.Modify<DarvSettings>("settings", s => DarvSettingsPersistence.Copy(snapshot, s));
+            if (!DarvSettingsPersistence.TryRestoreSnapshot(
+                    snapshot,
+                    () => store.Save("settings"),
+                    DarvSettingsPersistence.ReadFromDisk,
+                    out var rollbackError))
+            {
+                MegaCrit.Sts2.Core.Logging.Log.Error(
+                    $"{ModEntry.ModId}: settings rollback disk verification failed: {rollbackError}");
+            }
         }
         catch (Exception e)
         {
-            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to roll back in-memory settings: {e}");
+            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to roll back settings: {e}");
         }
     }
 

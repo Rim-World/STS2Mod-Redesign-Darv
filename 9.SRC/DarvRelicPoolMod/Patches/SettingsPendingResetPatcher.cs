@@ -20,7 +20,7 @@ public sealed class SettingsPendingResetPatcher : IPatchMethod
 {
     public static string PatchId => "darv_settings_pending_reset";
     public static string Description => "Reset deferred-save pending values when the settings submenu opens or closes";
-    public static bool IsCritical => false;
+    public static bool IsCritical => true;
 
     public static ModPatchTarget[] GetTargets() =>
     [
