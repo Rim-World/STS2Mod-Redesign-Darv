@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "비용이 {EnergyThreshold:energyIcons()} 이상인 카드를 플레이할 때마다 {Energy:energyIcons()}을 얻습니다.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]이 유물의 세부 사항은 앞으로 공개됩니다...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "고대의 지휘봉",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "[gold]선율[/gold]을 2개 이상 얻으면 다음 턴까지 받는 공격 피해가 [blue]35%[/blue] 감소합니다.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "[gold]선율[/gold]을 2개 이상 얻으면 다음 턴까지 받는 공격 피해가 [blue]30%[/blue] 감소합니다.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]이 유물의 세부 사항은 앞으로 공개됩니다...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "고대의 비료",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "[gold]슬픔[/gold] 또는 [gold]기쁨[/gold]을 생성할 때마다 [gold]힘[/gold]을 [blue]{StrengthPower}[/blue], [gold]방어도[/gold]를 [blue]{Block}[/blue], [gold]조준[/gold]을 [blue]{AimPower}[/blue] 얻습니다.",

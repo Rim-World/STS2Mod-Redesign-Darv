@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Setiap kali kamu memainkan kartu berbiaya {EnergyThreshold:energyIcons()} atau lebih, dapatkan {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Detail pusaka ini akan diungkapkan di masa depan...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Tongkat Dirigen Kuno",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Saat kamu mendapatkan setidaknya dua [gold]Melodi[/gold], kamu menerima [blue]35%[/blue] lebih sedikit kerusakan serangan sampai giliranmu selanjutnya.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Saat kamu mendapatkan setidaknya dua [gold]Melodi[/gold], kamu menerima [blue]30%[/blue] lebih sedikit kerusakan serangan sampai giliranmu selanjutnya.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Detail pusaka ini akan diungkapkan di masa depan...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Pupuk Kuno",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Setiap kali kamu membuat [gold]Murung[/gold] atau [gold]Riang[/gold], dapatkan [blue]{StrengthPower}[/blue] [gold]Kekuatan[/gold], [blue]{Block}[/blue] [gold]Blok[/gold], dan [blue]{AimPower}[/blue] [gold]Bidik[/gold].",

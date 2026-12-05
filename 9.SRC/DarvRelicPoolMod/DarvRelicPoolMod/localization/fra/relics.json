@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Lorsque vous jouez une carte qui coûte {EnergyThreshold:energyIcons()} ou plus, gagnez {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Les détails de cette relique seront révélés plus tard...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Baguette de direction d'Ancien",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Lorsque vous obtenez au moins deux [gold]Mélodies[/gold], subissez [blue]35%[/blue] de dégâts d'attaque en moins jusqu'à votre prochain tour.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Lorsque vous obtenez au moins deux [gold]Mélodies[/gold], subissez [blue]30%[/blue] de dégâts d'attaque en moins jusqu'à votre prochain tour.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Les détails de cette relique seront révélés plus tard...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Engrais d'Ancien",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Lorsque vous créez une [gold]Tristesse[/gold] ou une [gold]Joie[/gold], gagnez [blue]{StrengthPower}[/blue] de [gold]Force[/gold], [blue]{Block}[/blue] d'[gold]Armure[/gold] et [blue]{AimPower}[/blue] de [gold]Visée[/gold].",

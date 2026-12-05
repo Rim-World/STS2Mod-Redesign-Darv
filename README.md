@@ -8,8 +8,8 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 |---|---|
 | Mod id | `DarvRelicPoolMod` |
 | 显示名 | 重做达弗（Redesign Darv） |
-| 版本 | 1.2.7 |
-| 作者 | 再玩小卡组找人弄你 |
+| 版本 | 1.2.8 |
+| 作者 | steam@再玩小卡组找人弄你<br>github@Rim-World |
 | 依赖 | `STS2-RitsuLib ≥ 0.6.16` |
 | 最低游戏版本 | 0.111.1（同一包体支持 0.111.1 与 0.114.0） |
 
@@ -36,7 +36,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 愚者三件先古遗物：
 
-- **先古指挥棒**：当你获得至少两种旋律时，在你的下个回合开始前，受到的攻击伤害减少 35%。
+- **先古指挥棒**：当你获得至少两种旋律时，在你的下个回合开始前，受到的攻击伤害减少 30%。
 - **先古肥料**：每当你生成悲伤或喜悦时，获得 1 点力量、2 点格挡、3 点瞄准。
 - **先古合股线**：每当你让一支箭矢松脱时，获得 1 点费用和 5 点格挡。
 
@@ -50,9 +50,9 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 兼容性
 
-- 1.2.7 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。1.2.7 汇总 1.2.5 审阅修复，并处理 1.2.6 审阅指定项：设置保存失败会回滚磁盘；暂存清理提升为必选；发布包不再含 PDB，pck 不含 `.cs`；补波兰语辉星图标；构建说明改为从仓库根目录运行。RitsuLib 最低 0.6.16。
+- 1.2.8 单包体只支持 0.111.1 与 0.114.0；0.107 与 0.113 不再支持。1.2.8 将先古指挥棒减伤从 35% 调整为 30%，并把清单作者信息改为两行。1.2.7 的设置磁盘回滚、暂存清理必选、无 PDB/源码、波兰语图标与构建说明继续保留。RitsuLib 最低 0.6.16。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.x 且检测到 `ImpaledPower` 后动态加载。
-- 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.7 在 0.111.1 与 0.114.0 的实机界面与玩法回归仍待用户完成，见 `2.PLANS/025-S-1.2.7人工验收与发布清单.md`。
+- 0.114.0 的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.7 已由用户实机验收；1.2.8 的 30% 数值与两行作者信息待实机确认，见 `2.PLANS/026-S-1.2.8数值与作者信息.md`。
 - 仅对基础五职业与 0.114.0 愚者生效；其他 mod 角色和未来新角色走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
@@ -60,7 +60,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 1.2.7 尚未制作公开 zip/工坊发布包；当前 1.2.7 安装源是 `10.OUTPUT/01-构建产物/1.2.7审阅处置第21版/`（含 4 个文件，不含 PDB）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.7。
+> 1.2.8 尚未制作公开 zip/工坊发布包；当前 1.2.8 安装源是 `10.OUTPUT/01-构建产物/1.2.8数值与作者第22版/`（含 4 个文件，不含 PDB）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.8。
 
 1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.6.16；当前工作坊运行时为 0.6.16）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
@@ -121,7 +121,7 @@ STS2Mod-达弗修改/
 
 ## 版本
 
-当前 `1.2.7`（2026-12-06）。详见 [CHANGELOG.md](CHANGELOG.md)。
+当前 `1.2.8`（2026-12-06）。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 致谢
 

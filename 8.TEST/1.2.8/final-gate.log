@@ -1,0 +1,84 @@
+=== W1 ===
+PASS: save verification success/null/mismatch/read-exception/write-exception paths; disk rollback helper and UI wiring
+W1:0
+=== W3 ===
+PASS: W3 gate and four entry points; disabled page has no controls; 14 locales x 37 keys
+W3:0
+=== W5 ===
+PASS: W5 settings rows own their controls and refresh on open/locale lifecycle
+W5:0
+=== W6 ===
+PASS: 028-R contains REV-01
+PASS: 028-R contains REV-02
+PASS: 028-R contains REV-03
+PASS: 028-R contains REV-04
+PASS: 028-R contains REV-05
+PASS: 028-R contains REV-06
+PASS: 028-R contains REV-07
+PASS: 028-R contains REV-08
+PASS: 028-R contains REV-09
+PASS: 028-R contains REV-10
+PASS: 028-R contains REV-11
+PASS: 028-R contains REV-12
+PASS: 028-R contains REV-13
+PASS: 028-R contains REV-14
+PASS: 028-R contains REV-15
+PASS: 028-R contains REV-16
+PASS: 028-R contains REV-17
+PASS: 028-R contains REV-18
+PASS: 028-R contains REV-19
+PASS: 028-R contains REV-20
+PASS: 028-R contains REV-21
+PASS: 028-R contains REV-22
+PASS: 028-R contains REV-23
+PASS: SPEC does not retire SP-020 in the RQ-011 trace
+PASS: RQ-011 trace points to the current SP-020, SP-086 and SP-087
+PASS: SDD-003 names _firstOwnerTurnStarted
+PASS: SDD-003 keeps the first-owner-turn flag
+PASS: SDD-003 clears from the second owner turn
+PASS: SDD-003 documents combat-end cleanup
+PASS: SDD-001 counts 13 settings booleans and names FoolEnabled/SneckoFool
+PASS: CHANGELOG.md points T-010 to PLANS 019
+PASS: CHANGELOG.md records the migration commit
+PASS: CHANGELOG.md records the creation commit
+PASS: CHANGELOG.md no longer registers T-010 as a test
+PASS: 9.SRC/DarvRelicPoolMod/CHANGELOG.md points T-010 to PLANS 019
+PASS: 9.SRC/DarvRelicPoolMod/CHANGELOG.md records the migration commit
+PASS: 9.SRC/DarvRelicPoolMod/CHANGELOG.md records the creation commit
+PASS: 9.SRC/DarvRelicPoolMod/CHANGELOG.md no longer registers T-010 as a test
+PASS: AncientIvoryTile uses the card-cost semantics
+PASS: AncientIvoryTile no longer claims actual spending
+PASS: DOCS-008 documents the card-cost threshold
+PASS: 9.SRC/DarvRelicPoolMod/README.zh.md uses the card-cost wording
+PASS: 9.SRC/DarvRelicPoolMod/README.zh.md no longer claims actual spending
+PASS: description/重做达弗_中文.md uses the card-cost wording
+PASS: description/重做达弗_中文.md no longer claims actual spending
+PASS: PRD adds RQ-024
+PASS: PRD records W1-W8 complete and the independent review
+PASS: PRD no longer leaves the W7/W8 P1/P2 items open
+PASS: PRD marks the 0.111.1 log as pre-W1-W7
+PASS: PRD records the current 0.111.1 headless evidence
+PASS: PRD does not present historical 0.114 logs as current evidence
+PASS: PLAN-021 header marks W8 complete
+PASS: PLANS index marks W8 complete
+PASS: PLAN-019 points to the current 0.111.1 headless log
+PASS: PLAN-019 marks the 0.114.0 logs as historical
+PASS: SPEC keeps the W2 Pandora exception
+PASS: SPEC keeps the W3 required-patch fallback clause
+PASS: Necrobinder pool order matches the SPEC table
+PASS: relative markdown links resolve: []
+
+PASS: W6 documentation and contract checks
+W6:0
+=== W7 ===
+PASS: W7 build path, terms, T-007 parameterization, legacy archive, export log
+W7:0
+=== T028 ===
+PASS: baton 30%, source 0.70m, 14 languages, 45 keys, two-line author, version 1.2.8
+T028:0
+=== T007 ===
+PASS: 14 languages, 45 relic keys, new relic effects, Joy/Vigor terms, manifest 1.2.8, export complete
+T007:0
+=== W8 ===
+PASS: version 1.2.8, docs, install, snapshot, no PDB, PCK no .cs, two-line author and assembly versions
+W8:0

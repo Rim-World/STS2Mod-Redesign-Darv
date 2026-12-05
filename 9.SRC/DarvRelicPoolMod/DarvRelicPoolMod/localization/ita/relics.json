@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Ogni volta che giochi una carta che costa {EnergyThreshold:energyIcons()} o più, ottieni {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]I dettagli di questa reliquia verranno rivelati in futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Bacchetta d'Orchestra Antica",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Quando ottieni almeno due [gold]Melodie[/gold], subisci il [blue]35%[/blue] in meno di danno degli attacchi fino al tuo prossimo turno.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Quando ottieni almeno due [gold]Melodie[/gold], subisci il [blue]30%[/blue] in meno di danno degli attacchi fino al tuo prossimo turno.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]I dettagli di questa reliquia verranno rivelati in futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Fertilizzante Antico",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Ogni volta che crei una carta [gold]Tristezza[/gold] o [gold]Gioia[/gold], ottieni [blue]{StrengthPower}[/blue] di [gold]Forza[/gold], [blue]{Block}[/blue] di [gold]Blocco[/gold] e [blue]{AimPower}[/blue] di [gold]Mira[/gold].",

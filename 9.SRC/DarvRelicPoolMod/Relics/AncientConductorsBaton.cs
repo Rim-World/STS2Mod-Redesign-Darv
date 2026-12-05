@@ -20,7 +20,7 @@ namespace DarvRelicPoolMod.Relics;
 
 /// <summary>
 /// 先古指挥棒（指挥棒 的先古版）：
-/// 一回合内获得至少两种旋律后，直到下个回合开始前，受到的攻击伤害减少 35%。
+/// 一回合内获得至少两种旋律后，直到下个回合开始前，受到的攻击伤害减少 30%。
 /// 参照官方 ConductorsBaton：同回合只触发一次，官方能力只减少 powered attack 伤害；
 /// 本遗物不新增可见能力，直接挂在遗物的伤害修正钩子上。
 /// 图标：小图/轮廓走官方帧并在渲染层旋转 180°；大图素材已预旋转，Large 节点跳过渲染层。
@@ -114,7 +114,7 @@ public sealed class AncientConductorsBaton : RelicModel
         {
             return 1m;
         }
-        return 0.65m;
+        return 0.70m;
     }
 
     public override Task AfterObtained()
