@@ -28,8 +28,8 @@
 
 - 构建产物的真源始终是 `9.SRC/DarvRelicPoolMod/`。
 - 旧快照已放入回收站，可从回收站恢复；本次未做永久删除。
-- 1.2.8 仍安装在 `C:\Game\Steam\steamapps\common\Slay the Spire 2\mods\DarvRelicPoolMod\`；1.2.9 构建时游戏正在运行，DLL 无法覆盖。安装目录已恢复为 1.2.8，避免混合版本。
+- 1.2.9 已安装到 `C:\Game\Steam\steamapps\common\Slay the Spire 2\mods\DarvRelicPoolMod\`；4 个文件哈希与第 23 版快照一致；不含 PDB；manifest 版本 1.2.9。
 - 1.2.8 构建快照为 `10.OUTPUT/01-构建产物/1.2.8数值与作者第22版/`，4 个文件，约 828 KB。
-- 1.2.9 构建快照为 `10.OUTPUT/01-构建产物/1.2.9愚者版本下限与预检第23版/`，4 个文件，约 848 KB；尚未安装，待游戏退出。
+- 1.2.9 构建快照为 `10.OUTPUT/01-构建产物/1.2.9愚者版本下限与预检第23版/`，4 个文件，约 848 KB；已安装。
 - 发布包仍是 1.0.0；该历史 zip 不含 `DarvRelicPoolMod.Fool.dll`，不能用于 1.2.8。1.2.8 尚未制作工坊/GitHub 发布包。
 - 当前表内保留 1.2.4、1.2.5、1.2.6、1.2.7、1.2.8、1.2.9 六个构建快照；1.2.4 与 1.2.5 待用户批准后回收。
