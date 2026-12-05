@@ -13,8 +13,8 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace DarvRelicPoolMod.Relics;
 
 /// <summary>
-/// 先古象牙麻将牌（象牙麻将牌 的先古版）：每当你打出一张实际耗能大于等于 2 的牌时，获得 1 费。
-/// 参考官方 IvoryTile（阈值 3），阈值改为 2；判定用 cardPlay.Resources.EnergyValue（实际支付能量）。
+/// 先古象牙麻将牌（象牙麻将牌 的先古版）：每当你打出一张费用大于等于 2 的牌时，获得 1 费。
+/// 参考官方 IvoryTile（阈值 3），阈值改为 2；判定用 cardPlay.Resources.EnergyValue（卡牌打出时的费用，不是实际支付能量）。
 /// </summary>
 [RegisterRelic(typeof(DarvModRelicPool))]
 public sealed class AncientIvoryTile : RelicModel
