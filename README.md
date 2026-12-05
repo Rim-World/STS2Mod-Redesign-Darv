@@ -52,7 +52,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 - 1.2.9 单包体支持 0.111.1 与 0.114.0 及以上；0.107 与 0.113 不再支持。1.2.9 把愚者版本门改为数字版本 `>=0.114.0`，并在加载前后检查游戏 API 与可选程序集；预检失败时隐藏愚者内容。1.2.8 的先古指挥棒 30% 与两行作者信息继续保留。RitsuLib 最低 0.6.16。
 - 主程序集只引用两版共有 API；0.111.1 不加载 `DarvRelicPoolMod.Fool.dll`，0.114.0 及以上通过版本门与预检后动态加载。
-- 0.114.0 及以上的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.7 已由用户实机验收；1.2.8 的 30% 数值与两行作者信息待实机确认；1.2.9 的预检仅做静态隔离测试，未启动游戏，见 `2.PLANS/027-S-愚者版本下限与预检.md`。
+- 0.114.0 及以上的未知角色和关闭职业直接走原版方法；五个基础职业与愚者使用 `IsAllowed` 过滤。1.2.9 已由用户在 0.111.1 与 0.114.0 实机测试：0.111.1 不加载愚者程序集，0.114.0 通过预检并加载，见 `2.PLANS/027-S-愚者版本下限与预检.md`。
 - 仅对基础五职业与 0.114.0 及以上愚者生效；其他 mod 角色和未来新角色走原版回退。
 - 联机兼容性未经仔细测试（各玩家按自己的设置生成选项）。
 - 不保证与盗版、修改版、移动版、老旧版本、冷门 mod、次级 mod 的兼容性。
@@ -60,7 +60,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 1.2.9 尚未制作公开 zip/工坊发布包；当前 1.2.9 安装源是 `10.OUTPUT/01-构建产物/1.2.9愚者版本下限与预检第23版/`（含 4 个文件，不含 PDB）。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.9。
+> 1.2.9 安装包见 [GitHub Release v1.2.9](https://github.com/Rim-World/STS2Mod-Redesign-Darv/releases/tag/v1.2.9)：`DarvRelicPoolMod.v1.2.9.zip`（含 4 个运行文件，不含 PDB）。也可使用 `10.OUTPUT/01-构建产物/1.2.9愚者版本下限与预检第23版/`。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.2.9。
 
 1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.6.16；当前工作坊运行时为 0.6.16）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入
