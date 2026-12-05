@@ -71,7 +71,7 @@ This mod supports 14 languages: eng, zhs, zht, deu, esp, fra, ind, ita, jpn, kor
 
 This mod depends on the base mod RitsuLib (minimum version 0.6.16).
 
-1.2.5 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.5 fixes Ancient Mini Regent re-triggering its first-star gain after the opening relic already granted stars; the RitsuLib dependency is unchanged from 1.2.4, minimum 0.6.16.
+1.2.6 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.6 closes the 1.2.5 review items: Hovering Kite resets before turn-start discard; settings stay open when the save cannot be verified; Ancient icons keep one direction in events, hover and the acquire animation; the Snecko row survives settings-page rebuilds and language changes; required-patch failure disables all custom gameplay entries together; Pandora's Box is removed when a modifier clears the starting deck; a Fool catalogue append failure keeps the main 24 entries; Traditional and Simplified Chinese use the official 0.114 terms; and the build script accepts reference directories relative to the repository root. The RitsuLib minimum remains 0.6.16.
 
 In theory, as long as there are no major API updates or changes to game content, this mod should automatically adapt to new versions without any modification.
 

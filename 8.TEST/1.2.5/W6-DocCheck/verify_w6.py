@@ -74,16 +74,16 @@ for relative in (
 prd = read("1.PRD/001-项目范围与验收.md")
 check("### RQ-024 1.2.5 审阅问题修复" in prd, "PRD adds RQ-024")
 check(
-    "W1 至 W6 已完成" in prd and "W6 独立审阅 PASS" in prd,
-    "PRD records W1-W6 complete and W6 review PASS",
+    "W1 至 W8 已完成" in prd and "独立审阅通过" in prd,
+    "PRD records W1-W8 complete and the independent review",
 )
 check(
-    "REV-01、REV-02 待 W8，REV-05 待 W7" in prd,
-    "PRD leaves the W7/W8 P1/P2 items open",
+    "REV-01、REV-02 待 W8" not in prd,
+    "PRD no longer leaves the W7/W8 P1/P2 items open",
 )
 check(
-    "该日志早于 W1-W5 审阅修复" in prd,
-    "PRD marks the 0.111.1 log as pre-W1-W5",
+    "该日志早于 W1-W7" in prd,
+    "PRD marks the 0.111.1 log as pre-W1-W7",
 )
 check(
     "1.2.5 在 0.111.1 无头启动通过" in prd,
@@ -96,9 +96,9 @@ check(
 
 plan21 = read("2.PLANS/021-G-1.2.5审阅问题分批修复.md")
 plans_index = read("2.PLANS/PLANS.md")
-complete_state = "W1 至 W6 已完成；W7 未开始"
-check(complete_state in plan21, "PLAN-021 header marks W6 complete")
-check(complete_state in plans_index, "PLANS index marks W6 complete")
+complete_state = "已完成（W1 至 W8"
+check(complete_state in plan21, "PLAN-021 header marks W8 complete")
+check(complete_state in plans_index, "PLANS index marks W8 complete")
 
 plan19 = read("2.PLANS/019-S-1.2.5人工验收与发布清单.md")
 check(
