@@ -72,6 +72,10 @@
 | `T-016-save-verification.log` | 2026-12-05 21:29 | 否 | 0.1 | 保存验证隔离测试 stdout；5 条路径 PASS | 是 |
 | `W1-SaveVerification/Program.cs` | 2026-12-05 21:27 | 否 | 4.5 | 反射调用 `DarvSettingsPersistence.WriteAndVerify` 的隔离测试源码 | 是 |
 | `W1-SaveVerification/W1SaveVerification.csproj` | 2026-12-05 21:27 | 否 | 0.3 | 上述隔离测试的 .NET 9 工程文件 | 是 |
+| [T-017-W2选项池与图鉴隔离.md](1.2.5/T-017-W2选项池与图鉴隔离.md) | 2026-12-05 21:40 | 否 | 2.2 | W2 的潘多拉过滤、亡灵槽顺序、愚者图鉴隔离记录；未启动游戏 | 是 |
+| `T-017-pool-guards.log` | 2026-12-05 21:40 | 否 | 0.1 | W2 隔离测试 stdout；潘多拉 5/4 与愚者追加回滚成功 | 是 |
+| `W2-PoolGuards/Program.cs` | 2026-12-05 21:40 | 否 | 2.3 | 链接生产辅助源码的 W2 隔离测试程序 | 是 |
+| `W2-PoolGuards/W2PoolGuards.csproj` | 2026-12-05 21:40 | 否 | 0.5 | 上述测试的 .NET 9 工程文件 | 是 |
 
 ## 说明
 

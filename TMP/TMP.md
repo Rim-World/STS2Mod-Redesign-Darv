@@ -16,6 +16,15 @@
 | `W1-kite.il` | 2026-12-05 21:30 | 否 | 828.8 | 主程序集 IL；定位 `HoveringKite::BeforeSideTurnStart` 与 `AfterCombatEnd` 的重置字段 | 是 |
 | `W1-kite-il.err` | 2026-12-05 21:30 | 否 | 0 | 上述 IL 输出的空 stderr；无错误 | 否 |
 | `W1-kite-decompile.err` | 2026-12-05 21:25 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
+| `W2-main-build.log` | 2026-12-05 21:51 | 否 | 5.8 | W2 主程序集对 0.111.1 参考目录构建；0 error | 是 |
+| `W2-main-114-build.log` | 2026-12-05 21:51 | 否 | 5.8 | W2 主程序集对 0.114.0 参考目录构建；0 error | 是 |
+| `W2-fool-build.log` | 2026-12-05 21:51 | 否 | 2.9 | W2 愚者程序集对 0.114.0 参考目录构建；0 error | 是 |
+| `W2-optionpool-decompiled.cs` | 2026-12-05 21:39 | 否 | 8.7 | `DarvOptionPool` 反编译；核对潘多拉过滤与亡灵槽顺序 | 是 |
+| `W2-alloptions-decompiled.cs` | 2026-12-05 21:39 | 否 | 2.2 | `DarvAllPossibleOptions` 反编译；核对 `TryAppend` 包裹与错误日志 | 是 |
+| `W2-poolguards-decompiled.cs` | 2026-12-05 21:39 | 否 | 0.8 | `DarvPoolGuards` 反编译；核对回滚与潘多拉过滤 | 是 |
+| `W2-optionpool-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
+| `W2-alloptions-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
+| `W2-poolguards-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
 
 ## 1.2.4
 

@@ -47,9 +47,13 @@ public static class DarvAllPossibleOptions
     public static IEnumerable<EventOption> Build(Darv darv)
     {
         List<RelicModel> relicPool = [.. Pool];
-        if (FoolSupport.IsAvailable && FoolSupport.Integration != null)
+        if (FoolSupport.IsAvailable && FoolSupport.Integration is { } integration)
         {
-            FoolSupport.Integration.AddAllPossibleRelics(relicPool);
+            if (!DarvPoolGuards.TryAppend(relicPool, integration.AddAllPossibleRelics, out var error))
+            {
+                MegaCrit.Sts2.Core.Logging.Log.Error(
+                    $"{ModEntry.ModId}: Fool AllPossibleOptions append failed; keeping {relicPool.Count} main entries: {error}");
+            }
         }
 
         foreach (var relic in relicPool)

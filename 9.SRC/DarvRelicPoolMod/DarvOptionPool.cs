@@ -14,7 +14,8 @@ namespace DarvRelicPoolMod;
 
 /// <summary>
 /// 达弗新选项生成器（设计 v2.2，2026-08-25 用户改版）：
-/// 选项1 = 星盘/潘多拉魔盒/黑星/召唤铃铛/空鸟笼 五选一（各 20%，金字塔占用时不出）
+/// 选项1 = 星盘/潘多拉魔盒/黑星/召唤铃铛/空鸟笼 五选一（各 20%，金字塔占用时不出；
+///         清空起始牌组时剔除潘多拉，其余四件各 25%）
 /// 选项2 = 添水/灵体外质/贤者之石/天鹅绒颈圈/异蛇之眼 五选一（各 20%，金字塔占用时不出；
 ///         蛇眼开关关闭时剔除异蛇之眼）
 /// 符文金字塔：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现；总概率 36%）
@@ -70,9 +71,15 @@ public static class DarvOptionPool
         var entry = owner.Character.Id.Entry.ToUpperInvariant();
         var rng = darv.Rng;
 
-        // 114 的 AllowedOptions 只在原版方法内部执行；自定义 Prefix 必须自行过滤。
-        // 0.111.1 的 IsAllowed 恒为 true；0.114.0 的过滤规则仍然生效。
+        // 只继承 RelicModel.IsAllowed；原版对添水/灵体外质/贤者之石/天鹅绒颈圈的幕数限制是有意不跟随。
+        // 0.111.1 的 IsAllowed 恒为 true；0.114.0 的 IsAllowed 规则仍然生效。
+        // 潘多拉魔盒的“清空起始牌组”限制单独处理，避免扩大幕数设计变更。
         var slot1Pool = AllowedPool(Slot1Pool, owner);
+        var pandoraId = ModelDb.Relic<PandorasBox>().Id;
+        DarvPoolGuards.RemovePandora(
+            slot1Pool,
+            relic => relic.Id == pandoraId,
+            owner.RunState.Modifiers.Any(m => m.ClearsPlayerDeck));
         var slot2Pool = AllowedPool(BuildSlot2Pool(settings, entry), owner);
         if (slot1Pool.Count == 0 || slot2Pool.Count == 0)
         {
@@ -212,8 +219,8 @@ public static class DarvOptionPool
             {
                 var pool = new List<RelicModel>(3);
                 if (!HasRelic(owner, ModelDb.Relic<Bookmark>())) pool.Add(ModelDb.Relic<AncientBookmark>());
-                if (!HasRelic(owner, ModelDb.Relic<IvoryTile>())) pool.Add(ModelDb.Relic<AncientIvoryTile>());
                 if (!HasRelic(owner, ModelDb.Relic<BigHat>())) pool.Add(ModelDb.Relic<AncientBigHat>());
+                if (!HasRelic(owner, ModelDb.Relic<IvoryTile>())) pool.Add(ModelDb.Relic<AncientIvoryTile>());
                 return AllowedPool(pool, owner);
             }
             case "FOOL":
