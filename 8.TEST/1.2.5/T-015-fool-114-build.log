@@ -1,0 +1,14 @@
+  正在确定要还原的项目…
+  已还原 O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj (用时 278 毫秒)。
+C:\Program Files\dotnet\sdk\9.0.321\Microsoft.Common.CurrentVersion.targets(2433,5): warning MSB3245: 未能解析此引用。未能找到程序集“0Harmony”。请检查磁盘上是否存在该程序集。 如果您的代码需要此引用，则可能出现编译错误。 [O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+  DarvRelicPoolMod.Fool -> O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\bin\Debug\DarvRelicPoolMod.Fool.dll
+
+已成功生成。
+
+C:\Program Files\dotnet\sdk\9.0.321\Microsoft.Common.CurrentVersion.targets(2433,5): warning MSB3245: 未能解析此引用。未能找到程序集“0Harmony”。请检查磁盘上是否存在该程序集。 如果您的代码需要此引用，则可能出现编译错误。 [O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [O:\review-build-125\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+    2 个警告
+    0 个错误
+
+已用时间 00:00:02.08
