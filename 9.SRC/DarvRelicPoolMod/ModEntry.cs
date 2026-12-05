@@ -99,6 +99,7 @@ public static class ModEntry
             cosmeticPatcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicMirrorPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NEventOptionIconPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.NRelicAcquiredPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicInventoryHoverPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicBasicHoverPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicInventoryUnfocusPatcher>();
