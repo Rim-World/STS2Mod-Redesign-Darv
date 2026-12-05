@@ -6,13 +6,13 @@ using STS2RitsuLib.Patching.Models;
 namespace DarvRelicPoolMod.Patches;
 
 /// <summary>
-/// 达弗事件选项图标旋转：NEventOptionButton 使用普通 TextureRect，不经过 NRelicMirrorPatcher。
-/// 只处理愚者三件先古遗物；小图标/轮廓来自官方原始方向，在此旋转 180°。
+/// 达弗事件选项图标变换：NEventOptionButton 使用普通 TextureRect，不经过 NRelicMirrorPatcher。
+/// 旧六件小图水平镜像；愚者三件小图旋转 180°。变换来源统一为 AncientRelicIconTransform。
 /// </summary>
 public sealed class NEventOptionIconPatcher : IPatchMethod
 {
     public static string PatchId => "darv_event_option_icon";
-    public static string Description => "Rotate The Fool's ancient relic icons in Darv event option buttons by 180 degrees";
+    public static string Description => "Apply the ancient relic icon transform in Darv event option buttons";
     public static bool IsCritical => false;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -25,7 +25,7 @@ public sealed class NEventOptionIconPatcher : IPatchMethod
         try
         {
             RelicModel? relic = __instance.Option?.Relic;
-            if (relic == null || !NRelicMirrorPatcher.IsFoolAncient(relic))
+            if (relic == null || !AncientRelicIconTransform.IsAncient(relic))
             {
                 return;
             }
@@ -36,7 +36,8 @@ public sealed class NEventOptionIconPatcher : IPatchMethod
                 return;
             }
 
-            Apply(icon);
+            var scale = AncientRelicIconTransform.ScaleFor(relic, 1f);
+            Apply(icon, scale);
             if (icon.Size.X <= 0f || icon.Size.Y <= 0f)
             {
                 var tree = __instance.GetTree();
@@ -47,7 +48,7 @@ public sealed class NEventOptionIconPatcher : IPatchMethod
                     {
                         if (GodotObject.IsInstanceValid(__instance) && GodotObject.IsInstanceValid(icon))
                         {
-                            Apply(icon);
+                            Apply(icon, scale);
                         }
                     };
                 }
@@ -55,17 +56,17 @@ public sealed class NEventOptionIconPatcher : IPatchMethod
         }
         catch (System.Exception e)
         {
-            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: event option icon rotation failed: {e}");
+            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: event option icon transform failed: {e}");
         }
     }
 
-    private static void Apply(TextureRect icon)
+    private static void Apply(TextureRect icon, Vector2 scale)
     {
         if (icon.Size.X <= 0f || icon.Size.Y <= 0f)
         {
             return;
         }
         icon.PivotOffset = icon.Size * 0.5f;
-        icon.Scale = new Vector2(-1f, -1f);
+        icon.Scale = scale;
     }
 }

@@ -19,6 +19,10 @@ data_*/
 mono_crash.*.json
 .nomedia
 
+# ── Python 测试缓存 ──
+__pycache__/
+*.pyc
+
 # ── 本地运行环境（不入库）──
 10.OUTPUT/*
 !10.OUTPUT/OUTPUT.md

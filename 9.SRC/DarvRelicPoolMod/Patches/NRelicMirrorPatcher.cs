@@ -10,12 +10,14 @@ namespace DarvRelicPoolMod.Patches;
 /// 六件旧先古遗物通过 override IconBaseName 复用官方图集帧，图标方向为"官方原版"；
 /// 本 patch 在渲染层做水平镜像，恢复"左右翻转"视觉。
 /// 0.114 新增的愚者三件先古遗物按用户要求**旋转 180°**（同时翻转 X/Y）：
-/// 小图/轮廓素材保持官方原始方向，由本 patch 旋转；大图素材已预旋转，
-/// Large NRelic 直接使用预旋转素材并跳过本 patch，避免二次旋转。
-/// 翻转范围：NRelic 下所有 TextureRect 子节点（Icon、Outline 光效层、背景层），
-/// 覆盖 NRelic 场合（图鉴、战斗遗物栏、检视/宝箱等）；达弗事件按钮使用普通 TextureRect，
-/// 由 NEventOptionIconPatcher 单独处理。仅对本 mod 的先古遗物生效。
-/// Large 的 BigIcon 由预旋转素材负责，本 patch 只处理 Small；非 NRelic 的 BigIcon 展示同样使用预旋转素材。
+/// 小图/轮廓素材保持官方原始方向，由本 patch 旋转；大图素材已预旋转。
+/// 两类古代遗物的 Large 都直接使用预镜像/预旋转大图，跳过本 patch，避免二次变换。
+/// 翻转范围：NRelic 的直接 TextureRect 子节点（Icon 等）；Outline 是 Icon 的子节点，
+/// 会继承 Icon.Scale，不能单独缩放。覆盖 NRelic 场合（图鉴、战斗遗物栏、检视/宝箱等）；
+/// 达弗事件按钮使用普通 TextureRect，由 NEventOptionIconPatcher 单独处理。
+/// 仅对本 mod 的先古遗物生效。
+/// Large 的 BigIcon 由预镜像/预旋转素材负责，本 patch 在 Large 分支写入 One；
+/// 非 NRelic 的 BigIcon 展示同样使用预镜像/预旋转素材。
 /// 尺寸未就绪（任一子节点 Size 为 0）时用 Tree timer 延迟一帧重跑（布局完成后 Size 才确定）。
 /// 注意：不翻转 NRelic 自身 Scale——图鉴条目 hover 动画会覆盖 NRelic.Scale（1.25），
 /// 子节点翻转不受其影响。
@@ -25,21 +27,7 @@ namespace DarvRelicPoolMod.Patches;
 /// </summary>
 public sealed class NRelicMirrorPatcher : IPatchMethod
 {
-    private const string AncientPrefix = "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_";
-
-    internal static readonly string[] FoolAncientIds =
-    [
-        "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON",
-        "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER",
-        "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_TWINE",
-    ];
-
     public static string PatchId => "darv_nrelic_mirror";
-    internal static bool IsFoolAncient(RelicModel model)
-    {
-        return System.Array.IndexOf(FoolAncientIds, model.Id.Entry) >= 0;
-    }
-
     public static string Description => "Mirror old ancient Darv relic icons horizontally and rotate The Fool's ancient relic icons 180 degrees at render level";
     public static bool IsCritical => false;
 
@@ -54,26 +42,22 @@ public sealed class NRelicMirrorPatcher : IPatchMethod
         try
         {
             RelicModel? model = TryGetModel(__instance);
-            if (model == null ||
-                !model.Id.Entry.StartsWith(AncientPrefix, System.StringComparison.Ordinal))
+            if (model == null || !AncientRelicIconTransform.IsAncient(model))
             {
                 return;
             }
 
-            bool isFoolAncient = IsFoolAncient(model);
-            // 愚者三件的 BigIcon 素材已预旋转；Large 节点直接使用该素材，不能再旋转一次。
-            if (isFoolAncient && IsLargeIcon(__instance))
+            // 旧六件与愚者三件的 BigIcon 素材都已预变换；Large 节点直接使用该素材，不能再变换一次。
+            if (IsLargeIcon(__instance))
             {
-                // Model setter 可能早于 _iconSize=Large 执行，先前对小图的旋转需要撤销。
+                // Model setter 可能早于 _iconSize=Large 执行，先前对小图的变换需要撤销。
                 if (ApplyTransformToTextureRects(__instance, Vector2.One))
                 {
                     ScheduleTransform(__instance, Vector2.One);
                 }
                 return;
             }
-            var scale = isFoolAncient
-                ? new Vector2(-1f, -1f)
-                : new Vector2(-1f, 1f);
+            var scale = AncientRelicIconTransform.ScaleFor(model, 1f);
             if (ApplyTransformToTextureRects(__instance, scale))
             {
                 ScheduleTransform(__instance, scale);

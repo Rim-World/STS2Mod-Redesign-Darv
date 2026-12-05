@@ -5,13 +5,14 @@ using STS2RitsuLib.Patching.Models;
 namespace DarvRelicPoolMod.Patches;
 
 /// <summary>
-/// 战斗遗物栏/顶栏的 hover 直接 tween NRelic.Icon.Scale，会覆盖 NRelicMirrorPatcher 的 180°。
-/// 对愚者三件先古遗物改为带符号的目标缩放，保证 hover 前后图标与轮廓同向。
+/// 战斗遗物栏/顶栏的 hover 直接 tween NRelic.Icon.Scale，会覆盖 NRelicMirrorPatcher 的变换。
+/// 对全部古代遗物改为带符号的目标缩放：旧六件 (-factor, factor)，愚者 (-factor, -factor)。
+/// 保证 hover 前后图标与轮廓同向。
 /// </summary>
 public sealed class NRelicInventoryHoverPatcher : IPatchMethod
 {
     public static string PatchId => "darv_inventory_hover_focus_rotation";
-    public static string Description => "Keep The Fool's ancient relic icons at 180 degrees and enlarged while focusing the combat relic bar";
+    public static string Description => "Keep ancient relic icons transformed and enlarged while focusing the combat relic bar";
     public static bool IsCritical => false;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -24,7 +25,7 @@ public sealed class NRelicInventoryHoverPatcher : IPatchMethod
         try
         {
             var relic = __instance.Relic;
-            if (relic == null || !NRelicMirrorPatcher.IsFoolAncient(relic.Model))
+            if (relic == null || !AncientRelicIconTransform.IsAncient(relic.Model))
             {
                 return;
             }
@@ -44,13 +45,10 @@ public sealed class NRelicInventoryHoverPatcher : IPatchMethod
         {
             return;
         }
+        var scale = AncientRelicIconTransform.ScaleFor(relic.Model, factor);
         icon.PivotOffset = icon.Size * 0.5f;
-        icon.Scale = new Vector2(-factor, -factor);
-        if (relic.Outline != null)
-        {
-            relic.Outline.PivotOffset = relic.Outline.Size * 0.5f;
-            relic.Outline.Scale = new Vector2(-factor, -factor);
-        }
+        icon.Scale = scale;
+        // Outline 是 Icon 的子节点，会继承 Icon.Scale；不得再写 Outline.Scale，否则会平方成未翻转。
     }
 }
 
@@ -58,7 +56,7 @@ public sealed class NRelicInventoryHoverPatcher : IPatchMethod
 public sealed class NRelicInventoryUnfocusPatcher : IPatchMethod
 {
     public static string PatchId => "darv_inventory_hover_unfocus_rotation";
-    public static string Description => "Restore The Fool's ancient relic icon scale after leaving the combat relic bar";
+    public static string Description => "Restore ancient relic icon scale after leaving the combat relic bar";
     public static bool IsCritical => false;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -71,7 +69,7 @@ public sealed class NRelicInventoryUnfocusPatcher : IPatchMethod
         try
         {
             var relic = __instance.Relic;
-            if (relic == null || !NRelicMirrorPatcher.IsFoolAncient(relic.Model))
+            if (relic == null || !AncientRelicIconTransform.IsAncient(relic.Model))
             {
                 return;
             }
@@ -89,7 +87,7 @@ public sealed class NRelicInventoryUnfocusPatcher : IPatchMethod
 public sealed class NRelicBasicHoverPatcher : IPatchMethod
 {
     public static string PatchId => "darv_basic_hover_rotation";
-    public static string Description => "Keep The Fool's ancient relic icons at 180 degrees while hovering basic relic holders";
+    public static string Description => "Keep ancient relic icon transforms while hovering basic relic holders";
     public static bool IsCritical => false;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -102,7 +100,7 @@ public sealed class NRelicBasicHoverPatcher : IPatchMethod
         try
         {
             var relic = __instance.Relic;
-            if (relic == null || !NRelicMirrorPatcher.IsFoolAncient(relic.Model))
+            if (relic == null || !AncientRelicIconTransform.IsAncient(relic.Model))
             {
                 return;
             }
@@ -120,7 +118,7 @@ public sealed class NRelicBasicHoverPatcher : IPatchMethod
 public sealed class NRelicBasicUnfocusPatcher : IPatchMethod
 {
     public static string PatchId => "darv_basic_hover_unfocus_rotation";
-    public static string Description => "Restore The Fool's ancient relic icon scale after leaving a basic relic holder";
+    public static string Description => "Restore ancient relic icon scale after leaving a basic relic holder";
     public static bool IsCritical => false;
 
     public static ModPatchTarget[] GetTargets() =>
@@ -133,7 +131,7 @@ public sealed class NRelicBasicUnfocusPatcher : IPatchMethod
         try
         {
             var relic = __instance.Relic;
-            if (relic == null || !NRelicMirrorPatcher.IsFoolAncient(relic.Model))
+            if (relic == null || !AncientRelicIconTransform.IsAncient(relic.Model))
             {
                 return;
             }
