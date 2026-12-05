@@ -2,6 +2,13 @@
 
 本目录存放临时文件、中间文件和过程文件。除本文件、`out-of-project.md` 与登记分卷外，其余内容不入库。
 
+## 1.2.6
+
+| 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
+|---|---|---|---|---|---|
+| `attic/removed-source/VanillaFallbackPool.cs` | 2026-12-05 22:06 | 否 | 1.6 | W3 归档：无调用点的旧版回退逻辑副本，从源码目录移出 | 否 |
+| `attic/removed-source/VanillaFallbackPool.cs.uid` | 2026-12-05 22:06 | 否 | 0.0 | 上述源码的 Godot UID 附属文件 | 否 |
+
 ## 1.2.5
 
 | 文件名 | 创建时间 | 是否清理 | 文件大小（KB） | 用途 | 引用和复用 |
@@ -25,6 +32,9 @@
 | `W2-optionpool-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
 | `W2-alloptions-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
 | `W2-poolguards-decompile.err` | 2026-12-05 21:39 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
+| `W3-main-build.log` | 2026-12-05 22:28 | 否 | 5.3 | W3 主程序集对 0.111.1 参考目录构建；0 error | 是 |
+| `W3-main-114-build.log` | 2026-12-05 22:28 | 否 | 5.3 | W3 主程序集对 0.114.0 参考目录构建；0 error | 是 |
+| `W3-fool-build.log` | 2026-12-05 22:28 | 否 | 2.9 | W3 愚者程序集对 0.114.0 参考目录构建；0 error | 是 |
 
 ## 1.2.4
 

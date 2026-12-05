@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Este mod solo cambia la distribución de reliquias de las tres opciones de Darv para los personajes básicos. Opción 1: Pirámide rúnica primero al 20%; Estrella negra / Jaula vacía / Caja de Pandora / Campana de invocación / Astrolabio se reparten el resto. Opción 2: Pirámide rúnica primero al 20%; Ectoplasma / Gargantilla de terciopelo / Piedra filosofal / Sozu / Ojo de serpentija se reparten el resto. Pirámide rúnica: 36% total aproximado. Opción 3: Tomo polvoriento al 50%; reliquias del personaje al otro 50%. El Bufón solo está disponible en versiones del juego que lo incluyen.",
   "toggle.fool.label": "El Bufón",
   "toggle.fool.description": "Pool de la opción 3: Batuta del director Antigua + Fertilizante Antiguo + Cordel Antiguo. Solo disponible en versiones que incluyen a El Bufón.",
-  "character.fool": "El Bufón"
+  "character.fool": "El Bufón",
+  "section.disabled.notice": "No se pudieron aplicar los parches de juego obligatorios. Los grupos de reliquias personalizados y las opciones están desactivados; se usa el comportamiento estándar de Darv."
 }

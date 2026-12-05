@@ -34,5 +34,6 @@
   "section.top.notice.fool": "This mod only affects the relic distribution of the three Darv options for vanilla characters. Option 1: Runic Pyramid is checked first at 20%; Black Star / Empty Cage / Pandora's Box / Calling Bell / Astrolabe evenly share the remaining probability. Option 2: Runic Pyramid is checked first at 20%; Ectoplasm / Velvet Choker / Philosopher's Stone / Sozu / Snecko Eye evenly share the remaining probability. Runic Pyramid's overall chance is about 36%. Option 3: Dusty Tome at 50%; character relics evenly share the remaining 50%. The Fool is available only in game versions that include The Fool.",
   "toggle.fool.label": "The Fool",
   "toggle.fool.description": "Option 3 pool: Ancient Conductor's Baton + Ancient Fertilizer + Ancient Twine. Only available in game versions that include The Fool.",
-  "character.fool": "The Fool"
+  "character.fool": "The Fool",
+  "section.disabled.notice": "Required gameplay patches could not be applied. Custom relic pools and option toggles are disabled; the vanilla Darv behavior is used."
 }

@@ -55,6 +55,11 @@ public static class DarvOptionPool
     /// </summary>
     public static bool ShouldUseCustomPool(Player owner)
     {
+        if (!ModEntry.CustomBehaviorEnabled)
+        {
+            return false;
+        }
+
         var entry = owner.Character.Id.Entry.ToUpperInvariant();
         return IsKnownCharacter(entry) && DarvSettings.Current.IsEnabledForCharacter(entry);
     }

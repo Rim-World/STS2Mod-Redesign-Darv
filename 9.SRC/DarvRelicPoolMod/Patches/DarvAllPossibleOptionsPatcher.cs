@@ -22,6 +22,11 @@ public sealed class DarvAllPossibleOptionsPatcher : IPatchMethod
 
     public static bool Prefix(Darv __instance, ref IEnumerable<EventOption> __result)
     {
+        if (!ModEntry.CustomBehaviorEnabled)
+        {
+            return true;
+        }
+
         try
         {
             // Build 是迭代器；必须在此处物化，异常才能被本 Prefix 的 catch 捕获并回退原版。

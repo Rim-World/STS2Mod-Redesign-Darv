@@ -49,6 +49,12 @@ public static class DarvSettingsUi
             "settings",
             pckFolders: ["res://DarvRelicPoolMod/localization/settings"]);
 
+        if (!ModEntry.CustomBehaviorEnabled)
+        {
+            RegisterDisabledPage();
+            return;
+        }
+
         _ironcladBinding = new DeferredSaveBinding(true, s => s.IroncladEnabled, (s, v) => s.IroncladEnabled = v);
         _silentBinding = new DeferredSaveBinding(true, s => s.SilentEnabled, (s, v) => s.SilentEnabled = v);
         _defectBinding = new DeferredSaveBinding(true, s => s.DefectEnabled, (s, v) => s.DefectEnabled = v);
@@ -102,6 +108,19 @@ public static class DarvSettingsUi
                 .AddButton("saveAndQuit", T("button.saveAndQuit.label"), T("button.saveAndQuit.text"),
                     SaveAndQuit,
                     description: T("button.saveAndQuit.description"))));
+    }
+
+    /// <summary>
+    /// 必选补丁失败时的只读页面：只显示禁用说明，不创建任何开关、保存按钮或暂存绑定。
+    /// </summary>
+    private static void RegisterDisabledPage()
+    {
+        RitsuLibFramework.RegisterModSettings(ModEntry.ModId, page => page
+            .WithTitle(T("page.title"))
+            .WithModDisplayName(T("page.title"))
+            .AddSection("disabled", section => section
+                .WithTitle(T("section.top.title"))
+                .AddParagraph("disabledNotice", T("section.disabled.notice"))));
     }
 
     /// <summary>

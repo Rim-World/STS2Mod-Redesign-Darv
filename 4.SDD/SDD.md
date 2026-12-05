@@ -13,11 +13,12 @@
 | 模块 | 对应源码 | 设计文档 |
 |---|---|---|
 | 入口装配 | `ModEntry.cs` | 001 §2、§3 |
-| 选项生成 | `DarvOptionPool.cs`、`VanillaFallbackPool.cs`、`DarvAllPossibleOptions.cs` | 001 §4、002 §1.3、§1.8 |
+| 选项生成 | `DarvOptionPool.cs`、`DarvAllPossibleOptions.cs` | 001 §4、002 §1.3 |
 | 遗物 | `DarvModRelicPool.cs`、`Relics/*.cs` | 001 §7 |
 | 愚者版本门 | `FoolSupport.cs`、`9.SRC/DarvRelicPoolMod.Fool/*` | 003、001 §3、§8 |
 | 设置 | `DarvSettings.cs`、`DarvSettingsUi.cs`、`DeferredSaveBinding.cs` | 001 §6 |
-| 兼容层 | `RelicOptionCompat.cs`、`Patches/WristBladeCompatPatcher.cs`、`VanillaFallbackPool.cs` | 002 §1.1、§1.4、§1.8 |
+| 兼容层 | `RelicOptionCompat.cs`、`Patches/WristBladeCompatPatcher.cs` | 002 §1.1、§1.4 |
+| 失败开关 | `CustomBehaviorGate.cs` | 001 §2、§8 |
 | 补丁 | `Patches/*.cs` | 001 §5、002 |
 | 构建与资源 | `build.ps1`、`export_presets.cfg`、`project.godot` | 001 §9 |
 

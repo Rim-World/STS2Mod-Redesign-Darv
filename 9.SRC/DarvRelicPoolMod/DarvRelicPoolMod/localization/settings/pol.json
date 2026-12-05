@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Ten mod zmienia tylko rozkład relikwii w trzech opcjach Darva dla podstawowych postaci. Opcja 1: Runiczna piramida najpierw 20%; Czarna gwiazda / Pusta klatka / Puszka Pandory / Przeklęty dzwon / Astrolabium dzielą resztę. Opcja 2: Runiczna piramida najpierw 20%; Ektoplazma / Aksamitny naszyjnik / Kamień filozoficzny / Sozu / Oko Wonsza dzielą resztę. Runiczna piramida łącznie około 36%. Opcja 3: Zakurzona księga 50%; relikwie postaci 50%. Błazen jest dostępny tylko w wersjach gry, które go zawierają.",
   "toggle.fool.label": "Błazen",
   "toggle.fool.description": "Pula opcji 3: Starożytna Batuta dyrygenta + Starożytny Nawóz + Starożytna Dratwa. Tylko w wersjach zawierających Błazna.",
-  "character.fool": "Błazen"
+  "character.fool": "Błazen",
+  "section.disabled.notice": "Nie udało się zastosować wymaganych poprawek rozgrywki. Niestandardowe pule reliktów i opcje są wyłączone; używane jest standardowe zachowanie Darva."
 }

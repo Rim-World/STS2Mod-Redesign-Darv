@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Mod ini hanya mengubah distribusi pusaka pada tiga pilihan Darv untuk karakter dasar. Pilihan 1: Piramida Kuno dulu 20%; Bintang Hitam / Kurungan Kosong / Kotak Pandora / Lonceng Pemanggil / Astrolab berbagi sisanya. Pilihan 2: Piramida Kuno dulu 20%; Ektoplasma / Kalung Beludru / Batu Filsuf / Sozu / Mata Snecko berbagi sisanya. Piramida Kuno total sekitar 36%. Pilihan 3: Kitab Berdebu 50%; pusaka karakter 50%. Si Fool hanya tersedia di versi game yang memuatnya.",
   "toggle.fool.label": "Si Fool",
   "toggle.fool.description": "Kumpulan opsi 3: Tongkat Dirigen Kuno + Pupuk Kuno + Tali Busur Kuno. Hanya tersedia di versi yang memuat Si Fool.",
-  "character.fool": "Si Fool"
+  "character.fool": "Si Fool",
+  "section.disabled.notice": "Patch gameplay wajib gagal diterapkan. Pool relik khusus dan opsi dinonaktifkan; perilaku Darv standar digunakan."
 }

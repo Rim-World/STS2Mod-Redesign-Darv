@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Ce mod ne modifie que la distribution des reliques des trois options de Darv pour les personnages de base. Option 1 : Pyramide runique d'abord à 20 % ; Étoile noire / Cage vide / Boîte de Pandore / Cloche d'appel / Astrolabe se partagent le reste. Option 2 : Pyramide runique d'abord à 20 % ; Ectoplasme / Ras du cou en velours / Pierre philosophale / Sozu / Œil de geckobra se partagent le reste. Pyramide runique : environ 36 % au total. Option 3 : Grimoire poussiéreux à 50 % ; reliques du personnage à 50 %. L'Insensé n'est disponible que dans les versions qui l'incluent.",
   "toggle.fool.label": "L'Insensé",
   "toggle.fool.description": "Pool de l'option 3 : Baguette de direction d'Ancien + Engrais d'Ancien + Ficelle d'Ancien. Uniquement dans les versions incluant L'Insensé.",
-  "character.fool": "L'Insensé"
+  "character.fool": "L'Insensé",
+  "section.disabled.notice": "Les correctifs de jeu requis n'ont pas pu être appliqués. Les pools de reliques personnalisés et les options sont désactivés ; le comportement standard de Darv s'applique."
 }

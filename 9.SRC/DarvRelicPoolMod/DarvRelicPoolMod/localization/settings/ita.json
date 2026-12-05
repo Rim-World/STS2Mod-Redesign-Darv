@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Questa mod cambia solo la distribuzione delle reliquie delle tre opzioni di Darv per i personaggi base. Opzione 1: Piramide Runica prima al 20%; Stella Nera / Gabbia Vuota / Vaso di Pandora / Campanella / Astrolabio si dividono il resto. Opzione 2: Piramide Runica prima al 20%; Ectoplasma / Choker di Velluto / Pietra Filosofale / Sozu / Occhio di Snecko si dividono il resto. Piramide Runica: circa 36% totale. Opzione 3: Tomo Polveroso al 50%; reliquie del personaggio al 50%. Fool è disponibile solo nelle versioni che lo includono.",
   "toggle.fool.label": "Fool",
   "toggle.fool.description": "Pool dell'opzione 3: Bacchetta d'Orchestra Antica + Fertilizzante Antico + Cordicella Antica. Solo nelle versioni che includono Fool.",
-  "character.fool": "Fool"
+  "character.fool": "Fool",
+  "section.disabled.notice": "Impossibile applicare le patch di gioco obbligatorie. I pool di reliquie personalizzati e le opzioni sono disattivati; viene usato il comportamento standard di Darv."
 }

@@ -85,6 +85,11 @@ public sealed class WristBladeCompatPatcher : IPatchMethod
 
     public static void Postfix(AbstractModel __instance, ref decimal __result, Creature? dealer, ValueProp props, CardModel? cardSource)
     {
+        if (!ModEntry.CustomBehaviorEnabled)
+        {
+            return;
+        }
+
         try
         {
             if (__instance is WristBlade wb && WristBlade.ShouldGrantBonus(wb, dealer, props, cardSource))

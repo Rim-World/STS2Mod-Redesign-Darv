@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Diese Mod ändert nur die Reliktwahrscheinlichkeiten der drei Darv-Optionen für die Grundcharaktere. Option 1: Runische Pyramide zuerst mit 20%; Schwarzer Stern / Leerer Käfig / Büchse der Pandora / Rufglocke / Astrolabium teilen sich den Rest. Option 2: Runische Pyramide zuerst mit 20%; Ektoplasma / Samthalsband / Stein der Weisen / Sozu / Snecko-Auge teilen sich den Rest. Runische Pyramide insgesamt etwa 36%. Option 3: Staubiger Wälzer mit 50%; Charakterrelikte teilen sich die übrigen 50%. Der Narr ist nur in Spielversionen mit ihm verfügbar.",
   "toggle.fool.label": "Der Narr",
   "toggle.fool.description": "Pool für Option 3: Ahnen-Dirigierstab + Ahnen-Dünger + Ahnen-Zwirn. Nur in Spielversionen mit dem Narren verfügbar.",
-  "character.fool": "Der Narr"
+  "character.fool": "Der Narr",
+  "section.disabled.notice": "Erforderliche Gameplay-Patches konnten nicht angewendet werden. Benutzerdefinierte Reliktpools und Optionsschalter sind deaktiviert; es gilt das Standardverhalten von Darv."
 }

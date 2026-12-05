@@ -17,6 +17,9 @@ public static class ModEntry
 {
     public const string ModId = "DarvRelicPoolMod";
 
+    /// <summary>必选玩法补丁是否全部启用。设置页与四个玩法入口读取同一值。</summary>
+    public static bool CustomBehaviorEnabled => CustomBehaviorGate.Enabled;
+
     public static void Initialize()
     {
         try
@@ -39,16 +42,58 @@ public static class ModEntry
             // 启动期一次性读取设置，之后补丁只读静态缓存（避开 0.113 的 MonoMod JIT 钩子问题）
             DarvSettings.ReloadCurrent();
 
-            // 设置页（含多语言、保存并退出、联机说明）
-            DarvSettingsUi.Register();
+            // 先应用必选补丁，再注册设置页：失败时设置页只显示禁用说明，不提供可操作开关。
+            ApplyRequiredPatches();
 
-            // 达弗选项 patch（关键路径，失败即禁用 mod）
+            // 设置页（含多语言、保存并退出、联机说明）
+            try
+            {
+                DarvSettingsUi.Register();
+            }
+            catch (Exception e)
+            {
+                DisableCustomBehavior();
+                Log.Error($"{ModId}: settings page registration failed; custom behavior disabled: {e}");
+            }
+
+            // 图鉴外观 + 设置暂存清理 + 先古图标渲染层翻转/事件/hover（可选：失败不影响玩法）
+            ApplyCosmeticPatches();
+
+            Log.Info($"{ModId}: initialized.");
+        }
+        catch (Exception e)
+        {
+            Log.Error($"{ModId}: failed to initialize: {e}");
+        }
+    }
+
+    private static void ApplyRequiredPatches()
+    {
+        try
+        {
             var patcher = RitsuLibFramework.CreatePatcher(ModId, "darv");
             patcher.RegisterPatch<Patches.DarvOptionsPatcher>();
             patcher.RegisterPatch<Patches.DarvAllPossibleOptionsPatcher>();
             patcher.RegisterPatch<Patches.WristBladeCompatPatcher>();
+            var applied = RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableCustomBehavior);
+            if (applied && patcher.AppliedPatchCount != patcher.RegisteredPatchCount)
+            {
+                DisableCustomBehavior();
+                Log.Error(
+                    $"{ModId}: required patch targets incomplete ({patcher.AppliedPatchCount}/{patcher.RegisteredPatchCount}); custom behavior disabled.");
+            }
+        }
+        catch (Exception e)
+        {
+            DisableCustomBehavior();
+            Log.Error($"{ModId}: required Darv patcher setup failed; custom behavior disabled: {e}");
+        }
+    }
 
-            // 图鉴外观 + 设置暂存清理 + 先古图标渲染层翻转/事件/hover（可选：失败不影响玩法）
+    private static void ApplyCosmeticPatches()
+    {
+        try
+        {
             var cosmeticPatcher = RitsuLibFramework.CreatePatcher(ModId, "darv_cosmetic");
             cosmeticPatcher.RegisterPatch<Patches.RelicCollectionOutlinePatcher>();
             cosmeticPatcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
@@ -59,16 +104,16 @@ public static class ModEntry
             cosmeticPatcher.RegisterPatch<Patches.NRelicInventoryUnfocusPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicBasicUnfocusPatcher>();
             cosmeticPatcher.PatchAll();
-            RitsuLibFramework.ApplyRequiredPatcher(patcher, () =>
-            {
-                Log.Error($"{ModId}: required Darv patches failed to apply; disabling mod behavior.");
-            });
-
-            Log.Info($"{ModId}: initialized.");
         }
         catch (Exception e)
         {
-            Log.Error($"{ModId}: failed to initialize: {e}");
+            Log.Error($"{ModId}: optional cosmetic patches failed; gameplay remains available: {e}");
         }
+    }
+
+    private static void DisableCustomBehavior()
+    {
+        CustomBehaviorGate.Disable();
+        Log.Error($"{ModId}: required Darv patches failed to apply; disabling custom gameplay behavior.");
     }
 }

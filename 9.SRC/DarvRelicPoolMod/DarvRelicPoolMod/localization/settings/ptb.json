@@ -34,5 +34,6 @@
   "section.top.notice.fool": "Este mod altera apenas a distribuição de relíquias das três opções de Darv para os personagens básicos. Opção 1: Pirâmide Rúnica primeiro 20%; Estrela Preta / Gaiola Vazia / Caixa de Pandora / Sino de Invocação / Astrolábio dividem o resto. Opção 2: Pirâmide Rúnica primeiro 20%; Ectoplasma / Gargantilha de Veludo / Pedra Filosofal / Sozu / Olho de Serpentixa dividem o resto. Pirâmide Rúnica: cerca de 36% no total. Opção 3: Tomo Empoeirado 50%; relíquias do personagem 50%. O Bufão só está disponível nas versões que o incluem.",
   "toggle.fool.label": "O Bufão",
   "toggle.fool.description": "Pool da opção 3: Batuta de Maestro Ancestral + Fertilizante Ancestral + Cordel Ancestral. Só disponível nas versões que incluem O Bufão.",
-  "character.fool": "O Bufão"
+  "character.fool": "O Bufão",
+  "section.disabled.notice": "Não foi possível aplicar os patches de jogo obrigatórios. Os pools de relíquias personalizados e as opções estão desativados; o comportamento padrão de Darv é usado."
 }
