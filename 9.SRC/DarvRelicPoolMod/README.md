@@ -71,7 +71,7 @@ This mod supports 14 languages: eng, zhs, zht, deu, esp, fra, ind, ita, jpn, kor
 
 This mod depends on the base mod RitsuLib (minimum version 0.6.16).
 
-1.2.4 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.4 aligns the compile dependency with RitsuLib 0.6.16; gameplay is unchanged from 1.2.3.
+1.2.5 is a single package for 0.111.1 and 0.114.0 and includes The Fool settings and three Ancient relics. 0.111.1 does not load the optional Fool assembly; 0.114.0 loads it at runtime. 0.107 and 0.113 are no longer supported. 1.2.5 fixes Ancient Mini Regent re-triggering its first-star gain after the opening relic already granted stars; the RitsuLib dependency is unchanged from 1.2.4, minimum 0.6.16.
 
 In theory, as long as there are no major API updates or changes to game content, this mod should automatically adapt to new versions without any modification.
 

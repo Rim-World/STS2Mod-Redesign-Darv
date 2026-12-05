@@ -28,6 +28,7 @@ public sealed class AncientMiniRegent : RelicModel
 {
     private bool _strengthFromSpentUsedThisTurn;
     private bool _strengthFromGainedUsedThisTurn;
+    private bool _firstOwnerTurnStarted;
     private decimal _pendingBlock;
     public override string IconBaseName => "mini_regent";
     
@@ -117,8 +118,18 @@ public sealed class AncientMiniRegent : RelicModel
     {
         if (participants.Contains(Owner.Creature))
         {
-            _strengthFromSpentUsedThisTurn = false;
-            _strengthFromGainedUsedThisTurn = false;
+            if (_firstOwnerTurnStarted)
+            {
+                _strengthFromSpentUsedThisTurn = false;
+                _strengthFromGainedUsedThisTurn = false;
+            }
+            else
+            {
+                // 初始遗物 DivineRight 在 AfterRoomEntered 给辉星，早于首个玩家回合。
+                // 该次触发已经用掉本回合的“第一次获得辉星”，首个回合开始不得清标记，
+                // 否则首回合再获得辉星会重复触发。首个回合结束后再恢复正常清零。
+                _firstOwnerTurnStarted = true;
+            }
         }
         return Task.CompletedTask;
     }
@@ -127,6 +138,7 @@ public sealed class AncientMiniRegent : RelicModel
     {
         _strengthFromSpentUsedThisTurn = false;
         _strengthFromGainedUsedThisTurn = false;
+        _firstOwnerTurnStarted = false;
         _pendingBlock = 0m;
         return Task.CompletedTask;
     }
