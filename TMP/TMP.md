@@ -10,6 +10,12 @@
 | `build-install-1.2.5.log` | 2026-12-05 19:10 | 否 | 23 | 1.2.5 绝对参考路径下的双程序集构建、Godot 导入/导出与安装；0 error | 是 |
 | `mini-regent-1.2.5.il` | 2026-12-05 19:12 | 否 | 796 | `AncientMiniRegent` IL；确认 `_firstOwnerTurnStarted` 与首回合保留、后续清零分支 | 是 |
 | `fertilizer-1.2.5.il` | 2026-12-05 19:12 | 否 | 113 | `AncientFertilizer` IL；确认肥料无 per-turn 标记，钩子路径未改 | 是 |
+| `W1-main-build.log` | 2026-12-05 21:26 | 否 | 5.0 | W1 主程序集对 0.111.1 参考目录重建；0 error | 是 |
+| `W1-fool-build.log` | 2026-12-05 21:28 | 否 | 2.2 | W1 愚者程序集对 0.114.0 参考目录重建；0 error | 是 |
+| `W1-kite-decompiled.cs` | 2026-12-05 21:29 | 否 | 2.3 | `HoveringKite` 反编译；确认重置在 `BeforeSideTurnStart` | 是 |
+| `W1-kite.il` | 2026-12-05 21:30 | 否 | 828.8 | 主程序集 IL；定位 `HoveringKite::BeforeSideTurnStart` 与 `AfterCombatEnd` 的重置字段 | 是 |
+| `W1-kite-il.err` | 2026-12-05 21:30 | 否 | 0 | 上述 IL 输出的空 stderr；无错误 | 否 |
+| `W1-kite-decompile.err` | 2026-12-05 21:25 | 否 | 0 | 上述反编译的空 stderr；无错误 | 否 |
 
 ## 1.2.4
 

@@ -18,7 +18,7 @@ namespace DarvRelicPoolMod.Relics;
 /// <summary>
 /// 悬浮风筝（塔1 BOSS 遗物移植）：每回合第一次弃牌时 +1 能量。
 /// 塔2 实现：AfterCardDiscarded（仅主动弃牌触发，回合结束自动弃牌不触发）
-/// + 每回合标记重置（AfterSideTurnStart，仿 战争艺术）。
+/// + 每回合标记重置（BeforeSideTurnStart，使回合开始的弃牌也能触发）。
 /// </summary>
 [RegisterRelic(typeof(DarvModRelicPool))]
 public sealed class HoveringKite : RelicModel
@@ -56,7 +56,7 @@ public sealed class HoveringKite : RelicModel
         await PlayerCmd.GainEnergy(1m, Owner);
     }
 
-    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (participants.Contains(Owner.Creature))
         {

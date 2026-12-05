@@ -1,6 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Nodes;
 using STS2RitsuLib;
+using STS2RitsuLib.Data;
 using STS2RitsuLib.Settings;
 using STS2RitsuLib.Utils;
 using STS2RitsuLib.Utils.Persistence;
@@ -224,31 +225,18 @@ public static class DarvSettingsUi
 
     /// <summary>
     /// 唯一落盘途径：以磁盘值为基础、用各绑定本会话暂存改动（PendingValue）覆盖后保存，然后退出游戏。
+    /// RitsuLib 的 Save 返回 void，失败不抛异常；保存后必须从实际路径回读并比较全部 13 个字段。
     /// </summary>
     private static void SaveAndQuit()
     {
         try
         {
-            var store = RitsuLibFramework.GetDataStore(ModEntry.ModId);
-            store.Modify<DarvSettings>("settings", s =>
+            if (!TrySaveSettings())
             {
-                if (_ironcladBinding!.PendingValue is bool v) s.IroncladEnabled = v;
-                if (_silentBinding!.PendingValue is bool v2) s.SilentEnabled = v2;
-                if (_defectBinding!.PendingValue is bool v3) s.DefectEnabled = v3;
-                if (_regentBinding!.PendingValue is bool v4) s.RegentEnabled = v4;
-                if (_necrobinderBinding!.PendingValue is bool v5) s.NecrobinderEnabled = v5;
-                if (_foolBinding!.PendingValue is bool v6) s.FoolEnabled = v6;
-                if (_swapBinding!.PendingValue is bool v7) s.SwapMarkOfPainNuclearBattery = v7;
-                if (_sneckoIroncladBinding!.PendingValue is bool v8) s.SneckoIronclad = v8;
-                if (_sneckoSilentBinding!.PendingValue is bool v9) s.SneckoSilent = v9;
-                if (_sneckoDefectBinding!.PendingValue is bool v10) s.SneckoDefect = v10;
-                if (_sneckoRegentBinding!.PendingValue is bool v11) s.SneckoRegent = v11;
-                if (_sneckoNecrobinderBinding!.PendingValue is bool v12) s.SneckoNecrobinder = v12;
-                if (_sneckoFoolBinding!.PendingValue is bool v13) s.SneckoFool = v13;
-            });
-            store.Save("settings");
-            DarvSettings.ReloadCurrent();
+                return;
+            }
 
+            DarvSettings.ReloadCurrent();
             ResetPendingBindings();
 
             MegaCrit.Sts2.Core.Logging.Log.Info($"{ModEntry.ModId}: settings saved and game quitting.");
@@ -258,6 +246,83 @@ public static class DarvSettingsUi
         {
             MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to save settings: {e}");
         }
+    }
+
+    /// <summary>保存并验证；失败时回滚 store 内存对象，保留 UI 暂存值，不退出。</summary>
+    private static bool TrySaveSettings()
+    {
+        var store = RitsuLibFramework.GetDataStore(ModEntry.ModId);
+        DarvSettings snapshot;
+        DarvSettings expected;
+        try
+        {
+            snapshot = DarvSettingsPersistence.Clone(store.Get<DarvSettings>("settings"));
+            expected = DarvSettingsPersistence.Clone(snapshot);
+        }
+        catch (Exception e)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to snapshot settings: {e}");
+            return false;
+        }
+
+        ApplyPendingValues(expected);
+
+        var status = DarvSettingsPersistence.WriteAndVerify(
+            expected,
+            () =>
+            {
+                store.Modify<DarvSettings>("settings", s => DarvSettingsPersistence.Copy(expected, s));
+                store.Save("settings");
+            },
+            DarvSettingsPersistence.ReadFromDisk,
+            () => RestoreSettings(store, snapshot),
+            out var error);
+
+        switch (status)
+        {
+            case SettingsSaveStatus.Success:
+                return true;
+            case SettingsSaveStatus.ReadbackFailed:
+                MegaCrit.Sts2.Core.Logging.Log.Error(
+                    $"{ModEntry.ModId}: settings save verification failed: cannot read back {DarvSettingsPersistence.FilePath}");
+                return false;
+            case SettingsSaveStatus.Mismatch:
+                MegaCrit.Sts2.Core.Logging.Log.Error(
+                    $"{ModEntry.ModId}: settings save verification failed: disk values differ from expected; pending values kept.");
+                return false;
+            default:
+                MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to save settings: {error}");
+                return false;
+        }
+    }
+
+    private static void RestoreSettings(ModDataStore store, DarvSettings snapshot)
+    {
+        try
+        {
+            store.Modify<DarvSettings>("settings", s => DarvSettingsPersistence.Copy(snapshot, s));
+        }
+        catch (Exception e)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Error($"{ModEntry.ModId}: failed to roll back in-memory settings: {e}");
+        }
+    }
+
+    private static void ApplyPendingValues(DarvSettings s)
+    {
+        if (_ironcladBinding!.PendingValue is bool v) s.IroncladEnabled = v;
+        if (_silentBinding!.PendingValue is bool v2) s.SilentEnabled = v2;
+        if (_defectBinding!.PendingValue is bool v3) s.DefectEnabled = v3;
+        if (_regentBinding!.PendingValue is bool v4) s.RegentEnabled = v4;
+        if (_necrobinderBinding!.PendingValue is bool v5) s.NecrobinderEnabled = v5;
+        if (_foolBinding!.PendingValue is bool v6) s.FoolEnabled = v6;
+        if (_swapBinding!.PendingValue is bool v7) s.SwapMarkOfPainNuclearBattery = v7;
+        if (_sneckoIroncladBinding!.PendingValue is bool v8) s.SneckoIronclad = v8;
+        if (_sneckoSilentBinding!.PendingValue is bool v9) s.SneckoSilent = v9;
+        if (_sneckoDefectBinding!.PendingValue is bool v10) s.SneckoDefect = v10;
+        if (_sneckoRegentBinding!.PendingValue is bool v11) s.SneckoRegent = v11;
+        if (_sneckoNecrobinderBinding!.PendingValue is bool v12) s.SneckoNecrobinder = v12;
+        if (_sneckoFoolBinding!.PendingValue is bool v13) s.SneckoFool = v13;
     }
 
     private static ModSettingsText T(string key)
