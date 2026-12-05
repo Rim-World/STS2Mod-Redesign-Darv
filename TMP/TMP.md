@@ -8,6 +8,17 @@
 |---|---|---|---|---|---|
 | `attic/removed-source/VanillaFallbackPool.cs` | 2026-12-05 22:06 | 否 | 1.6 | W3 归档：无调用点的旧版回退逻辑副本，从源码目录移出 | 否 |
 | `attic/removed-source/VanillaFallbackPool.cs.uid` | 2026-12-05 22:06 | 否 | 0.0 | 上述源码的 Godot UID 附属文件 | 否 |
+| `T-007-1.2.5-precheck.log` | 2026-12-06 00:33 | 否 | 0.1 | W7 的 T-007 1.2.5 预检输出；14 语言各 45 键 | 是 |
+| `W7-w3-gate.log` | 2026-12-06 00:33 | 否 | 0.1 | W7 的 W3-Gate 预检输出；PASS | 是 |
+| `W7-relative-build.log` | 2026-12-06 00:34 | 否 | 20.0 | W7 首次相对路径构建；主/愚者各 0 error | 是 |
+| `W7-relative-build-final.log` | 2026-12-06 00:35 | 否 | 19.2 | W7 移动遗留文件后的相对路径最终构建；主/愚者各 0 error | 是 |
+| `attic/export/ancient_big_hat_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/ancient_bookmark_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/ancient_ivory_tile_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/ancient_lunar_pastry_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/ancient_mini_regent_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/ancient_orange_dough_outline.png.import` | 2026-12-06 00:35 | 否 | 1.0 | REV-14 归档：无对应 PNG 的孤儿导入文件 | 否 |
+| `attic/export/export_presets.test.cfg` | 2026-12-06 00:35 | 否 | 2.2 | REV-14 归档：仅列 3 语言的旧测试导出预设，生产构建不使用 | 否 |
 
 ## 1.2.5
 

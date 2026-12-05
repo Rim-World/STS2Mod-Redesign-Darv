@@ -26,6 +26,8 @@ for lang in langs:
         keys = ks
     elif ks != keys:
         errors.append(f"{lang}: relic keys differ {sorted(keys ^ ks)}")
+    if len(ks) != 45:
+        errors.append(f"{lang}: expected 45 relic keys, got {len(ks)}")
     m = d[mini_key]
     f = d[fert_key]
     for token in ("{StrengthPower}", "{VigorPower}", "{Block}"):
@@ -71,13 +73,15 @@ for needle in (
         errors.append(f"fertilizer source missing {needle}")
 
 manifest = json.loads((src / "DarvRelicPoolMod.json").read_text(encoding="utf-8"))
-if manifest.get("version") != "1.2.1":
+manifest_version = manifest.get("version")
+if not isinstance(manifest_version, str) or not manifest_version:
     errors.append("manifest version")
 if manifest.get("min_game_version") != "0.111.1":
     errors.append("manifest min_game_version")
-for proj in (src / "DarvRelicPoolMod.csproj", src.parent / "DarvRelicPoolMod.Fool" / "DarvRelicPoolMod.Fool.csproj"):
-    if "<Version>1.2.1</Version>" not in proj.read_text(encoding="utf-8"):
-        errors.append(f"{proj.name}: version")
+if manifest_version:
+    for proj in (src / "DarvRelicPoolMod.csproj", src.parent / "DarvRelicPoolMod.Fool" / "DarvRelicPoolMod.Fool.csproj"):
+        if f"<Version>{manifest_version}</Version>" not in proj.read_text(encoding="utf-8"):
+            errors.append(f"{proj.name}: version")
 
 exp = (src / "export_presets.cfg").read_text(encoding="utf-8")
 for lang in langs:
@@ -90,4 +94,7 @@ if errors:
     print("FAIL")
     print("\n".join(errors))
     sys.exit(1)
-print(f"PASS: 14 languages, new relic effects, Joy/Vigor terms, manifest 1.2.1, export complete")
+print(
+    f"PASS: 14 languages, 45 relic keys, new relic effects, Joy/Vigor terms, "
+    f"manifest {manifest_version}, export complete"
+)

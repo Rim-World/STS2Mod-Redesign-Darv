@@ -19,6 +19,14 @@ if (-not $MainSts2DataDir) {
 }
 if (-not $FoolSts2DataDir) { $FoolSts2DataDir = Join-Path $game 'data_sts2_windows_x86_64' }
 if (-not (Test-Path (Join-Path $MainSts2DataDir 'sts2.dll'))) { throw "sts2.dll not found under MainSts2DataDir: $MainSts2DataDir" }
+if (-not (Test-Path (Join-Path $FoolSts2DataDir 'sts2.dll'))) { throw "sts2.dll not found under FoolSts2DataDir: $FoolSts2DataDir" }
+
+# dotnet resolves relative Sts2DataDir against the project directory, not the shell location.
+# Convert after the existence checks so callers may pass paths relative to the repository root.
+$MainSts2DataDir = (Resolve-Path -LiteralPath $MainSts2DataDir).Path
+$FoolSts2DataDir = (Resolve-Path -LiteralPath $FoolSts2DataDir).Path
+Write-Host "MainSts2DataDir: $MainSts2DataDir"
+Write-Host "FoolSts2DataDir: $FoolSts2DataDir"
 
 Write-Host '==> Build main assembly (111.1-compatible surface)'
 dotnet build (Join-Path $root "$modId.csproj") -t:Rebuild -c Debug -p:NuGetAudit=false "-p:Sts2DataDir=$MainSts2DataDir"
