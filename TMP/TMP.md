@@ -9,6 +9,7 @@
 | `build-install.log` | 2026-12-06 04:26 | 否 | 20.5 | 主/愚者双程序集构建、Godot 导入/导出、pck 生成与安装；BUILD_EXIT=0 | 是 |
 | `gate.log` | 2026-12-06 04:35 | 否 | 3.1 | 早期 W3/W5/W6/W7/T-007 回归完整输出；全部退出码 0；副本在 `8.TEST/1.2.8/regression-gate.log` | 是 |
 | `final-gate.log` | 2026-12-06 04:38 | 否 | 3.5 | 最终 W1/W3/W5/W6/W7/T-028/T-007/W8 合并输出；副本在 `8.TEST/1.2.8/final-gate.log` | 是 |
+| `post-backfill.log` | 2026-12-06 04:41 | 否 | 2.9 | 回填提交号后 W6/T-028/W8 复核；副本在 `8.TEST/1.2.8/post-backfill.log` | 是 |
 
 ## 1.2.7
 
