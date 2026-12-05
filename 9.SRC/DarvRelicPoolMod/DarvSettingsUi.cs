@@ -35,12 +35,48 @@ public static class DarvSettingsUi
     private static DeferredSaveBinding? _sneckoFoolBinding;
 
     /// <summary>
-    /// 蛇眼按钮行的当前控件实例（页面缓存复用时保持同一实例）。
-    /// ritsulib 自定义条目（AddCustom）不注册刷新回调（RegisterRefreshWhenAlive 为 internal），
-    /// 因此重进设置界面时按钮状态由 SettingsPendingResetPatcher → ResetPendingBindings 手动同步
-    /// （清暂存后按 Read()=磁盘值 刷新视觉，与 ritsulib 默认开关的刷新周期行为一致）。
+    /// 已构建的蛇眼行。每次 BuildSneckoRow 创建一个独立对象，行对象自己持有 Label、
+    /// Toggle 与 Binding；不再用静态控件列表跨页面缓存共享引用。
+    /// ritsulib 自定义条目（AddCustom）不注册刷新回调，打开页面或语言变更时由
+    /// SettingsVisualRefreshPatcher 调用 RefreshSneckoRows。
     /// </summary>
-    private static readonly List<(ModSettingsToggleControl Button, DeferredSaveBinding Binding)> _sneckoButtons = [];
+    private static readonly List<SneckoRow> _sneckoRows = [];
+
+    private sealed class SneckoRow(
+        Control root,
+        string[] names,
+        Label[] labels,
+        (ModSettingsToggleControl Toggle, DeferredSaveBinding Binding)[] toggles)
+    {
+        public bool IsAlive()
+        {
+            return root != null && GodotObject.IsInstanceValid(root);
+        }
+
+        public void Refresh()
+        {
+            if (!IsAlive())
+            {
+                return;
+            }
+
+            for (var i = 0; i < labels.Length; i++)
+            {
+                if (GodotObject.IsInstanceValid(labels[i]))
+                {
+                    labels[i].Text = CharacterName(names[i]);
+                }
+            }
+
+            foreach (var (toggle, binding) in toggles)
+            {
+                if (GodotObject.IsInstanceValid(toggle))
+                {
+                    toggle.SetValue(binding.Read());
+                }
+            }
+        }
+    }
 
     public static void Register()
     {
@@ -128,8 +164,8 @@ public static class DarvSettingsUi
     /// 第二行官方开关控件（设置页其余开关同款：关闭深墨绿 / 开启荧光绿，双色与 On/Off 文字均为官方样式）。
     /// 0.114.0 显示六个开关（含愚者），0.111.1 显示五个。
     /// 开关状态 = binding.Read()（暂存 ?? 磁盘）；点击仅暂存（Write），不落盘；
-    /// 退出设置界面后暂存被清（SettingsPendingResetPatcher → ResetPendingBindings → SyncSneckoRowVisuals），
-    /// 重进显示修改前状态。
+    /// 退出设置界面后暂存被清（SettingsPendingResetPatcher → ResetPendingBindings），
+    /// 重进时 SettingsVisualRefreshPatcher 在页面刷新后同步视觉，显示修改前状态。
     /// </summary>
     private static Control BuildSneckoRow(IModSettingsUiActionHost host)
     {
@@ -163,14 +199,17 @@ public static class DarvSettingsUi
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         labelRow.AddThemeConstantOverride("separation", 8);
-        foreach (var name in names)
+        var labels = new Label[names.Count];
+        for (var i = 0; i < names.Count; i++)
         {
-            labelRow.AddChild(new Label
+            var label = new Label
             {
-                Text = _i18n.Get("character." + name, name),
+                Text = CharacterName(names[i]),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
                 HorizontalAlignment = HorizontalAlignment.Center,
-            });
+            };
+            labels[i] = label;
+            labelRow.AddChild(label);
         }
         column.AddChild(labelRow);
 
@@ -182,7 +221,7 @@ public static class DarvSettingsUi
         };
         buttonRow.AddThemeConstantOverride("separation", 8);
 
-        _sneckoButtons.Clear();
+        var toggles = new (ModSettingsToggleControl Toggle, DeferredSaveBinding Binding)[bindings.Count];
         for (var i = 0; i < bindings.Count; i++)
         {
             var binding = bindings[i];
@@ -193,10 +232,12 @@ public static class DarvSettingsUi
                 CustomMinimumSize = new Vector2(0f, 44f),
             };
             buttonRow.AddChild(toggle);
-            _sneckoButtons.Add((toggle, binding));
+            toggles[i] = (toggle, binding);
         }
 
         column.AddChild(buttonRow);
+        _sneckoRows.RemoveAll(row => !row.IsAlive());
+        _sneckoRows.Add(new SneckoRow(column, names.ToArray(), labels, toggles));
         return column;
     }
 
@@ -208,20 +249,24 @@ public static class DarvSettingsUi
     }
 
     /// <summary>
-    /// 把蛇眼开关行的视觉同步为当前 Read() 值（清暂存后 = 磁盘值）。
-    /// 弥补 AddCustom 条目不在 ritsulib 刷新周期内的缺口（RegisterRefreshWhenAlive 为 internal）。
+    /// 刷新所有仍存活的蛇眼行：职业名按当前语言重设，开关按 Read() 重设。
+    /// 由 SettingsVisualRefreshPatcher 在设置子菜单打开后、或语言变更后调用。
+    /// AddCustom 条目不在 ritsulib 的常规刷新回调内，因此不能依赖页面帧刷新。
     /// </summary>
-    private static void SyncSneckoRowVisuals()
+    public static void RefreshSneckoRows()
     {
-        foreach (var (toggle, binding) in _sneckoButtons)
+        _sneckoRows.RemoveAll(row => !row.IsAlive());
+        foreach (var row in _sneckoRows)
         {
-            toggle.SetValue(binding.Read());
+            row.Refresh();
         }
     }
 
     /// <summary>
-    /// 清空全部开关的本会话暂存值（SettingsPendingResetPatcher 在设置界面打开/关闭时调用），
-    /// 并同步蛇眼按钮行视觉。之后 UI 刷新回调 Read() 返回磁盘值 → 未保存的改动不再显示
+    /// 清空全部开关的本会话暂存值（SettingsPendingResetPatcher 在设置界面打开/关闭时调用）。
+    /// 只清暂存，不操作任何 Godot 控件；视觉同步由 SettingsVisualRefreshPatcher 在
+    /// OnSubmenuOpened 的 UI 刷新之后执行，避免操作已释放节点。
+    /// 之后 UI 刷新回调 Read() 返回磁盘值 → 未保存的改动不再显示
     /// （重进显示修改前状态，与 ritsulib 默认开关行为一致）。
     /// </summary>
     public static void ResetPendingBindings()
@@ -239,7 +284,6 @@ public static class DarvSettingsUi
         _sneckoRegentBinding?.ClearPending();
         _sneckoNecrobinderBinding?.ClearPending();
         _sneckoFoolBinding?.ClearPending();
-        SyncSneckoRowVisuals();
     }
 
     /// <summary>
@@ -342,6 +386,11 @@ public static class DarvSettingsUi
         if (_sneckoRegentBinding!.PendingValue is bool v11) s.SneckoRegent = v11;
         if (_sneckoNecrobinderBinding!.PendingValue is bool v12) s.SneckoNecrobinder = v12;
         if (_sneckoFoolBinding!.PendingValue is bool v13) s.SneckoFool = v13;
+    }
+
+    private static string CharacterName(string name)
+    {
+        return _i18n == null ? name : _i18n.Get("character." + name, name);
     }
 
     private static ModSettingsText T(string key)

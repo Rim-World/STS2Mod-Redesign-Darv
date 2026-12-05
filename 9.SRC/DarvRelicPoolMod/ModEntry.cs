@@ -97,6 +97,7 @@ public static class ModEntry
             var cosmeticPatcher = RitsuLibFramework.CreatePatcher(ModId, "darv_cosmetic");
             cosmeticPatcher.RegisterPatch<Patches.RelicCollectionOutlinePatcher>();
             cosmeticPatcher.RegisterPatch<Patches.SettingsPendingResetPatcher>();
+            cosmeticPatcher.RegisterPatch<Patches.SettingsVisualRefreshPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicMirrorPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NEventOptionIconPatcher>();
             cosmeticPatcher.RegisterPatch<Patches.NRelicAcquiredPatcher>();
