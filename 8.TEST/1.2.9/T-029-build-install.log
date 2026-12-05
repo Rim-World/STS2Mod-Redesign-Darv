@@ -1,0 +1,173 @@
+MainSts2DataDir: C:\Users\13167\Desktop\Mod\STS2-Reference\2.STS2-111Reference\assemblies
+FoolSts2DataDir: C:\Game\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64
+==> Build main assembly (111.1-compatible surface)
+  正在确定要还原的项目…
+  已还原 C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj (用时 361 毫秒)。
+C:\Program Files\dotnet\sdk\9.0.321\Microsoft.Common.CurrentVersion.targets(2433,5): warning MSB3245: 未能解析此引用。未能找到程序集“0Harmony”。请检查磁盘上是否存在该程序集。 如果您的代码需要此引用，则可能出现编译错误。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientBigHat.cs(36,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientOrangeDough.cs(34,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\HoveringKite.cs(46,36): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvSettingsUi.cs(306,13): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\NuclearBattery.cs(33,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+  DarvRelicPoolMod -> C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\bin\Debug\DarvRelicPoolMod.dll
+
+已成功生成。
+
+C:\Program Files\dotnet\sdk\9.0.321\Microsoft.Common.CurrentVersion.targets(2433,5): warning MSB3245: 未能解析此引用。未能找到程序集“0Harmony”。请检查磁盘上是否存在该程序集。 如果您的代码需要此引用，则可能出现编译错误。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientBigHat.cs(36,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientOrangeDough.cs(34,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\HoveringKite.cs(46,36): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvSettingsUi.cs(306,13): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\NuclearBattery.cs(33,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+    7 个警告
+    0 个错误
+
+已用时间 00:00:02.39
+==> Build optional Fool assembly (114 only)
+  正在确定要还原的项目…
+  已还原 C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj (用时 361 毫秒)。
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+  DarvRelicPoolMod.Fool -> C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\bin\Debug\DarvRelicPoolMod.Fool.dll
+
+已成功生成。
+
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+    1 个警告
+    0 个错误
+
+已用时间 00:00:02.33
+==> Godot import (generate .import/.ctex metadata)
+Godot Engine v4.5.1.stable.mono.official.f62fdbde1 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 项目初始化 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在扫描文件结构……[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在加载全局类名……[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在校验 GDExtension……[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在创建自动加载脚本……[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 正在初始化插件……[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 正在启动文件扫描……[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started 正在注册全局类…… (7 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started 正在加载编辑器 (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | 正在加载编辑器布局……[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+==> Godot export pck
+Godot Engine v4.5.1.stable.mono.official.f62fdbde1 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 项目初始化 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在扫描文件结构……[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在加载全局类名……[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在校验 GDExtension……[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在创建自动加载脚本……[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 正在初始化插件……[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 正在启动文件扫描……[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started 打包中 (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_big_hat.png-2903963fb3776b21549904787e366858.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_big_hat.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_bookmark.png-bac1906ca5bf182bea13d11c172a9aa6.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_bookmark.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_conductors_baton.png-a27c16e4fe9db7d4cf3dd58b1f0fbf68.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_conductors_baton.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_conductors_baton_small.png-0ce0865272b93d8025008fba5c5d3bd2.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_conductors_baton_small.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_fertilizer.png-696cc783a3cd6dfbaf84fce713ad504c.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_fertilizer.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_fertilizer_small.png-1ddc2570f59f3092d1d6b53e440e1573.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_fertilizer_small.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_ivory_tile.png-2f66ff6b945f644ad10d2aa32f4c572a.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_ivory_tile.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_lunar_pastry.png-ff3054cec41c1fa1efd0bdcd664e0096.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_lunar_pastry.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_mini_regent.png-7e238c49b24c0e0e48f58fec07ab63d3.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_mini_regent.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_orange_dough.png-3948d0dd255d3f90c8057b7275ee0e1d.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_orange_dough.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_twine.png-1c9e2a6528de5897a8451fecb01f2bec.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_twine.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/ancient_twine_small.png-2aa5a27f2352a0c7df609b955570c8c6.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/ancient_twine_small.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/battery.png-8210793812704379d426e2532995cf6e.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/battery.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/battery_outline.png-af38f80b904e82e16ce41756b7b6f4a0.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/battery_outline.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/inserter.png-4ebb5638d967c07df107860b45b2ca47.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/inserter.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/inserter_outline.png-b89ce70ed634f9eda6e4f3c03d811de5.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/inserter_outline.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/kite.png-f789cd42e8e3bd2768ae4d3a0d1c8204.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/kite.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/kite_outline.png-e1db399043052b284ca7ae68ef5c324c.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/kite_outline.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/mark_of_pain.png-3a2609839e09045b4e37616a08a4c56c.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/mark_of_pain.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/mark_of_pain_outline.png-576fe2775a9214a6e306d46c370b7a32.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/mark_of_pain_outline.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/runicCube.png-4be9c632f1415e520c12e27c54caa660.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/runicCube.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/runicCube_outline.png-1b778138d2a6e34e00f82b3497b6d006.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/runicCube_outline.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/wBlade.png-4c9e4000a4fc3b1ef7aa16acddbbd427.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/wBlade.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/wBlade_outline.png-2edd88b9ec89eea57af8af2aafd06461.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/images/relics/wBlade_outline.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/deu/relics.json[39m[0m
+[  46% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/eng/relics.json[39m[0m
+[  48% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/esp/relics.json[39m[0m
+[  50% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/fra/relics.json[39m[0m
+[  51% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/ind/relics.json[39m[0m
+[  53% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/ita/relics.json[39m[0m
+[  55% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/jpn/relics.json[39m[0m
+[  57% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/kor/relics.json[39m[0m
+[  59% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/pol/relics.json[39m[0m
+[  61% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/ptb/relics.json[39m[0m
+[  62% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/rus/relics.json[39m[0m
+[  64% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/deu.json[39m[0m
+[  66% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/eng.json[39m[0m
+[  67% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/esp.json[39m[0m
+[  69% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/fra.json[39m[0m
+[  71% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/ind.json[39m[0m
+[  73% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/ita.json[39m[0m
+[  74% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/jpn.json[39m[0m
+[  76% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/kor.json[39m[0m
+[  78% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/pol.json[39m[0m
+[  80% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/ptb.json[39m[0m
+[  82% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/rus.json[39m[0m
+[  84% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/spa.json[39m[0m
+[  86% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/zhs.json[39m[0m
+[  87% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/settings/zht.json[39m[0m
+[  89% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/spa/relics.json[39m[0m
+[  91% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/zhs/relics.json[39m[0m
+[  93% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/localization/zht/relics.json[39m[0m
+[  95% ] [90m[1msavepack[22m | 保存文件：res://.godot/imported/mod_image.png-c625f7825a4fa5684a16555a6649a4ee.ctex[39m[0m
+[  95% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/mod_image.png.import[39m[0m
+[  97% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod.json[39m[0m
+[  97% ] [90m[1msavepack[22m | 保存文件：res://.godot/global_script_class_cache.cfg[39m[0m
+[  97% ] [90m[1msavepack[22m | 保存文件：res://DarvRelicPoolMod/mod_image.png[39m[0m
+[  97% ] [90m[1msavepack[22m | 保存文件：res://.godot/uid_cache.bin[39m[0m
+[  97% ] [90m[1msavepack[22m | 保存文件：res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+==> Copy files to C:\Game\Steam\steamapps\common\Slay the Spire 2\mods\DarvRelicPoolMod
+Copy-Item : The process cannot access the file 'C:\Game\Steam\steamapps\common\Slay the Spire 2\mods\DarvRelicPoolMod\D
+arvRelicPoolMod.dll' because it is being used by another process.
+At C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\build.ps1:62 char:1
++ Copy-Item $mainDll (Join-Path $modOut "$modId.dll") -Force
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Copy-Item], IOException
+    + FullyQualifiedErrorId : System.IO.IOException,Microsoft.PowerShell.Commands.CopyItemCommand
+ 

@@ -6,7 +6,7 @@ using DarvRelicPoolMod.Relics;
 namespace DarvRelicPoolMod.Fool;
 
 /// <summary>
-/// 愚者专属内容装配器。只有 114 主程序集加载本程序集时才会实例化，
+/// 愚者专属内容装配器。只有 0.114 及以上主程序集通过版本门与预检后加载本程序集时才会实例化。
 /// 因此这里的官方愚者类型引用不会影响 111.1。
 /// </summary>
 public sealed class FoolIntegration : IFoolIntegration

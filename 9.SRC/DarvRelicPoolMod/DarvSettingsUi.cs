@@ -9,12 +9,12 @@ using STS2RitsuLib.Utils.Persistence;
 namespace DarvRelicPoolMod;
 
 /// <summary>
-/// 设置页（ritsulib ModSettings）：5 个基础职业开关 + 0.114.0 愚者开关 + 交换开关 + 蛇眼按钮行 + 联机说明 + 保存并退出。
+/// 设置页（ritsulib ModSettings）：5 个基础职业开关 + 0.114.0 及以上愚者开关 + 交换开关 + 蛇眼按钮行 + 联机说明 + 保存并退出。
 /// 文案经 I18N（14 种语言）按游戏语言自动切换。
 /// 保存语义（用户设计）：**只有点击"保存并退出"才落盘；未保存的改动不生效、不保留**——
 /// 开关改动仅暂存（DeferredSaveBinding._pending），达弗选项始终按磁盘值生成；
 /// 退出设置界面（SettingsPendingResetPatcher）丢弃未保存改动，重进显示修改前状态。
-/// 蛇眼开关：五个基础职业按钮并排一行；0.114.0 加载愚者程序集后追加第六个按钮。
+/// 蛇眼开关：五个基础职业按钮并排一行；0.114.0 及以上加载愚者程序集并通过预检后追加第六个按钮。
 /// （AddCustom + HBoxContainer + ModSettingsToggleControl，官方开关样式）。
 /// </summary>
 public static class DarvSettingsUi
@@ -162,7 +162,7 @@ public static class DarvSettingsUi
     /// <summary>
     /// 蛇眼按钮行（两行结构）：第一行职业名文本（与下方按钮列对齐），
     /// 第二行官方开关控件（设置页其余开关同款：关闭深墨绿 / 开启荧光绿，双色与 On/Off 文字均为官方样式）。
-    /// 0.114.0 显示六个开关（含愚者），0.111.1 显示五个。
+    /// 0.114.0 及以上通过预检后显示六个开关（含愚者），0.111.1 显示五个。
     /// 开关状态 = binding.Read()（暂存 ?? 磁盘）；点击仅暂存（Write），不落盘；
     /// 退出设置界面后暂存被清（SettingsPendingResetPatcher → ResetPendingBindings），
     /// 重进时 SettingsVisualRefreshPatcher 在页面刷新后同步视觉，显示修改前状态。

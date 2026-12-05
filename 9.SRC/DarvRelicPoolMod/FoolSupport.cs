@@ -22,16 +22,16 @@ public interface IFoolIntegration
 
 /// <summary>
 /// 单包体运行时装配：
-/// 111.1 没有愚者类型，主程序集不加载 DarvRelicPoolMod.Fool.dll；
-/// 0.114.x 且检测到 ImpaledPower 后，从同目录加载可选程序集并交给 RitsuLib 自动注册。
-/// 主程序集不得静态引用愚者专属游戏类型，否则 111.1 会在类型加载阶段失败。
+/// 0.111.1 没有愚者类型，主程序集不加载 DarvRelicPoolMod.Fool.dll；
+/// 游戏版本 &gt;= 0.114.0 且游戏 API 预检通过后，从同目录加载可选程序集，
+/// 可选程序集预检通过并实例化集成接口后，才交给 RitsuLib 自动注册。
+/// 主程序集不得静态引用愚者专属游戏类型，否则 0.111.1 会在类型加载阶段失败。
 /// </summary>
 internal static class FoolSupport
 {
     private const string CompanionAssemblyName = "DarvRelicPoolMod.Fool.dll";
+    private const string CompanionAssemblySimpleName = "DarvRelicPoolMod.Fool";
     private const string CompanionTypeName = "DarvRelicPoolMod.Fool.FoolIntegration";
-    private const string FoolMarkerTypeName = "MegaCrit.Sts2.Core.Models.Powers.ImpaledPower";
-    private const string FoolVersionPrefix = "0.114.";
 
     public static bool IsAvailable { get; private set; }
 
@@ -42,18 +42,19 @@ internal static class FoolSupport
         try
         {
             var gameVersion = ReleaseInfoManager.Instance.ReleaseInfo?.Version;
-            var normalizedVersion = gameVersion?.TrimStart('v', 'V');
-            if (!string.IsNullOrWhiteSpace(normalizedVersion)
-                && !normalizedVersion.StartsWith(FoolVersionPrefix, StringComparison.Ordinal))
+            if (!FoolVersionGate.IsAtLeastSupportedVersion(gameVersion))
             {
-                Log.Info($"{ModEntry.ModId}: game {gameVersion} is not 0.114; companion assembly not loaded.");
+                Log.Info(
+                    $"{ModEntry.ModId}: game {gameVersion ?? "<unknown>"} is below 0.114.0 or not parseable; " +
+                    "Fool companion not loaded.");
                 return;
             }
 
             var gameAssembly = typeof(Player).Assembly;
-            if (gameAssembly.GetType(FoolMarkerTypeName, throwOnError: false) == null)
+            if (!FoolGamePreflight.Validate(gameAssembly, out var gameError))
             {
-                Log.Info($"{ModEntry.ModId}: Fool types not present; companion assembly not loaded.");
+                Log.Error(
+                    $"{ModEntry.ModId}: Fool game API preflight failed; companion not loaded: {gameError}");
                 return;
             }
 
@@ -73,18 +74,34 @@ internal static class FoolSupport
 
             var context = AssemblyLoadContext.GetLoadContext(mainAssembly) ?? AssemblyLoadContext.Default;
             var companion = context.LoadFromAssemblyPath(companionPath);
-            ModTypeDiscoveryHub.RegisterModAssembly(ModEntry.ModId, companion);
+            if (!string.Equals(companion.GetName().Name, CompanionAssemblySimpleName, StringComparison.Ordinal))
+            {
+                Log.Error(
+                    $"{ModEntry.ModId}: Fool companion has unexpected assembly name {companion.GetName().Name}; " +
+                    "not registered.");
+                return;
+            }
+
+            if (!FoolCompanionPreflight.Validate(companion, out var companionError))
+            {
+                Log.Error(
+                    $"{ModEntry.ModId}: Fool companion preflight failed; companion not registered: {companionError}");
+                return;
+            }
 
             var type = companion.GetType(CompanionTypeName, throwOnError: false);
             if (type == null || Activator.CreateInstance(type) is not IFoolIntegration integration)
             {
-                Log.Error($"{ModEntry.ModId}: Fool companion has no usable integration type.");
+                Log.Error($"{ModEntry.ModId}: Fool companion has no usable integration type; not registered.");
                 return;
             }
 
+            ModTypeDiscoveryHub.RegisterModAssembly(ModEntry.ModId, companion);
             Integration = integration;
             IsAvailable = true;
-            Log.Info($"{ModEntry.ModId}: Fool companion loaded from {companionPath}.");
+            Log.Info(
+                $"{ModEntry.ModId}: Fool companion loaded and preflight passed (game {gameVersion}); " +
+                $"assembly={companionPath}.");
         }
         catch (Exception e)
         {
