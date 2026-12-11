@@ -8,7 +8,7 @@ namespace DarvRelicPoolMod.Patches;
 /// <summary>
 /// 图鉴排序（0.113）：图鉴“先古”分类的达弗子分类默认按遗物标题排序；
 /// 本 helper 把本 mod 遗物按 铁甲(2)→静默(2)→储君(3)→亡灵(3)→故障(2)→愚者(3)
-/// 的职业顺序连续排列（0.114.0 才包含愚者）。
+/// 的职业顺序连续排列（0.115.0 才包含愚者）。
 /// 由 RelicCollectionOutlinePatcher 在 LoadRelicNodes 之后调用，不再单独挂 Harmony 补丁。
 /// 不读取 NRelicCollectionCategory 的 private 字段：通过条目父节点 GridContainer 分组处理。
 /// </summary>

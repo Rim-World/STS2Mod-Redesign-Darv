@@ -1,0 +1,12 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+  DarvRelicPoolMod.Fool -> C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\bin\Debug\DarvRelicPoolMod.Fool.dll
+
+已成功生成。
+
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod.Fool\DarvRelicPoolMod.Fool.csproj]
+    1 个警告
+    0 个错误
+
+已用时间 00:00:02.47

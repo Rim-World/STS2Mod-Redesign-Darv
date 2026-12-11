@@ -6,7 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod</RootNamespace>
     <AssemblyName>DarvRelicPoolMod</AssemblyName>
-    <Version>1.2.9</Version>
+    <Version>1.3.0</Version>
 
     <!-- 本机路径 -->
     <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 主程序集必须能在 111.1 上加载，不得静态引用 114 专属愚者类型。
+    <!-- 主程序集必须能在 111.1 上加载，不得静态引用 115 专属愚者类型。
          愚者内容由 ../DarvRelicPoolMod.Fool 链接同一份源码编译。 -->
     <Compile Remove="Relics/AncientConductorsBaton.cs" />
     <Compile Remove="Relics/AncientFertilizer.cs" />
@@ -38,7 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="STS2.RitsuLib.Compat.0.111.0" Version="0.6.16" />
+    <PackageReference Include="STS2.RitsuLib.Compat.0.111.0" Version="0.6.19" />
     <!-- 公开化 sts2 程序集：允许访问 protected/private 成员（官方模板做法） -->
     <PackageReference Include="Krafs.Publicizer" Version="2.2.0" PrivateAssets="all" />
     <Publicize Include="sts2" />

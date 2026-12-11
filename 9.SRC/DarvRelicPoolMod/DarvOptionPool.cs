@@ -20,11 +20,11 @@ namespace DarvRelicPoolMod;
 ///         蛇眼开关关闭时剔除异蛇之眼）
 /// 符文金字塔：选项1 先独立 20% 判定；未命中则选项2 再 20% 判定（不会同时出现；总概率 36%）
 /// 选项3 = 尘封魔典 50% / 角色专属池 50%（池内均等）
-///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师/0.114.0 及以上愚者 = 三件先古遗物，
+///   （铁甲/静默/故障 2 件各 25%；储君/亡灵契约师/0.115.0 及以上愚者 = 三件先古遗物，
 ///     排除已持有稀有版的对应件；空池（三件稀有全持有）→ 100% 魔典；
 ///     魔典守卫（无先古卡）→ 100% 角色池）
 /// 只处理已适配的原版职业且对应开关开启的情况；未知角色/关闭职业由补丁交还原版方法。
-/// 主程序集不编译愚者分支；0.114.0 及以上由可选程序集注入。
+/// 主程序集不编译愚者分支；0.115.0 及以上由可选程序集注入。
 /// </summary>
 public static class DarvOptionPool
 {
@@ -51,7 +51,7 @@ public static class DarvOptionPool
     /// <summary>
     /// 只有五个原版职业且对应开关开启时才允许自定义池。
     /// 未知角色/关闭职业必须由补丁返回 true，让游戏执行当前版本的原版 GenerateInitialOptions
-    /// （0.114.0 的原版方法包含 AllowedOptions 过滤，不能再用旧逻辑副本代替）。
+    /// （0.115.0 的原版方法包含 AllowedOptions 过滤，不能再用旧逻辑副本代替）。
     /// </summary>
     public static bool ShouldUseCustomPool(Player owner)
     {
@@ -77,7 +77,7 @@ public static class DarvOptionPool
         var rng = darv.Rng;
 
         // 只继承 RelicModel.IsAllowed；原版对添水/灵体外质/贤者之石/天鹅绒颈圈的幕数限制是有意不跟随。
-        // 0.111.1 的 IsAllowed 恒为 true；0.114.0 的 IsAllowed 规则仍然生效。
+        // 0.111.1 的 IsAllowed 恒为 true；0.115.0 的 IsAllowed 规则仍然生效。
         // 潘多拉魔盒的“清空起始牌组”限制单独处理，避免扩大幕数设计变更。
         var slot1Pool = AllowedPool(Slot1Pool, owner);
         var pandoraId = ModelDb.Relic<PandorasBox>().Id;

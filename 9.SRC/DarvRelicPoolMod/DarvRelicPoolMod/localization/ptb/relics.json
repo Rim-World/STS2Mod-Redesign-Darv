@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Sempre que você jogar uma carta que custe {EnergyThreshold:energyIcons()} ou mais, receba {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Os detalhes desta relíquia serão revelados no futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Batuta de Maestro Ancestral",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Quando você receber pelo menos duas [gold]Melodias[/gold], sofra [blue]30%[/blue] menos dano de ataques até o seu próximo turno.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Quando você tiver pelo menos duas [gold]Melodias[/gold], sofra [blue]30%[/blue] menos dano de ataques até o seu próximo turno.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Os detalhes desta relíquia serão revelados no futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Fertilizante Ancestral",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Sempre que você criar uma [gold]Tristeza[/gold] ou uma [gold]Alegria[/gold], receba [blue]{StrengthPower}[/blue] de [gold]Força[/gold], [blue]{Block}[/blue] de [gold]Proteção[/gold] e [blue]{AimPower}[/blue] de [gold]Mira[/gold].",

@@ -89,7 +89,7 @@ internal static class FoolGamePreflight
 
     private static void CheckMethods(Dictionary<string, Type> types, List<string> failures)
     {
-        RequireMethod(types, failures, "MegaCrit.Sts2.Core.Commands.MelodyCmd", "MelodiesThisTurn",
+        RequireMethod(types, failures, "MegaCrit.Sts2.Core.Commands.MelodyCmd", "MelodyCount",
             isStatic: true, genericArity: 0, ["Player"], trailingOptionalTypeName: null, "Int32");
         RequireMethod(types, failures, "MegaCrit.Sts2.Core.Commands.PlayerCmd", "GainEnergy",
             isStatic: true, genericArity: 0, ["Decimal", "Player"], trailingOptionalTypeName: null, "Task");

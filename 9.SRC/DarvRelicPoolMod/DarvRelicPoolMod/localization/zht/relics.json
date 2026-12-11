@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "每當你打出一張耗能大於等於{EnergyThreshold:energyIcons()}的牌時，獲得{Energy:energyIcons()}。",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]這個遺物的細節將在未來揭曉......[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "先古指揮棒",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "當你獲得至少兩種[gold]旋律[/gold]時，直到你的下回合開始，受到的攻擊傷害減少 [blue]30%[/blue]。",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "當你持有至少兩種[gold]旋律[/gold]時，直到你的下回合開始，受到的攻擊傷害減少 [blue]30%[/blue]。",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]這個遺物的細節將在未來揭曉......[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "先古肥料",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "每當你創造[gold]悲傷[/gold]或[gold]喜悅[/gold]時，獲得 [blue]{StrengthPower}[/blue] 層[gold]力量[/gold]、[blue]{Block}[/blue] 點[gold]格擋[/gold]、[blue]{AimPower}[/blue] 層[gold]瞄準[/gold]。",

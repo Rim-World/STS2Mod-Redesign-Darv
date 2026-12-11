@@ -1,7 +1,7 @@
 param(
     # 主程序集编译时引用的 sts2.dll 目录。正式单包体应传 111.1 参考程序集目录。
     [string]$MainSts2DataDir = '',
-    # 愚者可选程序集编译时引用的 sts2.dll 目录，默认使用已安装的 0.114。
+    # 愚者可选程序集编译时引用的 sts2.dll 目录，默认使用已安装的 0.115。
     [string]$FoolSts2DataDir = ''
 )
 
@@ -35,7 +35,7 @@ if ($LASTEXITCODE -ne 0) { throw 'main dotnet build failed' }
 $mainDll = Join-Path $root ".godot\mono\temp\bin\Debug\$modId.dll"
 if (-not (Test-Path $mainDll)) { throw "DLL not found: $mainDll" }
 
-Write-Host '==> Build optional Fool assembly (114 only)'
+Write-Host '==> Build optional Fool assembly (115 only)'
 dotnet build (Join-Path $foolRoot "$modId.Fool.csproj") -t:Rebuild -c Debug -p:NuGetAudit=false "-p:Sts2DataDir=$FoolSts2DataDir"
 if ($LASTEXITCODE -ne 0) { throw 'Fool dotnet build failed' }
 

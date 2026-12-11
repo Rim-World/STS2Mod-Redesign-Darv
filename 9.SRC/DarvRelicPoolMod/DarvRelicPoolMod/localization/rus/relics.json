@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Когда вы разыгрываете карту стоимостью {EnergyThreshold:energyIcons()} или больше, получаете {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Детали этой реликвии будут раскрыты в будущем...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Древняя палочка дирижера",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Когда вы получаете как минимум две [gold]мелодии[/gold], вы получаете на [blue]30%[/blue] меньше урона от атак до следующего хода.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Когда у вас есть как минимум две [gold]мелодии[/gold], вы получаете на [blue]30%[/blue] меньше урона от атак до следующего хода.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Детали этой реликвии будут раскрыты в будущем...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Древние удобрения",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Когда вы создаете [gold]«Печаль»[/gold] или [gold]«Радость»[/gold], получаете [blue]{StrengthPower}[/blue] [gold]силы[/gold], [blue]{Block}[/blue] [gold]защиты[/gold] и [blue]{AimPower}[/blue] [gold]тяги[/gold].",

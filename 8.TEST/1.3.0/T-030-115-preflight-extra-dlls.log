@@ -1,0 +1,4 @@
+version gate: PASS
+game preflight (sts2): PASS
+SentryGodotInitializer: Sentry GDExtension not loaded in this process; skipping. If you see this in a running game (not during project export or IDE script analysis), check Godot's log for extension load failures.
+companion preflight: PASS

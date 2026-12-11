@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Wenn du eine Karte spielst, die {EnergyThreshold:energyIcons()} oder mehr kostet, erhältst du {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Die Details dieser Reliquie werden in Zukunft enthüllt...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Ahnen-Dirigierstab",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Wenn du mindestens zwei [gold]Melodien[/gold] erhältst, nimmst du bis zu deinem nächsten Zug [blue]30%[/blue] weniger Angriffsschaden.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Wenn du mindestens zwei [gold]Melodien[/gold] hältst, nimmst du bis zu deinem nächsten Zug [blue]30%[/blue] weniger Angriffsschaden.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Die Details dieser Reliquie werden in Zukunft enthüllt...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Ahnen-Dünger",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Immer wenn du eine [gold]Traurigkeit[/gold] oder eine [gold]Freude[/gold] erzeugst, erhältst du [blue]{StrengthPower}[/blue] [gold]Stärke[/gold], [blue]{Block}[/blue] [gold]Block[/gold] und [blue]{AimPower}[/blue] [gold]Zielen[/gold].",

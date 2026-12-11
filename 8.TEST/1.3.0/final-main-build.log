@@ -1,0 +1,22 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientBigHat.cs(36,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvSettingsUi.cs(306,13): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\NuclearBattery.cs(33,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\HoveringKite.cs(46,36): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientOrangeDough.cs(34,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+  DarvRelicPoolMod -> C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\bin\Debug\DarvRelicPoolMod.dll
+
+已成功生成。
+
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs(26,94): warning CS0436: “C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中的类型“Main”与“sts2, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null”中的导入类型“Main”冲突。请使用“C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.GodotPluginsInitializerGenerator\GodotPlugins.Game.generated.cs”中定义的类型。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientBigHat.cs(36,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvSettingsUi.cs(306,13): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\NuclearBattery.cs(33,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\HoveringKite.cs(46,36): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\Relics\AncientOrangeDough.cs(34,54): warning CS8602: 解引用可能出现空引用。 [C:\Users\13167\Desktop\Mod\STS2Mod-达弗修改\9.SRC\DarvRelicPoolMod\DarvRelicPoolMod.csproj]
+    6 个警告
+    0 个错误
+
+已用时间 00:00:02.06

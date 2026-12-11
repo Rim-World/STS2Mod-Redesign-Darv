@@ -6,10 +6,10 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>DarvRelicPoolMod.Fool</RootNamespace>
     <AssemblyName>DarvRelicPoolMod.Fool</AssemblyName>
-    <Version>1.2.9</Version>
+    <Version>1.3.0</Version>
     <DefineConstants>$(DefineConstants);STS2_FOOL</DefineConstants>
 
-    <!-- 面向 0.114.0 及以上；由主程序集在运行时通过版本门与预检后加载。 -->
+    <!-- 面向 0.115.0 及以上；由主程序集在运行时通过版本门与预检后加载。 -->
     <Sts2Path>C:/Game/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
     <Sts2DataDir>$(Sts2Path)/data_sts2_windows_x86_64</Sts2DataDir>
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
@@ -41,7 +41,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.19" />
     <PackageReference Include="Krafs.Publicizer" Version="2.2.0" PrivateAssets="all" />
     <Publicize Include="sts2" />
   </ItemGroup>

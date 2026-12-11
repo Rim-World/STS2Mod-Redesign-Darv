@@ -10,12 +10,12 @@ using STS2RitsuLib.Patching.Models;
 namespace DarvRelicPoolMod.Patches;
 
 /// <summary>
-/// 图鉴外观补丁（0.111.1/0.114.0）：在 NRelicCollectionCategory.LoadRelicNodes 之后，统一处理该分类的
+/// 图鉴外观补丁（0.111.1/0.115.0）：在 NRelicCollectionCategory.LoadRelicNodes 之后，统一处理该分类的
 /// 达弗遗物角色色轮廓和排序。
 /// 不再 patch NRelicCollectionEntry._Ready / NRelicCollectionCategory.LoadRelics：
 /// 这两个方法在 0.113 中已被其他补丁（MintySpire2、RitsuLib Transpiler）占用；
 /// 再叠加补丁会让 MonoMod JIT 钩子抛 ArgumentException，补丁体完全无法执行。
-/// LoadRelicNodes 是私有的建节点 helper，0.111.1/0.114.0 签名一致，当前没有其他 mod 补丁；
+/// LoadRelicNodes 是私有的建节点 helper，0.111.1/0.115.0 签名一致，当前没有其他 mod 补丁；
 /// 它在条目 _Ready 之后、NRelicCollection.LoadRelics 设置焦点邻居之前执行，排序不会破坏键盘导航。
 /// </summary>
 public sealed class RelicCollectionOutlinePatcher : IPatchMethod
@@ -28,7 +28,7 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        // 目标缺失时只忽略补丁，不影响 mod 加载；0.111.1/0.114.0 均存在。
+        // 目标缺失时只忽略补丁，不影响 mod 加载；0.111.1/0.115.0 均存在。
         PatchTarget.OptionalMethod<NRelicCollectionCategory>("LoadRelicNodes"),
     ];
 
@@ -116,7 +116,7 @@ public sealed class RelicCollectionOutlinePatcher : IPatchMethod
     }
 
     /// <summary>按角色映射颜色；互换开启时痛楚印记(原铁甲)/核能电池(原故障)互换归属。
-    /// 旧 6 件先古遗物：储君→橙、亡灵契约师→粉；0.114.0 愚者三件先古遗物→黄。</summary>
+    /// 旧 6 件先古遗物：储君→橙、亡灵契约师→粉；0.115.0 愚者三件先古遗物→黄。</summary>
     public static Color? GetOutlineColor(RelicModel relic, DarvSettings settings)
     {
         if (!IsModRelic(relic))

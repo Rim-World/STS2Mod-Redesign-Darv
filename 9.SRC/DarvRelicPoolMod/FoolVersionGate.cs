@@ -1,13 +1,13 @@
 namespace DarvRelicPoolMod;
 
 /// <summary>
-/// 愚者可选程序集的版本门：只接受数字版本 &gt;= 0.114.0。
-/// 预发布后缀（-beta/+build）不参与比较；0.114.0-beta 仍视为 0.114.0。
+/// 愚者可选程序集的版本门：只接受数字版本 &gt;= 0.115.0。
+/// 预发布后缀（-beta/+build）不参与比较；0.115.0-beta 仍视为 0.115.0。
 /// </summary>
 internal static class FoolVersionGate
 {
     private const int MinimumMajor = 0;
-    private const int MinimumMinor = 114;
+    private const int MinimumMinor = 115;
     private const int MinimumPatch = 0;
 
     public static bool IsAtLeastSupportedVersion(string? rawVersion)

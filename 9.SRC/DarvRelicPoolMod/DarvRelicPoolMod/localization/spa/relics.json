@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Siempre que juegues una carta que cueste {EnergyThreshold:energyIcons()} o más, ganas {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Los detalles de esta reliquia se revelarán en el futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Batuta del director Antigua",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Cuando obtengas al menos dos [gold]Melodías[/gold], recibes un [blue]30%[/blue] menos de daño de ataques hasta tu siguiente turno.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Cuando tengas al menos dos [gold]Melodías[/gold], recibes un [blue]30%[/blue] menos de daño de ataques hasta tu siguiente turno.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Los detalles de esta reliquia se revelarán en el futuro...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Fertilizante Antiguo",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Siempre que crees una carta de [gold]Tristeza[/gold] o [gold]Felicidad[/gold], ganas [blue]{StrengthPower}[/blue] de [gold]Fuerza[/gold], [blue]{Block}[/blue] de [gold]Bloqueo[/gold] y [blue]{AimPower}[/blue] de [gold]Puntería[/gold].",

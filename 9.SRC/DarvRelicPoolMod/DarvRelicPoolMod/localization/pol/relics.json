@@ -36,7 +36,7 @@
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.description": "Kiedykolwiek zagrasz kartę kosztującą {EnergyThreshold:energyIcons()} lub więcej, zyskaj {Energy:energyIcons()}.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_IVORY_TILE.flavor": "[red]Szczegóły tej relikwii zostaną ujawnione w przyszłości...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.title": "Starożytna Batuta dyrygenta",
-  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Gdy zyskasz co najmniej dwie [gold]Melodie[/gold], otrzymujesz [blue]30%[/blue] mniej obrażeń od Ataków do swojej następnej tury.",
+  "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.description": "Gdy posiadasz co najmniej dwie [gold]Melodie[/gold], otrzymujesz [blue]30%[/blue] mniej obrażeń od Ataków do swojej następnej tury.",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_CONDUCTORS_BATON.flavor": "[red]Szczegóły tej relikwii zostaną ujawnione w przyszłości...[/red]",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.title": "Starożytny Nawóz",
   "DARV_RELIC_POOL_MOD_RELIC_ANCIENT_FERTILIZER.description": "Kiedykolwiek stworzysz [gold]Smutek[/gold] lub [gold]Radość[/gold], zyskaj [blue]{StrengthPower}[/blue] pkt. [gold]Siły[/gold], [blue]{Block}[/blue] pkt. [gold]Bloku[/gold] i [blue]{AimPower}[/blue] pkt. [gold]Celności[/gold].",

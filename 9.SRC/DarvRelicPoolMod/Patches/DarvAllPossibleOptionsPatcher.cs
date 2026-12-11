@@ -7,7 +7,7 @@ namespace DarvRelicPoolMod.Patches;
 
 /// <summary>
 /// 达弗 AllPossibleOptions 替换：图鉴"先古 → 达弗"子分类、控制台补全等依赖该枚举。
-/// 需与选项生成保持一致（槽位1+槽位2+符文金字塔+尘封魔典+6 件塔1遗物+储君/亡灵 6 件先古遗物；0.114.0 再加愚者 3 件，共 24/27 件）。
+/// 需与选项生成保持一致（槽位1+槽位2+符文金字塔+尘封魔典+6 件塔1遗物+储君/亡灵 6 件先古遗物；0.115.0 再加愚者 3 件，共 24/27 件）。
 /// </summary>
 public sealed class DarvAllPossibleOptionsPatcher : IPatchMethod
 {

@@ -2,16 +2,19 @@
   "id": "DarvRelicPoolMod",
   "name": "重做达弗（Redesign Darv）",
   "author": "steam@再玩小卡组找人弄你\ngithub@Rim-World",
-  "description": "重新设计了先古之民达弗的三个选项；0.114 包含愚者先古遗物，111.1 自动隐藏愚者内容。详细见mod简介。",
-  "version": "1.2.9",
+  "description": "重新设计了先古之民达弗的三个选项；0.115 包含愚者先古遗物，111.1 自动隐藏愚者内容。详细见mod简介。",
+  "version": "1.3.0",
   "has_pck": true,
   "has_dll": true,
+  "extra_dlls": [
+    "DarvRelicPoolMod.Fool.dll"
+  ],
   "min_game_version": "0.111.1",
   "dependencies": [
     {
       "id": "STS2-RitsuLib",
-      "min_version": "0.6.16",
-      "version": "0.6.16"
+      "min_version": "0.6.19",
+      "version": "0.6.19"
     }
   ],
   "affects_gameplay": true
