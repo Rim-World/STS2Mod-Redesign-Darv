@@ -60,7 +60,7 @@ Redesigns the three options of Ancient Darv in *Slay the Spire 2*: a fixed three
 
 ## 安装
 
-> 当前 1.3.0 快照在 `10.OUTPUT/01-构建产物/1.3.0-115适配第24版/`（4 个运行文件，不含 PDB）；1.3.0 尚未发布 GitHub Release。上一版发布页是 [v1.2.9](https://github.com/Rim-World/STS2Mod-Redesign-Darv/releases/tag/v1.2.9)。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.3.0。
+> 当前 1.3.0 快照在 `10.OUTPUT/01-构建产物/1.3.0-115适配第24版/`（4 个运行文件，不含 PDB）；1.3.0 已发布 [GitHub Release v1.3.0](https://github.com/Rim-World/STS2Mod-Redesign-Darv/releases/tag/v1.3.0)，附件含安装包与源码包。`10.OUTPUT/02-发布包/` 的 1.0.0 zip 是历史包，不含 `DarvRelicPoolMod.Fool.dll`，不要用于 1.3.0。
 
 1. 通过创意工坊订阅 `STS2-RitsuLib`（最低 0.6.19；当前工作坊运行时为 0.6.19）；
 2. 把主 DLL、`DarvRelicPoolMod.Fool.dll`、pck、json 放入

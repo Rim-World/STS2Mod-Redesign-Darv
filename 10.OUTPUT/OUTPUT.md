@@ -22,10 +22,12 @@
 |---|---|---|---|---|
 | 2026-12-06 06:35 | `DarvRelicPoolMod.v1.2.9.zip` | 1.2.9 | 643 KB / 4 文件 | 1.2.9 安装包，取自第 23 版构建快照；含主/愚者 DLL、pck、json；不含 PDB |
 | 2026-12-06 06:35 | `DarvRelicPoolModSourceCode.v1.2.9.zip` | 1.2.9 | 575 KB / 193 条目 | 1.2.9 源码包，取自 `9.SRC/DarvRelicPoolMod/`；排除 `.godot/`、`bin/`、`obj/`、`*.dll`、`*.pck`、`*.pdb` |
+| 2026-12-13 02:16 | `DarvRelicPoolMod.v1.3.0.zip` | 1.3.0 | 642 KB / 4 文件 | 1.3.0 安装包，取自第 24 版构建快照；含主/愚者 DLL、pck、json；不含 PDB |
+| 2026-12-13 02:16 | `DarvRelicPoolModSourceCode.v1.3.0.zip` | 1.3.0 | 576 KB / 193 条目 | 1.3.0 源码包，由 `v1.3.0` 标签的 `9.SRC/DarvRelicPoolMod/` 导出；排除构建产物 |
 | 2026-11-01 | `DarvRelicPoolMod.v1.0.0.zip` | 1.0.0 | 366 KB / 4 文件 | v1.0.0 安装包，取自游戏 `mods/DarvRelicPoolMod/`，排除 `.sts2-workshop-uploader` 等点开头条目 |
 | 2026-11-01 | `DarvRelicPoolModSourceCode.zip` | 1.0.0 | 288 KB / 125 条目 | v1.0.0 源码包，取自 `9.SRC/DarvRelicPoolMod/`，排除 `.godot/`、`bin/`、`obj/`、`*.dll`、`*.pck`、`*.pdb` |
 
-发布页：https://github.com/Rim-World/STS2Mod-Redesign-Darv/releases/tag/v1.2.9
+发布页：https://github.com/Rim-World/STS2Mod-Redesign-Darv/releases/tag/v1.3.0
 
 ## 说明
 
@@ -33,8 +35,9 @@
 - 旧快照已放入回收站，可从回收站恢复；本次未做永久删除。
 - 1.2.9 已安装到 `C:\Game\Steam\steamapps\common\Slay the Spire 2\mods\DarvRelicPoolMod\`；4 个文件哈希与第 23 版快照一致；不含 PDB；manifest 版本 1.2.9。
 - 1.3.0 已安装到同一目录；4 个文件哈希与第 24 版快照一致；manifest 版本 1.3.0；0.115 无头启动通过；用户 2026-12-13 在 0.111.1 与 0.115.0 实机验收通过。
-- 1.3.0 尚未发布 GitHub Release；上一版发布页仍为 v1.2.9。
+- 1.3.0 已发布 GitHub Release v1.3.0（2026-12-13 02:16），附件为 `DarvRelicPoolMod.v1.3.0.zip` 与 `DarvRelicPoolModSourceCode.v1.3.0.zip`。
 - 1.2.8 构建快照为 `10.OUTPUT/01-构建产物/1.2.8数值与作者第22版/`，4 个文件，约 828 KB。
 - 1.2.9 构建快照为 `10.OUTPUT/01-构建产物/1.2.9愚者版本下限与预检第23版/`，4 个文件，约 848 KB；已安装。
 - 1.2.9 发布包为 `DarvRelicPoolMod.v1.2.9.zip`，含 4 个运行文件；源码包为 `DarvRelicPoolModSourceCode.v1.2.9.zip`。1.0.0 zip 仅作历史，不含 `DarvRelicPoolMod.Fool.dll`，不能用于 1.2.9。
+- 1.3.0 发布包为 `DarvRelicPoolMod.v1.3.0.zip`，4 个运行文件哈希与第 24 版快照一致；源码包由 `v1.3.0` 标签导出。两个附件均已上传 GitHub Release。
 - 当前表内保留 1.2.4、1.2.5、1.2.6、1.2.7、1.2.8、1.2.9、1.3.0 七个构建快照；按“最近三个版本”规则，1.2.4/1.2.5/1.2.6/1.2.7 可回收，但需用户批准。
