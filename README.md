@@ -89,7 +89,7 @@ STS2Mod-达弗修改/
 ├── AGENTS.md            # 工作区通用规范（拷贝自上级目录）
 ├── README.md            # 本文件
 ├── CHANGELOG.md         # Keep a Changelog 单文件更新日志
-├── LICENSE              # MIT
+├── LICENSE              # MITNC-1.0（MIT + No Claude）
 ├── 1.PRD/               # 产品需求与验收（索引 PRD.md；用户 prompt 不入库）
 ├── 1.ADR/               # 架构决策记录（索引 ADR.md）
 ├── 2.PLANS/             # 施工计划与回填（索引 PLANS.md）
@@ -129,8 +129,10 @@ STS2Mod-达弗修改/
 - 感谢《杀戮尖塔2》团队让 mod 制作对玩家更友好。
 - 感谢 BaseLib 与 RitsuLib 的开发者提供的开源实现与文档。
 
-## 开源地址
+## 仓库地址
 
 https://github.com/Rim-World/STS2Mod-Redesign-Darv
 
-许可：[MIT](LICENSE)。欢迎在仓库 issue 与创意工坊评论区反馈。
+许可：[MITNC-1.0（MIT + No Claude）](https://github.com/the-shop/mitnc)，许可证全文见 [LICENSE](LICENSE)。该许可基于 MIT 风格条款，排除了 Anthropic, PBC 及其关联方，并要求衍生作品保留相同的排除条款；它是源码可用许可，不是 OSI 认可的开源许可。
+
+欢迎在仓库 issue 与创意工坊评论区反馈。
