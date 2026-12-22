@@ -53,10 +53,12 @@ def main() -> int:
     )
 
     # 官方两条动画分支都以 DoFlash 收尾；若游戏源码改掉这个回调，必须重做 W4b。
-    for version in ("2.STS2-111Reference", "5.STS2-114Reference"):
+    for version in ("v0.111.0", "v0.114.0"):
         holder = (
             ROOT.parent
             / "STS2-Reference"
+            / "01-References"
+            / "STS2"
             / version
             / "decompiled"
             / "MegaCrit.Sts2.Core.Nodes.Relics"

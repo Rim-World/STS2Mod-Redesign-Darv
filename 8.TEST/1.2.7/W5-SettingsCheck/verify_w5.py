@@ -112,7 +112,9 @@ def main() -> int:
     decompiled_source = (
         ROOT.parent
         / "STS2-Reference"
-        / "7.Mod-Decompiled"
+        / "02-Other-Archives"
+        / "Mods"
+        / "Decompiled"
         / "ritsulib-decompiled-core"
         / "STS2RitsuLib.Settings"
         / "RitsuModSettingsSubmenu.cs"
